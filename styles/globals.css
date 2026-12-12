@@ -1,125 +1,321 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
+/* Tesla Design System - Light Only */
+@theme {
+  /* Colors - Tesla Tokens */
+  --color-primary: #3E6AE1;
+  --color-primary-hover: #2d56c4;
+  --color-primary-focus: rgba(62, 106, 225, 0.25);
 
+  --color-pure-white: #FFFFFF;
+  --color-light-ash: #F4F4F4;
+  --color-carbon-dark: #171A20;
+  --color-graphite: #393C41;
+  --color-pewter: #5C5E62;
+  --color-silver-fog: #8E8E8E;
+  --color-cloud-gray: #EEEEEE;
+  --color-pale-silver: #D0D1D2;
+  --color-frosted-glass: rgba(255, 255, 255, 0.75);
+  --color-color-13: rgba(0, 0, 0, 0.05);
+
+  /* Semantic aliases for easy migration */
+  --color-background: var(--color-pure-white);
+  --color-foreground: var(--color-carbon-dark);
+  --color-card: var(--color-pure-white);
+  --color-card-foreground: var(--color-carbon-dark);
+  --color-muted: var(--color-light-ash);
+  --color-muted-foreground: var(--color-pewter);
+  --color-border: var(--color-cloud-gray);
+  --color-input: var(--color-pale-silver);
+  --color-ring: var(--color-primary);
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: var(--color-pure-white);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Type Scale - Tesla sharp edges, 400 weight, line-height 1.5 */
+  --text-display-xl: 4.5rem;    /* 72px */
+  --text-display-lg: 3.5rem;    /* 56px */
+  --text-display-md: 2.5rem;    /* 40px */
+  --text-display-sm: 2rem;      /* 32px */
+  --text-title-lg: 1.5rem;      /* 24px */
+  --text-title-md: 1.125rem;    /* 18px */
+  --text-title-sm: 1rem;        /* 16px */
+  --text-body-lg: 1.125rem;     /* 18px */
+  --text-body: 1rem;            /* 16px */
+  --text-body-sm: 0.875rem;     /* 14px */
+  --text-caption: 0.75rem;      /* 12px */
+  --text-button: 0.875rem;      /* 14px */
+  --text-nav-link: 0.875rem;    /* 14px */
+
+  /* Line heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* Letter spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.1em;
+
+  /* Spacing Scale */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+
+  /* Border Radius - Tesla minimal */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --max-content-width: 75rem; /* 1200px */
+  --section-gap: 4rem;        /* 64px */
+  --card-padding: 1.5rem;     /* 24px */
+  --element-gap: 1rem;        /* 16px */
+
+  /* Shadows - Ultra subtle only */
+  --shadow-tesla: 0 1px 3px var(--color-color-13), 0 1px 2px var(--color-color-13);
+  --shadow-tesla-hover: 0 4px 12px var(--color-color-13), 0 2px 4px var(--color-color-13);
+  --shadow-frosted: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Force light mode only - Tesla is light theme */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
-}
-
-@theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  color-scheme: light;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Focus visible for accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-pure-white);
+  }
+
+  /* Scrollbar - minimal */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-silver-fog);
+    border-radius: var(--radius-full);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-pewter);
+  }
+}
+
+@layer utilities {
+  /* Tesla-specific utilities */
+  .tesla-section {
+    @apply w-full max-w-[var(--max-content-width)] mx-auto px-4 sm:px-6 lg:px-8 py-[var(--section-gap)];
+  }
+
+  .tesla-card {
+    @apply bg-card border border-border rounded-[var(--radius-md)] p-[var(--card-padding)]
+           transition-all duration-200 ease-out;
+  }
+
+  .tesla-card:hover {
+    @apply border-pale-silver shadow-tesla-hover;
+  }
+
+  .tesla-btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-primary text-white font-medium text-button
+           px-5 py-2.5 rounded-[var(--radius-md)]
+           transition-all duration-150 ease-out
+           hover:bg-primary-hover hover:shadow-tesla-hover
+           focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 44px;
+  }
+
+  .tesla-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-transparent text-foreground font-medium text-button
+           px-5 py-2.5 rounded-[var(--radius-md)]
+           border border-border
+           transition-all duration-150 ease-out
+           hover:bg-muted hover:border-pale-silver
+           focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 44px;
+  }
+
+  .tesla-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           bg-transparent text-foreground font-medium text-button
+           px-4 py-2 rounded-[var(--radius-md)]
+           transition-all duration-150 ease-out
+           hover:bg-muted
+           focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 40px;
+  }
+
+  .tesla-input {
+    @apply w-full bg-background text-foreground text-body-sm
+           border border-input rounded-[var(--radius-md)]
+           px-4 py-2.5
+           transition-all duration-150 ease-out
+           placeholder:text-muted-foreground
+           focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-0 focus:border-primary
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 44px;
+  }
+
+  .tesla-textarea {
+    @apply tesla-input resize-y min-h-[120px];
+  }
+
+  .tesla-badge {
+    @apply inline-flex items-center gap-1.5
+           bg-transparent text-body-strong text-caption
+           border border-border rounded-[var(--radius-full)]
+           px-3 py-1
+           transition-all duration-150 ease-out
+           hover:border-pale-silver hover:bg-muted;
+  }
+
+  .tesla-badge-primary {
+    @apply bg-primary/10 text-primary border-primary/20
+           hover:bg-primary/20 hover:border-primary/30;
+  }
+
+  /* Nav/Header - frosted glass */
+  .tesla-nav {
+    @apply fixed top-0 left-0 right-0 z-50
+           bg-frosted-glass/80 backdrop-blur-[20px]
+           border-b border-border
+           transition-all duration-200 ease-out;
+  }
+
+  .tesla-nav-scrolled {
+    @apply bg-frosted-glass/95 shadow-tesla;
+  }
+
+  /* Hero - full viewport */
+  .tesla-hero {
+    @apply relative min-h-screen flex items-center justify-center
+           bg-cover bg-center bg-no-repeat
+           overflow-hidden;
+  }
+
+  .tesla-hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20;
+  }
+
+  /* Typography utilities */
+  .tesla-display-xl {
+    @apply text-display-xl font-normal leading-[1.1] tracking-tight text-foreground;
+  }
+
+  .tesla-display-lg {
+    @apply text-display-lg font-normal leading-[1.1] tracking-tight text-foreground;
+  }
+
+  .tesla-display-md {
+    @apply text-display-md font-normal leading-[1.15] tracking-tight text-foreground;
+  }
+
+  .tesla-display-sm {
+    @apply text-display-sm font-normal leading-[1.2] tracking-tight text-foreground;
+  }
+
+  .tesla-title-lg {
+    @apply text-title-lg font-medium leading-snug tracking-normal text-foreground;
+  }
+
+  .tesla-title-md {
+    @apply text-title-md font-medium leading-snug tracking-normal text-foreground;
+  }
+
+  .tesla-title-sm {
+    @apply text-title-sm font-medium leading-normal tracking-normal text-foreground;
+  }
+
+  .tesla-body-lg {
+    @apply text-body-lg font-normal leading-relaxed tracking-normal text-muted-foreground;
+  }
+
+  .tesla-body {
+    @apply text-body font-normal leading-relaxed tracking-normal text-muted-foreground;
+  }
+
+  .tesla-body-sm {
+    @apply text-body-sm font-normal leading-relaxed tracking-normal text-muted-foreground;
+  }
+
+  .tesla-caption {
+    @apply text-caption font-medium leading-normal tracking-wider uppercase text-muted-foreground;
+  }
+
+  .tesla-label {
+    @apply text-body-sm font-medium leading-normal tracking-normal text-foreground;
+  }
+
+  /* Divider */
+  .tesla-divider {
+    @apply w-full h-px bg-border border-none;
+  }
+
+  /* Grid layouts */
+  .tesla-grid-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .tesla-grid-2 {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-8;
+  }
+
+  .tesla-flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  .tesla-flex-between {
+    @apply flex items-center justify-between;
   }
 }

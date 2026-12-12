@@ -1,14 +1,12 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { 
-  Code2, 
-  Database, 
-  Cloud, 
-  Server, 
-  Smartphone, 
-  GitBranch,
-  Shield,
+import {
+  Code2,
+  Database,
+  Cloud,
+  Server,
+  Smartphone,
   Cpu
 } from "lucide-react"
+import { TeslaSection } from "@/components/ui/tesla-section"
 
 const skillCategories = [
   {
@@ -45,48 +43,36 @@ const skillCategories = [
 
 export function Skills() {
   return (
-    <section id="habilidades" className="py-24 px-6 lg:px-8 bg-card/50">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-16 text-center">
-          <p className="text-primary font-mono text-sm tracking-wider uppercase mb-2">
-            Habilidades Tecnicas
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-            Stack Tecnologico
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-            Dominio de tecnologias modernas y herramientas que permiten crear 
-            soluciones robustas, escalables, seguras con autenticacion y mantenibles.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillCategories.map((category) => (
-            <Card key={category.title} className="bg-card border-border hover:border-primary/50 transition-colors">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <category.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-foreground text-sm">
-                    {category.title}
-                  </h3>
-                </div>
-                <ul className="space-y-2">
-                  {category.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+    <TeslaSection
+      id="habilidades"
+      variant="ash"
+      centered
+      label="Habilidades Tecnicas"
+      title="Stack Tecnologico"
+      description="Dominio de tecnologias modernas y herramientas que permiten crear soluciones robustas, escalables, seguras con autenticacion y mantenibles."
+    >
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {skillCategories.map((category) => (
+          <div
+            key={category.title}
+            className="bg-pure-white border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-light-ash rounded-[4px]">
+                <category.icon className="h-5 w-5 text-carbon-dark" />
+              </div>
+              <h3 className="font-medium text-carbon-dark text-sm">{category.title}</h3>
+            </div>
+            <ul className="space-y-2">
+              {category.skills.map((skill) => (
+                <li key={skill} className="text-sm text-pewter">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </TeslaSection>
   )
 }

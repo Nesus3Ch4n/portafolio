@@ -1,6 +1,6 @@
-import { Briefcase, Calendar } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Briefcase } from "lucide-react"
+import { TeslaSection } from "@/components/ui/tesla-section"
+import { TeslaBadge } from "@/components/ui/tesla-badge"
 
 const experience = [
   {
@@ -84,104 +84,56 @@ const experience = [
     technologies: ["PHP", "HTML", "CSS", "MySQL"],
   }
 ]
+
 export function About() {
   return (
-    <section id="sobre-mi" className="py-24 px-6 lg:px-8 bg-background">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-16">
-          <p className="text-primary font-mono text-sm tracking-wider uppercase mb-2">
-            Sobre Mi
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-            Experiencia Profesional
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">
-            Soy un ingeniero en sistemas apasionado por crear soluciones tecnologicas 
-            que impactan positivamente en las organizaciones. Con experiencia en 
-            desarrollo full stack y automatización de procesos, he trabajado en proyectos 
-            que optimizan tiempos y recursos de manera significativa.
-          </p>
-        </div>
-
-        <div className="relative space-y-8 group/timeline">
-          {/* Línea de tiempo con efecto neon */}
-          <div className="absolute inset-0 ml-5 -translate-x-px md:mx-auto md:translate-x-0 w-0.5 
-                        bg-gradient-to-b from-transparent via-primary/20 to-transparent
-                        transition-all duration-300 ease-out
-                        group-hover/timeline:via-primary group-hover/timeline:shadow-[0_0_15px_rgba(0,123,255,0.5)]
-                        will-change-transform will-change-opacity">
-          </div>
-          
-          {experience.map((job, index) => (
-            <div key={index} className="relative flex items-start gap-6 md:gap-8 group">
-              {/* Icono de timeline con efecto */}
-              <div className="relative flex items-center justify-center w-10 h-10 rounded-full 
-                            bg-primary/10 border-2 border-primary text-primary 
-                            flex-shrink-0 z-10
-                            transition-all duration-300 ease-out
-                            group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground
-                            group-hover:shadow-[0_0_20px_rgba(0,123,255,0.6)]
-                            will-change-transform will-change-shadow">
-                <Briefcase className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+    <TeslaSection
+      id="sobre-mi"
+      variant="white"
+      label="Sobre Mí"
+      title="Experiencia Profesional"
+      description="Soy un ingeniero en sistemas apasionado por crear soluciones tecnologicas que impactan positivamente en las organizaciones. Con experiencia en desarrollo full stack y automatización de procesos, he trabajado en proyectos que optimizan tiempos y recursos de manera significativa."
+    >
+      <div className="relative space-y-6">
+        <div className="absolute left-5 top-0 bottom-0 w-px bg-cloud-gray hidden md:block" />
+        {experience.map((job, index) => (
+          <div key={index} className="relative flex items-start gap-6 group">
+            <div className="relative hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-pure-white border-2 border-cloud-gray text-pewter flex-shrink-0 z-10">
+              <Briefcase className="h-5 w-5" />
+            </div>
+            <div className="flex-1 bg-pure-white border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-3">
+                <div>
+                  <h3 className="text-lg font-medium text-carbon-dark">{job.title}</h3>
+                  <p className="text-primary text-sm font-medium mt-1">{job.company}</p>
+                </div>
+                <div className="text-xs font-mono text-pewter bg-light-ash px-3 py-1 rounded-full whitespace-nowrap">
+                  {job.period}
+                </div>
               </div>
-
-              {/* Contenido */}
-              <div className="flex-1 bg-card border border-border rounded-xl p-6 
-                            transition-all duration-300 ease-out
-                            group-hover:border-primary/50 group-hover:shadow-[0_0_25px_rgba(0,123,255,0.15)]
-                            hover:border-primary/50 hover:shadow-[0_0_30px_rgba(0,123,255,0.2)] 
-                            will-change-transform will-change-shadow">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground">
-                      {job.title}
-                    </h3>
-                    <p className="text-primary font-medium">{job.company}</p>
-                  </div>
-                  <div className="text-sm font-mono text-muted-foreground bg-muted px-3 py-1 rounded-full">
-                    {job.period}
-                  </div>
+              <p className="text-pewter leading-relaxed mb-4 text-[15px]">{job.description}</p>
+              {job.achievements && job.achievements.length > 0 && (
+                <div className="mb-4">
+                  <p className="text-sm font-medium text-carbon-dark mb-2">Logros clave:</p>
+                  <ul className="space-y-2">
+                    {job.achievements.map((achievement, idx) => (
+                      <li key={idx} className="flex gap-2 text-sm text-pewter">
+                        <span className="text-primary">•</span>
+                        <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-graphite">$1</strong>') }} />
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  {job.description}
-                </p>
-
-                {/* Achievements condicionales */}
-                {job.achievements && job.achievements.length > 0 && (
-                  <div className="mb-4">
-                    <p className="text-sm font-semibold text-primary mb-2">Logros clave:</p>
-                    <ul className="space-y-2">
-                      {job.achievements.map((achievement, idx) => (
-                        <li key={idx} className="flex gap-2 text-sm text-muted-foreground">
-                          <span className="text-primary">•</span>
-                          <span dangerouslySetInnerHTML={{ 
-                            __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                          }} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Tecnologías */}
-                <div className="flex flex-wrap gap-2">
-                  {job.technologies.map((tech) => (
-                    <Badge key={tech} variant="outline" 
-                           className="border-primary/20 text-primary
-                                    transition-all duration-300
-                                    hover:bg-primary hover:text-primary-foreground hover:border-primary
-                                    hover:shadow-[0_0_12px_rgba(0,123,255,0.4)]
-                                    will-change-transform will-change-shadow">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
+              )}
+              <div className="flex flex-wrap gap-2">
+                {job.technologies.map((tech) => (
+                  <TeslaBadge key={tech}>{tech}</TeslaBadge>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
-    </section>
+    </TeslaSection>
   )
 }

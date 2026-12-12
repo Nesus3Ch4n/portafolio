@@ -1,8 +1,7 @@
 import Link from "next/link"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { ExternalLink, Github, ArrowRight } from "lucide-react"
+import { TeslaSection } from "@/components/ui/tesla-section"
+import { TeslaBadge } from "@/components/ui/tesla-badge"
 
 interface Project {
   id: number
@@ -94,7 +93,6 @@ const projects: Project[] = [
     technologies: ["Laravel", "Node.js", "MySQL", "Oracle SQL"],
     featured: false,
   }
-  
 ]
 
 export function Projects() {
@@ -102,133 +100,111 @@ export function Projects() {
   const otherProjects = projects.filter((p) => !p.featured)
 
   return (
-    <section id="proyectos" className="py-24 px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-16">
-          <p className="text-primary font-mono text-sm tracking-wider uppercase mb-2">
-            Proyectos
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-            Trabajo Destacado
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">
-            Una seleccion de proyectos que demuestran mi experiencia en desarrollo 
-            de software y resolucion de problemas complejos.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-6 mb-12">
-          {featuredProjects.map((project) => (
-            <Card
-              key={project.title}
-              className="bg-card border-border hover:border-primary/50 transition-all group"
-            >
-              <CardContent className="p-6 flex flex-col h-full">
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-4">
-                    <Badge variant="outline" className="text-primary border-primary">
-                      Destacado
-                    </Badge>
-                    <div className="flex items-center gap-2">
-                      {project.github && (
-                        <Link
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          <Github className="h-5 w-5" />
-                        </Link>
-                      )}
-                      {project.demo && (
-                        <Link
-                          href={project.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          <ExternalLink className="h-5 w-5" />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                    {project.description}
-                  </p>
+    <TeslaSection
+      id="proyectos"
+      variant="white"
+      label="Proyectos"
+      title="Trabajo Destacado"
+      description="Una seleccion de proyectos que demuestran mi experiencia en desarrollo de software y resolucion de problemas complejos."
+    >
+      <div className="grid lg:grid-cols-3 gap-6 mb-12">
+        {featuredProjects.map((project) => (
+          <div
+            key={project.title}
+            className="bg-pure-white border border-border rounded-[4px] p-6 flex flex-col h-full transition-all duration-200 hover:border-pale-silver"
+          >
+            <div className="flex-1">
+              <div className="flex items-center justify-between mb-4">
+                <TeslaBadge variant="primary">Destacado</TeslaBadge>
+                <div className="flex items-center gap-2">
+                  {project.github && (
+                    <Link
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-pewter hover:text-carbon-dark transition-colors"
+                      aria-label={`GitHub - ${project.title}`}
+                    >
+                      <Github className="h-5 w-5" />
+                    </Link>
+                  )}
+                  {project.demo && (
+                    <Link
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-pewter hover:text-carbon-dark transition-colors"
+                      aria-label={`Demo - ${project.title}`}
+                    >
+                      <ExternalLink className="h-5 w-5" />
+                    </Link>
+                  )}
                 </div>
-                <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-border">
-                  {project.technologies.map((tech) => (
-                    <Badge key={tech} variant="secondary" className="text-xs">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {otherProjects.map((project) => (
-            <Card
-              key={project.title}
-              className="bg-card border-border hover:border-primary/50 transition-all group"
-            >
-              <CardContent className="p-6 flex flex-col h-full">
-                <div className="flex-1">
-                  <div className="flex items-center justify-end gap-2 mb-4">
-                    {project.github && (
-                      <Link
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        <Github className="h-4 w-4" />
-                      </Link>
-                    )}
-                    {project.demo && (
-                      <Link
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                      </Link>
-                    )}
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                    {project.description}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.technologies.map((tech) => (
-                    <Badge key={tech} variant="secondary" className="text-xs">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Button asChild variant="outline" size="lg">
-            <Link href="https://github.com/Nesus3Ch4n" target="_blank" rel="noopener noreferrer">
-              Hechale un vistazo a mi Github
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
+              </div>
+              <h3 className="text-lg font-medium text-carbon-dark mb-3">{project.title}</h3>
+              <p className="text-pewter text-sm leading-relaxed mb-4">{project.description}</p>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-border">
+              {project.technologies.map((tech) => (
+                <TeslaBadge key={tech} size="sm">{tech}</TeslaBadge>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-    </section>
+
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {otherProjects.map((project) => (
+          <div
+            key={project.title}
+            className="bg-pure-white border border-border rounded-[4px] p-6 flex flex-col h-full transition-all duration-200 hover:border-pale-silver"
+          >
+            <div className="flex-1">
+              <div className="flex items-center justify-end gap-2 mb-4">
+                {project.github && (
+                  <Link
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-pewter hover:text-carbon-dark transition-colors"
+                  >
+                    <Github className="h-4 w-4" />
+                  </Link>
+                )}
+                {project.demo && (
+                  <Link
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-pewter hover:text-carbon-dark transition-colors"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                  </Link>
+                )}
+              </div>
+              <h3 className="text-base font-medium text-carbon-dark mb-2">{project.title}</h3>
+              <p className="text-pewter text-sm leading-relaxed mb-4">{project.description}</p>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-auto">
+              {project.technologies.map((tech) => (
+                <TeslaBadge key={tech} size="sm">{tech}</TeslaBadge>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-12 text-center">
+        <Link
+          href="https://github.com/Nesus3Ch4n"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tesla-btn-secondary"
+        >
+          Hechale un vistazo a mi Github
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Link>
+      </div>
+    </TeslaSection>
   )
 }

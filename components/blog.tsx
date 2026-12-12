@@ -1,90 +1,70 @@
 import Link from "next/link"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
+import { TeslaSection } from "@/components/ui/tesla-section"
+import { TeslaBadge } from "@/components/ui/tesla-badge"
 
 const blogPosts = [
   {
     title: "Muy pronto",
-    excerpt:
-      "Lorem...",
+    excerpt: "Lorem...",
     date: "15 Feb 2024",
     readTime: "2 min",
     category: "Arquitectura",
     slug: "#",
   }
-  
 ]
 
 export function Blog() {
   return (
-    <section id="blog" className="py-24 px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-16">
-          <p className="text-primary font-mono text-sm tracking-wider uppercase mb-2">
-            Blog
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-            Experiencias y Conocimiento
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">
-            Comparto mis experiencias, aprendizajes y reflexiones sobre desarrollo 
-            de software, arquitectura y las mejores practicas de la industria.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {blogPosts.map((post) => (
-            <Card
-              key={post.slug}
-              className="bg-card border-border hover:border-primary/50 transition-all group"
+    <TeslaSection
+      id="blog"
+      variant="white"
+      label="Blog"
+      title="Experiencias y Conocimiento"
+      description="Comparto mis experiencias, aprendizajes y reflexiones sobre desarrollo de software, arquitectura y las mejores practicas de la industria."
+    >
+      <div className="grid md:grid-cols-2 gap-6">
+        {blogPosts.map((post) => (
+          <div
+            key={post.slug}
+            className="bg-pure-white border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <TeslaBadge variant="primary">{post.category}</TeslaBadge>
+              <div className="flex items-center gap-4 text-pewter text-xs">
+                <span className="flex items-center gap-1">
+                  <Calendar className="h-4 w-4" />
+                  {post.date}
+                </span>
+                <span className="flex items-center gap-1">
+                  <Clock className="h-4 w-4" />
+                  {post.readTime}
+                </span>
+              </div>
+            </div>
+            <h3 className="text-lg font-medium text-carbon-dark mb-3">
+              <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
+                {post.title}
+              </Link>
+            </h3>
+            <p className="text-pewter text-sm leading-relaxed mb-4">{post.excerpt}</p>
+            <Link
+              href={`/blog/${post.slug}`}
+              className="inline-flex items-center text-primary text-sm font-medium hover:underline underline-offset-4"
             >
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <Badge variant="outline" className="text-primary border-primary/50">
-                    {post.category}
-                  </Badge>
-                  <div className="flex items-center gap-4 text-muted-foreground text-sm">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="h-4 w-4" />
-                      {post.date}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      {post.readTime}
-                    </span>
-                  </div>
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                  <Link href={`/blog/${post.slug}`} className="hover:underline underline-offset-4">
-                    {post.title}
-                  </Link>
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                  {post.excerpt}
-                </p>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="inline-flex items-center text-primary text-sm font-medium hover:underline underline-offset-4"
-                >
-                  Leer mas
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Button asChild variant="outline" size="lg">
-            <Link href="/blog">
-              En construccion
-              <ArrowRight className="ml-2 h-4 w-4" />
+              Leer mas
+              <ArrowRight className="ml-1 h-4 w-4" />
             </Link>
-          </Button>
-        </div>
+          </div>
+        ))}
       </div>
-    </section>
+
+      <div className="mt-12 text-center">
+        <Link href="/blog" className="tesla-btn-secondary">
+          En construccion
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Link>
+      </div>
+    </TeslaSection>
   )
 }

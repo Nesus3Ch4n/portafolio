@@ -1,5 +1,5 @@
-import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
+import { TeslaHeader } from "@/components/tesla-header"
+import { TeslaHero } from "@/components/tesla-hero"
 import { GnaGallery } from "@/components/gna-gallery"
 import { About } from "@/components/about"
 import { Skills } from "@/components/skills"
@@ -11,9 +11,9 @@ import { Footer } from "@/components/footer"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
-      <Header />
-      <Hero />
+    <main className="min-h-screen bg-pure-white">
+      <TeslaHeader />
+      <TeslaHero />
       <About />
       <Skills />
       <GnaGallery />
