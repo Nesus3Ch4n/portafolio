@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { DarkModeToggle } from "@/components/dark-mode-toggle"
 
 const navigation = [
   { name: "Inicio", href: "#inicio" },
@@ -102,7 +103,8 @@ export function TeslaHeader() {
           })}
         </div>
 
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-4">
+          <DarkModeToggle />
           <Link href="#contacto" className="tesla-btn-primary !min-h-[40px]">
             Contactar
           </Link>
@@ -128,6 +130,9 @@ export function TeslaHeader() {
                 </Link>
               )
             })}
+            <div className="flex items-center justify-between py-2 border-t border-border">
+              <DarkModeToggle />
+            </div>
             <Link
               href="#contacto"
               onClick={() => setMobileMenuOpen(false)}

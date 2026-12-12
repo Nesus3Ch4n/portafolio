@@ -88,9 +88,58 @@
   --element-gap: 1rem;
 }
 
-/* Force light mode only */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+}
+
+/* Dark mode tokens */
+.dark {
+  --color-background: #0A0A0A;
+  --color-foreground: #F4F4F4;
+  --color-card: #171A20;
+  --color-card-foreground: #F4F4F4;
+  --color-popover: #171A20;
+  --color-popover-foreground: #F4F4F4;
+  --color-secondary: #171A20;
+  --color-secondary-foreground: #F4F4F4;
+  --color-muted: #171A20;
+  --color-muted-foreground: #8E8E8E;
+  --color-accent: #171A20;
+  --color-accent-foreground: #F4F4F4;
+  --color-border: #2A2D33;
+  --color-input: #2A2D33;
+  --color-ring: #3E6AE1;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #F4F4F4;
+
+  --color-primary: #3E6AE1;
+  --color-primary-hover: #5a82e8;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-focus: rgba(62, 106, 225, 0.35);
+
+  --color-pure-white: #FFFFFF;
+  --color-light-ash: #1A1D23;
+  --color-carbon-dark: #F4F4F4;
+  --color-graphite: #D0D1D2;
+  --color-pewter: #A0A3A8;
+  --color-silver-fog: #8E8E8E;
+  --color-cloud-gray: #2A2D33;
+  --color-pale-silver: #393C41;
+  --color-frosted-glass: rgba(23, 26, 32, 0.85);
+
+  --color-pure-white: #FFFFFF;
+  --color-light-ash: #1A1D23;
+  --color-carbon-dark: #F4F4F4;
+  --color-graphite: #D0D1D2;
+  --color-pewter: #A0A3A8;
+  --color-silver-fog: #8E8E8E;
+  --color-cloud-gray: #2A2D33;
+  --color-pale-silver: #393C41;
+  --color-frosted-glass: rgba(23, 26, 32, 0.85);
+
+  --tesla-nav-bg: rgba(10, 10, 10, 0.85);
+  --tesla-card-bg: #171A20;
+  --tesla-card-border: #2A2D33;
 }
 
 @layer base {
@@ -145,28 +194,29 @@
     @apply inline-flex items-center justify-center gap-2 bg-transparent px-5 py-2.5 rounded-[4px] border border-border transition-all duration-150 hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed;
     min-height: 44px;
     font-size: 0.875rem;
-    color: var(--color-carbon-dark);
+    color: var(--color-foreground);
   }
   .tesla-btn-ghost {
     @apply inline-flex items-center justify-center gap-2 bg-transparent px-4 py-2 rounded-[4px] transition-all duration-150 hover:bg-muted;
     min-height: 40px;
     font-size: 0.875rem;
-    color: var(--color-carbon-dark);
+    color: var(--color-foreground);
   }
   .tesla-input {
     @apply w-full bg-background border border-input rounded-[4px] px-4 py-2.5 transition-all duration-150 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary disabled:opacity-50;
     min-height: 44px;
     font-size: 0.875rem;
-    color: var(--color-carbon-dark);
+    color: var(--color-foreground);
   }
   .tesla-textarea {
     min-height: 120px;
     resize: vertical;
+    color: var(--color-foreground);
   }
   .tesla-badge {
     @apply inline-flex items-center gap-1.5 bg-transparent border border-border rounded-full px-3 py-1 transition-all duration-150 hover:bg-muted;
     font-size: 0.75rem;
-    color: var(--color-graphite);
+    color: var(--color-muted-foreground);
   }
   .tesla-badge-primary {
     background-color: rgba(62,106,225,0.1);
@@ -175,7 +225,7 @@
   }
   .tesla-nav {
     @apply fixed top-0 left-0 right-0 z-50 border-b border-border transition-all duration-200;
-    background-color: rgba(255,255,255,0.8);
+    background-color: var(--tesla-nav-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
@@ -184,20 +234,20 @@
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-weight: 400;
-    color: var(--color-carbon-dark);
+    color: var(--color-foreground);
   }
   .tesla-display-lg {
     font-size: 3.5rem;
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-weight: 400;
-    color: var(--color-carbon-dark);
+    color: var(--color-foreground);
   }
   .tesla-title-lg {
     font-size: 1.5rem;
     line-height: 1.375;
     font-weight: 500;
-    color: var(--color-carbon-dark);
+    color: var(--color-foreground);
   }
   .tesla-caption {
     font-size: 0.75rem;
@@ -205,16 +255,16 @@
     line-height: 1.4;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-pewter);
+    color: var(--color-muted-foreground);
   }
   .tesla-label {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-carbon-dark);
+    color: var(--color-foreground);
   }
   .tesla-divider {
     @apply w-full h-px border-none;
-    background-color: var(--color-cloud-gray);
+    background-color: var(--color-border);
   }
 
   /* Scroll Reveal Animations */

@@ -132,10 +132,10 @@ export function GnaGallery() {
               disabled={!canScrollLeft}
               className={cn(
                 "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
-                "p-2 bg-light-ash/90 backdrop-blur-sm border border-border rounded-full",
+                "p-2 bg-pure-white/95 backdrop-blur-sm border border-border rounded-full shadow-md",
                 "text-pewter hover:text-carbon-dark transition-all duration-200",
-                "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
-                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-pure-white"
+                canScrollLeft ? "opacity-100 pointer-events-auto" : "opacity-50 pointer-events-none",
+                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] hover:bg-pure-white hover:-translate-x-4 hover:scale-105"
               )}
               aria-label="Imagen anterior"
             >
@@ -148,10 +148,10 @@ export function GnaGallery() {
               disabled={!canScrollRight}
               className={cn(
                 "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
-                "p-2 bg-light-ash/90 backdrop-blur-sm border border-border rounded-full",
+                "p-2 bg-pure-white/95 backdrop-blur-sm border border-border rounded-full shadow-md",
                 "text-pewter hover:text-carbon-dark transition-all duration-200",
-                "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
-                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-pure-white"
+                canScrollRight ? "opacity-100 pointer-events-auto" : "opacity-50 pointer-events-none",
+                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] hover:bg-pure-white hover:translate-x-4 hover:scale-105"
               )}
               aria-label="Siguiente imagen"
             >

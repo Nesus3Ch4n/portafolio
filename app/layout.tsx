@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { MouseProvider } from '@/components/MouseContext'
+import { ThemeProvider } from '@/components/theme-provider'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
@@ -46,15 +47,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="es" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body
         className="font-sans antialiased bg-background text-foreground"
         style={{ backgroundColor: '#FFFFFF', color: '#171A20' }}
       >
-        <MouseProvider>
-          {children}
-          <Analytics />
-        </MouseProvider>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+          <MouseProvider>
+            {children}
+            <Analytics />
+          </MouseProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
