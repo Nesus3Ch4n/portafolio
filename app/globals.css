@@ -216,4 +216,52 @@
     @apply w-full h-px border-none;
     background-color: var(--color-cloud-gray);
   }
+
+  /* Scroll Reveal Animations */
+  @keyframes tesla-reveal {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes tesla-reveal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .tesla-reveal {
+    opacity: 0;
+    animation: tesla-reveal 0.7s ease-out forwards;
+  }
+  .tesla-reveal-fade {
+    opacity: 0;
+    animation: tesla-reveal-fade 0.5s ease-out forwards;
+  }
+  /* Stagger delays */
+  .tesla-stagger-1 { animation-delay: 0ms; }
+  .tesla-stagger-2 { animation-delay: 80ms; }
+  .tesla-stagger-3 { animation-delay: 160ms; }
+  .tesla-stagger-4 { animation-delay: 240ms; }
+  .tesla-stagger-5 { animation-delay: 320ms; }
+  .tesla-stagger-6 { animation-delay: 400ms; }
+
+  /* Custom Cursor - desktop only */
+  @media (pointer: fine) {
+    body {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' stroke='%233E6AE1' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"), auto;
+    }
+    a, button, [role="button"], input, textarea, select, .tesla-btn-primary, .tesla-btn-secondary, .tesla-btn-ghost, .tesla-badge, .tesla-input, .tesla-textarea {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' stroke='%233E6AE1' stroke-width='2' fill='%233E6AE1'/%3E%3C/svg%3E"), pointer;
+    }
+    /* Reset for text inputs */
+    input[type="text"], input[type="email"], textarea {
+      cursor: text;
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .tesla-reveal, .tesla-reveal-fade {
+      animation: none;
+      opacity: 1;
+    }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
 }

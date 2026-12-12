@@ -18,7 +18,11 @@ export function TeslaHero() {
       id="inicio"
       className="relative min-h-screen flex flex-col justify-center bg-pure-white pt-24 pb-12 px-6 lg:px-8 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1200px] w-full">
+      {/* Atmospheric gradient - subtle depth */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--color-primary)_0%,_transparent_70%)] opacity-[0.03]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,_transparent_60%,_var(--color-light-ash)_100%)]" aria-hidden="true" />
+      
+      <div className="mx-auto max-w-[1200px] w-full relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="space-y-4">
