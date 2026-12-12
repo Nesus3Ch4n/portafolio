@@ -99,13 +99,6 @@ export function Contact() {
           >
             {isSubmitting ? "Enviando..." : "Enviar Mensaje"}
           </TeslaButton>
-
-          <p className="text-center text-xs text-pewter">
-            También puedes escribirme directamente a{' '}
-            <a href="mailto:jesus.cordoba@email.com" className="text-primary hover:underline font-medium">
-              jesus.cordoba@email.com
-            </a>
-          </p>
         </form>
       </div>
     </TeslaSection>

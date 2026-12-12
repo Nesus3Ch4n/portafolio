@@ -5,6 +5,14 @@ import { Github, Linkedin, ArrowDown } from "lucide-react"
 import { MouseGlowHero } from "@/components/ui/MouseGlow"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
 
+const Threads = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10c0-5.523-4.477-10-10-10z" />
+    <path d="M8 11c0-1.105.895-2 2-2h4c1.105 0 2 .895 2 2v2c0 1.105-.895 2-2 2h-4c-1.105 0-2-.895-2-2v-2z" />
+    <circle cx="12" cy="16.5" r="1.5" />
+  </svg>
+)
+
 const palabras = [
   'Backend & Arquitectura',
   'Frontend & UX',
@@ -72,6 +80,15 @@ export function TeslaHero() {
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-6 w-6" />
+              </Link>
+              <Link
+                href="https://www.threads.com/@_nesus.b"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pewter hover:text-carbon-dark transition-colors"
+                aria-label="Threads"
+              >
+                <Threads className="h-6 w-6" />
               </Link>
             </div>
           </div>

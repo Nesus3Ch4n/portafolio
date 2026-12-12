@@ -1,6 +1,14 @@
 import Link from "next/link"
 import { Github, Linkedin } from "lucide-react"
 
+const ThreadsIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10c0-5.523-4.477-10-10-10z" />
+    <path d="M8 11c0-1.105.895-2 2-2h4c1.105 0 2 .895 2 2v2c0 1.105-.895 2-2 2h-4c-1.105 0-2-.895-2-2v-2z" />
+    <circle cx="12" cy="16.5" r="1.5" />
+  </svg>
+)
+
 const social = [
   {
     name: "GitHub",
@@ -11,6 +19,11 @@ const social = [
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/jesus-felipe-cordoba-echandia-a5160723b/",
     icon: Linkedin,
+  },
+  {
+    name: "Threads",
+    href: "https://www.threads.com/@_nesus.b",
+    icon: ThreadsIcon,
   }
 ]
 
@@ -51,7 +64,7 @@ export function Footer() {
 
         <div className="mt-8 pt-8 border-t border-border">
           <p className="text-center text-sm text-pewter">
-            {currentYear} Jesus Felipe Cordoba Echandia. Todos los derechos reservados.
+            {currentYear} CORDIASOLVE | CEO JESUS FELIPE CORDOBA ECHANDIA. TODOS LOS DERECHOS RESERVADOS.
           </p>
         </div>
       </div>
