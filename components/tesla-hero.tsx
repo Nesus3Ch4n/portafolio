@@ -87,20 +87,16 @@ export function TeslaHero() {
           </div>
 
           <div className="hidden lg:flex justify-center items-center">
-            <div className="relative cursor-crosshair">
-              <div className="w-72 h-72 rounded-full bg-light-ash flex items-center justify-center relative">
-                <div className="w-64 h-64 rounded-full bg-cloud-gray flex items-center justify-center relative">
-                  <div className="w-56 h-56 rounded-full overflow-hidden relative border border-border/50">
-                    <Image
-                      src="/hero-photo.png"
-                      alt="Jesus Felipe Cordoba Echandia"
-                      fill
-                      className="object-cover object-center transition-transform duration-500"
-                      priority
-                      sizes="224px"
-                    />
-                  </div>
-                </div>
+            <div className="relative cursor-crosshair w-72 h-72">
+              <div className="absolute inset-0 rounded-full overflow-hidden border-2 border-border/30 bg-light-ash">
+                <Image
+                  src="/hero-photo.png"
+                  alt="Jesus Felipe Cordoba Echandia"
+                  fill
+                  className="object-cover object-center transition-transform duration-500"
+                  priority
+                  sizes="288px"
+                />
               </div>
               <MouseGlowHero />
             </div>
