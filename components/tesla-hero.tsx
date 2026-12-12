@@ -17,11 +17,11 @@ export function TeslaHero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex flex-col justify-center bg-pure-white pt-24 pb-12 px-6 lg:px-8 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center bg-background pt-24 pb-12 px-6 lg:px-8 overflow-hidden"
     >
       {/* Atmospheric gradient - subtle depth */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--color-primary)_0%,_transparent_70%)] opacity-[0.03]" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,_transparent_60%,_var(--color-light-ash)_100%)]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,_transparent_60%,_var(--color-secondary)_100%)]" aria-hidden="true" />
       
       <div className="mx-auto max-w-[1200px] w-full relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -30,10 +30,10 @@ export function TeslaHero() {
               <p className="tesla-caption !text-primary">
                 Ingeniero en Sistemas
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal text-carbon-dark leading-[1.1] tracking-tight text-balance">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground leading-[1.1] tracking-tight text-balance">
                 Jesus Felipe Cordoba Echandia
               </h1>
-              <p className="text-lg text-pewter leading-relaxed max-w-xl">
+              <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
                 Construyendo sistemas escalables que transforman datos complejos en decisiones claras.
               </p>
             </div>
@@ -60,7 +60,7 @@ export function TeslaHero() {
                 href="https://github.com/Nesus3Ch4n"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pewter hover:text-carbon-dark transition-colors"
+                className="text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="h-6 w-6" />
@@ -69,7 +69,7 @@ export function TeslaHero() {
                 href="https://www.linkedin.com/in/jesus-felipe-cordoba-echandia-a5160723b/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pewter hover:text-carbon-dark transition-colors"
+                className="text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-6 w-6" />
@@ -78,7 +78,7 @@ export function TeslaHero() {
                 href="https://www.threads.com/@_nesus.b"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pewter hover:text-carbon-dark transition-colors"
+                className="text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="Threads"
               >
                 <img src="/threads-icon.png" alt="Threads" className="h-6 w-6" />
@@ -88,7 +88,7 @@ export function TeslaHero() {
 
           <div className="hidden lg:flex justify-center items-center">
             <div className="relative cursor-crosshair w-72 h-auto min-h-[288px]">
-              <div className="rounded-[4px] overflow-visible border border-border/30 bg-light-ash p-1">
+              <div className="rounded-[4px] overflow-visible border border-border/30 bg-muted p-1">
                 <Image
                   src="/hero-photo.png"
                   alt="Jesus Felipe Cordoba Echandia"
@@ -106,7 +106,7 @@ export function TeslaHero() {
         <div className="mt-16 flex justify-center">
           <Link
             href="#sobre-mi"
-            className="flex flex-col items-center text-pewter hover:text-carbon-dark transition-colors"
+            className="flex flex-col items-center text-muted-foreground hover:text-foreground transition-colors"
           >
             <span className="text-sm mb-2">Descubre más</span>
             <ArrowDown className="h-5 w-5 animate-bounce" />

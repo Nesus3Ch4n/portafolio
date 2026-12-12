@@ -5,6 +5,7 @@ import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
 import { cn } from "@/lib/utils"
+import { useHorizontalWheel } from "@/hooks/useHorizontalWheel"
 
 const experience = [
   {
@@ -92,27 +93,27 @@ const experience = [
 function ExperienceCard({ job, index }: { job: typeof experience[0]; index: number }) {
   return (
     <div className="relative flex-shrink-0 w-[380px] sm:w-[420px] snap-center">
-      <div className="group bg-pure-white border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+      <div className="group bg-card border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <div className="p-5">
           <div className="flex items-center gap-2 mb-3">
-            <div className="p-2 bg-light-ash rounded-[4px] flex-shrink-0">
-              <Briefcase className="h-5 w-5 text-carbon-dark" />
+            <div className="p-2 bg-muted rounded-[4px] flex-shrink-0">
+              <Briefcase className="h-5 w-5 text-foreground" />
             </div>
-            <div className="text-xs font-mono text-pewter bg-light-ash px-2.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
+            <div className="text-xs font-mono text-muted-foreground bg-muted px-2.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
               {job.period}
             </div>
           </div>
-          <h3 className="text-base font-medium text-carbon-dark mb-1 line-clamp-2">{job.title}</h3>
+          <h3 className="text-base font-medium text-foreground mb-1 line-clamp-2">{job.title}</h3>
           <p className="text-primary text-sm font-medium mb-3">{job.company}</p>
-          <p className="text-pewter leading-relaxed mb-4 text-sm">{job.description}</p>
+          <p className="text-muted-foreground leading-relaxed mb-4 text-sm">{job.description}</p>
           {job.achievements && job.achievements.length > 0 && (
             <div className="mb-4 border-t border-border pt-4">
-              <p className="text-xs font-medium text-carbon-dark mb-2 uppercase tracking-wider">Logros clave</p>
+              <p className="text-xs font-medium text-foreground mb-2 uppercase tracking-wider">Logros clave</p>
               <ul className="space-y-2">
                 {job.achievements.map((achievement, idx) => (
-                  <li key={idx} className="flex gap-2 text-xs text-pewter leading-relaxed">
+                  <li key={idx} className="flex gap-2 text-xs text-muted-foreground leading-relaxed">
                     <span className="text-primary flex-shrink-0 mt-0.5">•</span>
-                    <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-graphite">$1</strong>') }} />
+                    <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>') }} />
                   </li>
                 ))}
               </ul>
@@ -133,6 +134,8 @@ export function About() {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [scrollState, setScrollState] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
 
+  useHorizontalWheel(scrollRef)
+
   const updateScroll = useCallback(() => {
     if (scrollRef.current) {
       const left = scrollRef.current.scrollLeft
@@ -152,7 +155,7 @@ export function About() {
   return (
     <TeslaSection
       id="sobre-mi"
-      variant="white"
+      variant="default"
       label="Sobre Mí"
       title="Experiencia Profesional"
       description="Soy un ingeniero en sistemas apasionado por crear soluciones tecnologicas que impactan positivamente en las organizaciones. Con experiencia en desarrollo full stack y automatización de procesos, he trabajado en proyectos que optimizan tiempos y recursos de manera significativa. Desliza para ver más."
@@ -162,12 +165,6 @@ export function About() {
           ref={scrollRef}
           className="flex gap-4 pb-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
           onScroll={updateScroll}
-          onWheel={(e) => {
-            if (e.deltaY !== 0) {
-              e.currentTarget.scrollLeft += e.deltaY
-              e.preventDefault()
-            }
-          }}
         >
           {experience.map((job, index) => (
             <ExperienceCard key={index} job={job} index={index} />
@@ -180,7 +177,7 @@ export function About() {
             "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
             scrollState.canLeft ? "opacity-100" : "opacity-0"
           )}
-          style={{ background: "linear-gradient(90deg, var(--color-pure-white), transparent)" }}
+          style={{ background: "linear-gradient(90deg, var(--color-background), transparent)" }}
         />
 
         {/* Gradient fade right */}
@@ -189,7 +186,7 @@ export function About() {
             "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
             scrollState.canRight ? "opacity-100" : "opacity-0"
           )}
-          style={{ background: "linear-gradient(270deg, var(--color-pure-white), transparent)" }}
+          style={{ background: "linear-gradient(270deg, var(--color-background), transparent)" }}
         />
 
         {/* Nav button left */}
@@ -198,8 +195,8 @@ export function About() {
           disabled={!scrollState.canLeft}
           className={cn(
             "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
-            "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
-            "text-pewter hover:text-carbon-dark transition-all duration-200",
+            "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+            "text-muted-foreground hover:text-foreground transition-all duration-200",
             "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
             "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
           )}
@@ -214,8 +211,8 @@ export function About() {
           disabled={!scrollState.canRight}
           className={cn(
             "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
-            "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
-            "text-pewter hover:text-carbon-dark transition-all duration-200",
+            "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+            "text-muted-foreground hover:text-foreground transition-all duration-200",
             "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
             "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
           )}

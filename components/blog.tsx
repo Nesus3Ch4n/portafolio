@@ -18,7 +18,7 @@ export function Blog() {
   return (
     <TeslaSection
       id="blog"
-      variant="white"
+      variant="default"
       label="Blog"
       title="Experiencias y Conocimiento"
       description="Comparto mis experiencias, aprendizajes y reflexiones sobre desarrollo de software, arquitectura y las mejores practicas de la industria."
@@ -27,11 +27,11 @@ export function Blog() {
         {blogPosts.map((post) => (
           <div
             key={post.slug}
-            className="bg-pure-white border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
+            className="bg-card border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
           >
             <div className="flex items-center justify-between mb-4">
               <TeslaBadge variant="primary">{post.category}</TeslaBadge>
-              <div className="flex items-center gap-4 text-pewter text-xs">
+              <div className="flex items-center gap-4 text-muted-foreground text-xs">
                 <span className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
                   {post.date}
@@ -42,12 +42,12 @@ export function Blog() {
                 </span>
               </div>
             </div>
-            <h3 className="text-lg font-medium text-carbon-dark mb-3">
+            <h3 className="text-lg font-medium text-foreground mb-3">
               <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
                 {post.title}
               </Link>
             </h3>
-            <p className="text-pewter text-sm leading-relaxed mb-4">{post.excerpt}</p>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-4">{post.excerpt}</p>
             <Link
               href={`/blog/${post.slug}`}
               className="inline-flex items-center text-primary text-sm font-medium hover:underline underline-offset-4"

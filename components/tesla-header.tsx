@@ -66,10 +66,10 @@ export function TeslaHeader() {
       <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 lg:px-8">
         <div className="flex lg:flex-1">
           <Link href="#inicio" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-[4px] bg-carbon-dark flex items-center justify-center">
-              <span className="text-white font-medium text-sm">JC</span>
+            <div className="h-8 w-8 rounded-[4px] bg-primary flex items-center justify-center">
+              <span className="text-primary-foreground font-medium text-sm">JC</span>
             </div>
-            <span className="text-carbon-dark font-medium text-sm hidden sm:block">
+            <span className="text-foreground font-medium text-sm hidden sm:block">
               Jesus Cordoba
             </span>
           </Link>
@@ -94,7 +94,7 @@ export function TeslaHeader() {
                 href={item.href}
                 className={cn(
                   "text-sm font-medium transition-colors duration-150",
-                  isActive ? "text-carbon-dark" : "text-pewter hover:text-carbon-dark"
+                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {item.name}
@@ -112,7 +112,7 @@ export function TeslaHeader() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-border bg-pure-white">
+        <div className="lg:hidden border-t border-border bg-background">
           <div className="space-y-1 px-6 py-4">
             {navigation.map((item) => {
               const isActive = activeSection === item.href.replace("#", "")
@@ -123,7 +123,7 @@ export function TeslaHeader() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
                     "block py-2 text-sm font-medium transition-colors",
-                    isActive ? "text-carbon-dark" : "text-pewter hover:text-carbon-dark"
+                    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {item.name}

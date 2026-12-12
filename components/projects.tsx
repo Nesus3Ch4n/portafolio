@@ -6,6 +6,7 @@ import { ExternalLink, Github, ChevronLeft, ChevronRight, ArrowRight } from "luc
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
 import { cn } from "@/lib/utils"
+import { useHorizontalWheel } from "@/hooks/useHorizontalWheel"
 
 interface Project {
   id: number
@@ -109,7 +110,7 @@ const projects: Project[] = [
 function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="relative flex-shrink-0 w-[360px] sm:w-[400px] md:w-[440px] snap-center">
-      <div className="group bg-pure-white border border-border rounded-[4px] p-6 h-full transition-all duration-300 hover:border-pale-silver hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+      <div className="group bg-card border border-border rounded-[4px] p-6 h-full transition-all duration-300 hover:border-pale-silver hover:shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
         <div className="flex items-start justify-between gap-3 mb-4">
           <TeslaBadge variant="primary">Destacado</TeslaBadge>
           <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -118,7 +119,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pewter hover:text-carbon-dark transition-colors p-1.5 rounded-[4px] hover:bg-light-ash"
+                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-[4px] hover:bg-muted"
                 aria-label={`GitHub - ${project.title}`}
               >
                 <Github className="h-5 w-5" />
@@ -129,7 +130,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pewter hover:text-carbon-dark transition-colors p-1.5 rounded-[4px] hover:bg-light-ash"
+                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-[4px] hover:bg-muted"
                 aria-label={`Demo - ${project.title}`}
               >
                 <ExternalLink className="h-5 w-5" />
@@ -137,7 +138,7 @@ function ProjectCard({ project }: { project: Project }) {
             )}
           </div>
         </div>
-        <h3 className="text-lg font-medium text-carbon-dark mb-3 line-clamp-2 group-hover:text-primary transition-colors">{project.title}</h3>
+        <h3 className="text-lg font-medium text-foreground mb-3 line-clamp-2 group-hover:text-primary transition-colors">{project.title}</h3>
         {project.metrics && project.metrics.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-3">
             {project.metrics.map((metric, i) => (
@@ -150,7 +151,7 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </div>
         )}
-        <p className="text-pewter text-sm leading-relaxed mb-4 line-clamp-3">{project.description}</p>
+        <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">{project.description}</p>
         <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
           {project.technologies.map((tech) => (
             <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
@@ -164,14 +165,14 @@ function ProjectCard({ project }: { project: Project }) {
 function OtherProjectCard({ project }: { project: Project }) {
   return (
     <div className="relative flex-shrink-0 w-[320px] sm:w-[360px] md:w-[380px] snap-center">
-      <div className="group bg-pure-white border border-border rounded-[4px] p-5 h-full transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+      <div className="group bg-card border border-border rounded-[4px] p-5 h-full transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <div className="flex items-center justify-end gap-1.5 mb-3">
           {project.github && (
             <Link
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-pewter hover:text-carbon-dark transition-colors p-1 rounded-[4px] hover:bg-light-ash"
+              className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-[4px] hover:bg-muted"
               aria-label={`GitHub - ${project.title}`}
             >
               <Github className="h-4 w-4" />
@@ -182,14 +183,14 @@ function OtherProjectCard({ project }: { project: Project }) {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-pewter hover:text-carbon-dark transition-colors p-1 rounded-[4px] hover:bg-light-ash"
+              className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-[4px] hover:bg-muted"
               aria-label={`Demo - ${project.title}`}
             >
               <ExternalLink className="h-4 w-4" />
             </Link>
           )}
         </div>
-        <h3 className="text-base font-medium text-carbon-dark mb-2 line-clamp-1 group-hover:text-primary transition-colors">{project.title}</h3>
+        <h3 className="text-base font-medium text-foreground mb-2 line-clamp-1 group-hover:text-primary transition-colors">{project.title}</h3>
         {project.metrics && project.metrics.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-2">
             {project.metrics.map((metric, i) => (
@@ -202,7 +203,7 @@ function OtherProjectCard({ project }: { project: Project }) {
             ))}
           </div>
         )}
-        <p className="text-pewter text-sm leading-relaxed mb-3 line-clamp-2">{project.description}</p>
+        <p className="text-muted-foreground text-sm leading-relaxed mb-3 line-clamp-2">{project.description}</p>
         <div className="flex flex-wrap gap-1 mt-auto">
           {project.technologies.map((tech) => (
             <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
@@ -221,6 +222,9 @@ export function Projects() {
   const [otherScroll, setOtherScroll] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
   const featuredRef = useRef<HTMLDivElement>(null)
   const otherRef = useRef<HTMLDivElement>(null)
+
+  useHorizontalWheel(featuredRef)
+  useHorizontalWheel(otherRef)
 
   const updateScroll = useCallback((ref: React.RefObject<HTMLDivElement>, setter: React.Dispatch<React.SetStateAction<{ left: number; max: number; canLeft: boolean; canRight: boolean }>>) => {
     if (ref.current) {
@@ -242,7 +246,7 @@ export function Projects() {
   return (
     <TeslaSection
       id="proyectos"
-      variant="white"
+      variant="default"
       label="Proyectos"
       title="Trabajo Destacado"
       description="Una selección de proyectos que demuestran mi experiencia en desarrollo de software y resolución de problemas complejos. Desliza para ver más."
@@ -254,12 +258,6 @@ export function Projects() {
             ref={featuredRef}
             className="flex gap-4 pb-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
             onScroll={() => updateScroll(featuredRef, setFeaturedScroll)}
-            onWheel={(e) => {
-              if (e.deltaY !== 0) {
-                e.currentTarget.scrollLeft += e.deltaY
-                e.preventDefault()
-              }
-            }}
           >
             {featuredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
@@ -272,7 +270,7 @@ export function Projects() {
               "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
               featuredScroll.canLeft ? "opacity-100" : "opacity-0"
             )}
-            style={{ background: "linear-gradient(90deg, var(--color-pure-white), transparent)" }}
+            style={{ background: "linear-gradient(90deg, var(--color-background), transparent)" }}
           />
 
           {/* Gradient fade right */}
@@ -281,7 +279,7 @@ export function Projects() {
               "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
               featuredScroll.canRight ? "opacity-100" : "opacity-0"
             )}
-            style={{ background: "linear-gradient(270deg, var(--color-pure-white), transparent)" }}
+            style={{ background: "linear-gradient(270deg, var(--color-background), transparent)" }}
           />
 
           {/* Nav left */}
@@ -290,8 +288,8 @@ export function Projects() {
             disabled={!featuredScroll.canLeft}
             className={cn(
               "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
-              "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
-              "text-pewter hover:text-carbon-dark transition-all duration-200",
+              "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+              "text-muted-foreground hover:text-foreground transition-all duration-200",
               "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
               "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
             )}
@@ -306,8 +304,8 @@ export function Projects() {
             disabled={!featuredScroll.canRight}
             className={cn(
               "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
-              "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
-              "text-pewter hover:text-carbon-dark transition-all duration-200",
+              "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+              "text-muted-foreground hover:text-foreground transition-all duration-200",
               "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
               "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
             )}
@@ -324,7 +322,7 @@ export function Projects() {
                 onClick={() => featuredRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
                 className={cn(
                   "w-2 h-2 rounded-full transition-all duration-200",
-                  Math.abs(featuredScroll.left - (i * 432)) < 220 ? "bg-primary w-6" : "bg-cloud-gray hover:bg-pale-silver"
+                  Math.abs(featuredScroll.left - (i * 432)) < 220 ? "bg-primary w-6" : "bg-border hover:bg-pale-silver"
                 )}
                 aria-label={`Ver proyecto destacado ${i + 1}`}
               />
@@ -337,19 +335,13 @@ export function Projects() {
       {otherProjects.length > 0 && (
         <>
           <div className="mb-6 flex items-center justify-between">
-            <h3 className="text-lg font-medium text-carbon-dark">Otros Proyectos</h3>
+            <h3 className="text-lg font-medium text-foreground">Otros Proyectos</h3>
           </div>
           <div className="relative">
             <div
               ref={otherRef}
               className="flex gap-4 pb-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
               onScroll={() => updateScroll(otherRef, setOtherScroll)}
-              onWheel={(e) => {
-                if (e.deltaY !== 0) {
-                  e.currentTarget.scrollLeft += e.deltaY
-                  e.preventDefault()
-                }
-              }}
             >
               {otherProjects.map((project) => (
                 <OtherProjectCard key={project.id} project={project} />
@@ -361,14 +353,14 @@ export function Projects() {
                 "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
                 otherScroll.canLeft ? "opacity-100" : "opacity-0"
               )}
-              style={{ background: "linear-gradient(90deg, var(--color-pure-white), transparent)" }}
+              style={{ background: "linear-gradient(90deg, var(--color-background), transparent)" }}
             />
             <div
               className={cn(
                 "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
                 otherScroll.canRight ? "opacity-100" : "opacity-0"
               )}
-              style={{ background: "linear-gradient(270deg, var(--color-pure-white), transparent)" }}
+              style={{ background: "linear-gradient(270deg, var(--color-background), transparent)" }}
             />
 
             <button
@@ -376,8 +368,8 @@ export function Projects() {
               disabled={!otherScroll.canLeft}
               className={cn(
                 "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
-                "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
-                "text-pewter hover:text-carbon-dark transition-all duration-200",
+                "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+                "text-muted-foreground hover:text-foreground transition-all duration-200",
                 "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
                 "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
               )}
@@ -391,8 +383,8 @@ export function Projects() {
               disabled={!otherScroll.canRight}
               className={cn(
                 "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
-                "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
-                "text-pewter hover:text-carbon-dark transition-all duration-200",
+                "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+                "text-muted-foreground hover:text-foreground transition-all duration-200",
                 "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
                 "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
               )}
@@ -408,7 +400,7 @@ export function Projects() {
                   onClick={() => otherRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
                   className={cn(
                     "w-1.5 h-1.5 rounded-full transition-all duration-200",
-                    Math.abs(otherScroll.left - (i * 380)) < 200 ? "bg-primary w-5" : "bg-cloud-gray hover:bg-pale-silver"
+                    Math.abs(otherScroll.left - (i * 380)) < 200 ? "bg-primary w-5" : "bg-border hover:bg-pale-silver"
                   )}
                   aria-label={`Ver proyecto ${i + 1}`}
                 />

@@ -23,17 +23,17 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-border bg-pure-white">
+    <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-[1200px] px-6 py-12 lg:px-8">
         <div className="flex flex-col items-center gap-8">
           <div className="flex flex-col items-center gap-4 text-center">
             <Link href="#inicio" className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-[4px] bg-carbon-dark flex items-center justify-center">
-                <span className="text-white font-medium text-sm">JC</span>
+              <div className="h-8 w-8 rounded-[4px] bg-primary flex items-center justify-center">
+                <span className="text-primary-foreground font-medium text-sm">JC</span>
               </div>
-              <span className="text-carbon-dark font-medium text-sm">Jesus Cordoba</span>
+              <span className="text-foreground font-medium text-sm">Jesus Cordoba</span>
             </Link>
-            <p className="text-sm text-pewter max-w-xs leading-relaxed">
+            <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
               En cada software desarrollado reside una galaxia de historias; permite que la fuerza me guíe para ser parte de la tuya.
             </p>
           </div>
@@ -45,7 +45,7 @@ export function Footer() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pewter hover:text-carbon-dark transition-colors"
+                className="text-muted-foreground hover:text-foreground transition-colors"
                 aria-label={item.name}
               >
                 {item.icon === "threads" ? (
@@ -59,7 +59,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 pt-8 border-t border-border">
-          <p className="text-center text-sm text-pewter">
+          <p className="text-center text-sm text-muted-foreground">
             {currentYear} CORDIASOLVE | CEO JESUS FELIPE CORDOBA ECHANDIA. TODOS LOS DERECHOS RESERVADOS.
           </p>
         </div>

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 interface TeslaSectionProps extends HTMLAttributes<HTMLElement> {
   id?: string
-  variant?: "white" | "ash"
+  variant?: "default" | "alt"
   narrow?: boolean
   label?: string
   title?: string
@@ -20,7 +20,7 @@ const TeslaSection = forwardRef<HTMLElement, TeslaSectionProps>(
     {
       className,
       id,
-      variant = "white",
+      variant = "default",
       narrow = false,
       label,
       title,
@@ -55,7 +55,6 @@ const TeslaSection = forwardRef<HTMLElement, TeslaSectionProps>(
     const childrenWithStagger = staggerChildren && isVisible
       ? React.Children.map(children, (child, index) => {
           if (!isValidElement(child)) return child
-          // Only add className if the child accepts it (has props.className or is a DOM element)
           const childProps = child.props as Record<string, unknown>
           const hasClassName = 'className' in childProps || 'class' in childProps
           if (!hasClassName) return child
@@ -82,7 +81,7 @@ const TeslaSection = forwardRef<HTMLElement, TeslaSectionProps>(
         id={id}
         className={cn(
           "w-full py-16 lg:py-24 px-6 lg:px-8",
-          variant === "white" ? "bg-pure-white" : "bg-light-ash",
+          variant === "default" ? "bg-background" : "bg-secondary",
           reveal && !isVisible && "tesla-reveal",
           className
         )}
@@ -93,14 +92,14 @@ const TeslaSection = forwardRef<HTMLElement, TeslaSectionProps>(
             <div className={cn("mb-12 lg:mb-16", centered && "text-center", reveal && "tesla-reveal tesla-stagger-1")}>
               {label && <p className="tesla-caption mb-3">{label}</p>}
               {title && (
-                <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-carbon-dark mb-4 leading-[1.15]">
+                <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-foreground mb-4 leading-[1.15]">
                   {title}
                 </h2>
               )}
               {description && (
                 <p
                   className={cn(
-                    "text-lg leading-relaxed text-pewter max-w-3xl",
+                    "text-lg leading-relaxed text-muted-foreground max-w-3xl",
                     centered && "mx-auto"
                   )}
                 >

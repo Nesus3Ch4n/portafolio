@@ -45,7 +45,7 @@ export function Skills() {
   return (
     <TeslaSection
       id="habilidades"
-      variant="ash"
+      variant="alt"
       centered
       label="Habilidades Tecnicas"
       title="Stack Tecnologico"
@@ -55,17 +55,17 @@ export function Skills() {
         {skillCategories.map((category) => (
           <div
             key={category.title}
-            className="bg-pure-white border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
+            className="bg-card border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-light-ash rounded-[4px]">
-                <category.icon className="h-5 w-5 text-carbon-dark" />
+              <div className="p-2 bg-muted rounded-[4px]">
+                <category.icon className="h-5 w-5 text-foreground" />
               </div>
-              <h3 className="font-medium text-carbon-dark text-sm">{category.title}</h3>
+              <h3 className="font-medium text-foreground text-sm">{category.title}</h3>
             </div>
             <ul className="space-y-2">
               {category.skills.map((skill) => (
-                <li key={skill} className="text-sm text-pewter">
+                <li key={skill} className="text-sm text-muted-foreground">
                   {skill}
                 </li>
               ))}

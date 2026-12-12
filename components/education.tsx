@@ -5,6 +5,7 @@ import { GraduationCap, Award, Calendar, ChevronLeft, ChevronRight, X } from "lu
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
 import { cn } from "@/lib/utils"
+import { useHorizontalWheel } from "@/hooks/useHorizontalWheel"
 
 const education = [
   {
@@ -75,15 +76,15 @@ function EducationCard({ edu, index }: { edu: typeof education[0]; index: number
 
   return (
     <div className="relative flex-shrink-0 w-[340px] sm:w-[380px] snap-center">
-      <div className="group bg-pure-white border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+      <div className="group bg-card border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <div className="p-4">
-          <div className="flex items-center gap-2 text-pewter text-xs mb-2">
+          <div className="flex items-center gap-2 text-muted-foreground text-xs mb-2">
             <Calendar className="h-3.5 w-3.5" />
             <span className="font-mono text-[11px]">{edu.period}</span>
           </div>
-          <h4 className="text-sm font-medium text-carbon-dark mb-1 line-clamp-1">{edu.degree}</h4>
+          <h4 className="text-sm font-medium text-foreground mb-1 line-clamp-1">{edu.degree}</h4>
           <p className="text-primary text-xs font-medium mb-2 line-clamp-1">{edu.institution}</p>
-          <p className="text-pewter text-xs leading-relaxed mb-3 min-h-[2.5rem]">{displayText}</p>
+          <p className="text-muted-foreground text-xs leading-relaxed mb-3 min-h-[2.5rem]">{displayText}</p>
           {isLong && (
             <button
               onClick={() => setExpanded(!expanded)}
@@ -102,13 +103,13 @@ function EducationCard({ edu, index }: { edu: typeof education[0]; index: number
 function CertificationCard({ cert }: { cert: typeof certifications[0] }) {
   return (
     <div className="relative flex-shrink-0 w-[300px] sm:w-[340px] snap-center">
-      <div className="group bg-pure-white border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+      <div className="group bg-card border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <div className="p-4">
           <div className="flex items-start justify-between gap-2 mb-2">
             <TeslaBadge size="sm">{cert.year}</TeslaBadge>
           </div>
-          <h4 className="font-medium text-carbon-dark text-sm mb-1">{cert.name}</h4>
-          <p className="text-pewter text-xs mb-2">{cert.issuer}</p>
+          <h4 className="font-medium text-foreground text-sm mb-1">{cert.name}</h4>
+          <p className="text-muted-foreground text-xs mb-2">{cert.issuer}</p>
           <p className="text-[11px] text-primary font-medium">{cert.type}</p>
         </div>
       </div>
@@ -121,10 +122,10 @@ function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose:
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-pure-white border border-border rounded-[4px] max-w-md w-full max-h-[80vh] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)]" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-card border border-border rounded-[4px] max-w-md w-full max-h-[80vh] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between p-4 border-b border-border">
-          <h3 className="text-lg font-medium text-carbon-dark">{title}</h3>
-          <button onClick={onClose} className="p-1 text-pewter hover:text-carbon-dark transition-colors rounded-[4px] hover:bg-light-ash" aria-label="Cerrar">
+          <h3 className="text-lg font-medium text-foreground">{title}</h3>
+          <button onClick={onClose} className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-[4px] hover:bg-muted" aria-label="Cerrar">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -152,6 +153,7 @@ function CarouselSection<T>({
   gap?: number
 }) {
   const scrollRef = useRef<HTMLDivElement>(null)
+  useHorizontalWheel(scrollRef)
   const [scrollState, setScrollState] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
 
   const updateScroll = useCallback(() => {
@@ -172,22 +174,16 @@ function CarouselSection<T>({
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-2 bg-pure-white border border-border rounded-[4px]">
+        <div className="p-2 bg-card border border-border rounded-[4px]">
           {icon}
         </div>
-        <h3 className="text-lg font-medium text-carbon-dark">{title}</h3>
+        <h3 className="text-lg font-medium text-foreground">{title}</h3>
       </div>
       <div className="relative">
         <div
           ref={scrollRef}
           className="flex gap-4 pb-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
           onScroll={updateScroll}
-          onWheel={(e) => {
-            if (e.deltaY !== 0) {
-              e.currentTarget.scrollLeft += e.deltaY
-              e.preventDefault()
-            }
-          }}
         >
           {items.map((item, index) => renderCard(item, index))}
         </div>
@@ -198,7 +194,7 @@ function CarouselSection<T>({
             "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
             scrollState.canLeft ? "opacity-100" : "opacity-0"
           )}
-          style={{ background: "linear-gradient(90deg, var(--color-light-ash), transparent)" }}
+          style={{ background: "linear-gradient(90deg, var(--color-background), transparent)" }}
         />
 
         {/* Gradient fade right */}
@@ -207,7 +203,7 @@ function CarouselSection<T>({
             "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
             scrollState.canRight ? "opacity-100" : "opacity-0"
           )}
-          style={{ background: "linear-gradient(270deg, var(--color-light-ash), transparent)" }}
+          style={{ background: "linear-gradient(270deg, var(--color-background), transparent)" }}
         />
 
         {/* Nav left */}
@@ -216,10 +212,10 @@ function CarouselSection<T>({
           disabled={!scrollState.canLeft}
           className={cn(
             "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
-            "p-2 bg-light-ash/90 backdrop-blur-sm border border-border rounded-full",
-            "text-pewter hover:text-carbon-dark transition-all duration-200",
+            "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+            "text-muted-foreground hover:text-foreground transition-all duration-200",
             "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
-            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-pure-white"
+            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-card"
           )}
           aria-label={`${title} anterior`}
         >
@@ -232,10 +228,10 @@ function CarouselSection<T>({
           disabled={!scrollState.canRight}
           className={cn(
             "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
-            "p-2 bg-light-ash/90 backdrop-blur-sm border border-border rounded-full",
-            "text-pewter hover:text-carbon-dark transition-all duration-200",
+            "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+            "text-muted-foreground hover:text-foreground transition-all duration-200",
             "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
-            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-pure-white"
+            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-card"
           )}
           aria-label={`Siguiente ${title.toLowerCase()}`}
         >
@@ -250,7 +246,7 @@ function CarouselSection<T>({
               onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
               className={cn(
                 "w-2 h-2 rounded-full transition-all duration-200",
-                Math.abs(scrollState.left - (i * (cardWidth + gap))) < (cardWidth / 2 + gap) ? "bg-primary w-6" : "bg-cloud-gray hover:bg-pale-silver"
+                Math.abs(scrollState.left - (i * (cardWidth + gap))) < (cardWidth / 2 + gap) ? "bg-primary w-6" : "bg-border hover:bg-pale-silver"
               )}
               aria-label={`Ver ${title.toLowerCase()} ${i + 1}`}
             />
@@ -271,7 +267,7 @@ export function Education() {
   return (
     <TeslaSection
       id="educacion"
-      variant="ash"
+      variant="alt"
       centered
       label="Formacion"
       title="Educacion y Certificaciones"
@@ -280,7 +276,7 @@ export function Education() {
       <div className="grid lg:grid-cols-2 gap-12">
         <CarouselSection
           title="Educacion"
-          icon={<GraduationCap className="h-5 w-5 text-carbon-dark" />}
+          icon={<GraduationCap className="h-5 w-5 text-foreground" />}
           items={education}
           renderCard={(edu, index) => <EducationCard key={index} edu={edu} index={index} />}
           cardWidth={360}
@@ -288,7 +284,7 @@ export function Education() {
 
         <CarouselSection
           title="Certificaciones"
-          icon={<Award className="h-5 w-5 text-carbon-dark" />}
+          icon={<Award className="h-5 w-5 text-foreground" />}
           items={certifications}
           renderCard={(cert) => <CertificationCard key={cert.name} cert={cert} />}
           cardWidth={320}
@@ -300,7 +296,7 @@ export function Education() {
         onClose={() => setModalContent(null)}
         title={modalContent?.title || ""}
       >
-        <p className="text-pewter text-sm leading-relaxed whitespace-pre-wrap">{modalContent?.content || ""}</p>
+        <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-wrap">{modalContent?.content || ""}</p>
       </Modal>
     </TeslaSection>
   )
