@@ -34,7 +34,7 @@ export function Footer() {
               <span className="text-foreground font-semibold text-base">Jesus Cordoba</span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
-              En cada software desarrollado reside una galaxia de historias; permite que la fuerza me guíe para ser parte de la tuya.
+              Ayudo a empresas a automatizar procesos y escalar con tecnología. Escríbeme y lo hacemos realidad.
             </p>
           </div>
 
