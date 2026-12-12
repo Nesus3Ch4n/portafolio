@@ -1,34 +1,58 @@
 "use client"
 
 import { useState } from "react"
-import { Send } from "lucide-react"
+import { ArrowRight, Check, ShieldCheck } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
-import { TeslaInput, TeslaTextarea } from "@/components/ui/tesla-input"
-import { TeslaButton } from "@/components/ui/tesla-button"
+
+const serviceOptions = [
+  "Proyecto freelance",
+  "Colaboración",
+  "Oferta laboral",
+  "Otro / aún no lo sé",
+]
 
 export function Contact() {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
-    subject: "",
+    company: "",
+    phone: "",
+    service: "",
     message: "",
+    website: "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
+  const [feedback, setFeedback] = useState("")
+
+  const set = (key: keyof typeof formState) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => setFormState((s) => ({ ...s, [key]: e.target.value }))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setFeedback("")
     try {
+      // Honeypot anti-spam: los bots lo llenan, los humanos no lo ven
+      if (formState.website) {
+        setStatus("success")
+        return
+      }
       await new Promise((resolve) => setTimeout(resolve, 1000))
-      setSubmitStatus("success")
-      setFormState({ name: "", email: "", subject: "", message: "" })
+      setStatus("success")
+      setFormState({ name: "", email: "", company: "", phone: "", service: "", message: "", website: "" })
     } catch {
-      setSubmitStatus("error")
+      setStatus("error")
+      setFeedback("No se pudo enviar el mensaje. Inténtalo de nuevo.")
     } finally {
       setIsSubmitting(false)
-      setTimeout(() => setSubmitStatus("idle"), 5000)
     }
+  }
+
+  const resetForm = () => {
+    setStatus("idle")
+    setFeedback("")
   }
 
   return (
@@ -38,69 +62,184 @@ export function Contact() {
       centered
       label="Contacto"
       title="Trabajemos Juntos"
-      description="Estoy disponible para proyectos freelance, colaboraciones o simplemente para conversar sobre tecnologia. Completa el formulario y te responderé lo antes posible."
+      description="Estoy disponible para proyectos freelance, colaboraciones o simplemente para conversar sobre tecnología. Cuéntame qué tienes en mente."
     >
-      <div className="max-w-xl mx-auto w-full">
-        <form onSubmit={handleSubmit} className="space-y-5 bg-card border border-border rounded-none p-6 sm:p-8">
-          {submitStatus === "success" && (
-            <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-[4px] text-green-800 text-sm flex items-center gap-2">
-              <svg className="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
-              ¡Mensaje enviado correctamente! Te contactaré pronto.
+      <div className="max-w-2xl mx-auto w-full text-left">
+        {status === "success" ? (
+          <div className="cs-form-success" role="status">
+            <Check size={20} className="text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <h3>¡Mensaje recibido!</h3>
+              <p>
+                Gracias por escribir. Te responderé lo antes posible, normalmente en menos de 48 horas.
+              </p>
+              <button type="button" onClick={resetForm} className="tesla-btn-ghost !px-0 mt-3 !min-h-0 !text-primary">
+                Enviar otro mensaje
+                <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
-          )}
-          {submitStatus === "error" && (
-            <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-[4px] text-red-800 text-sm flex items-center gap-2">
-              <svg className="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm8.707-7.293a1 1 0 00-1.414-1.414L10 10.586 8.707 9.293a1 1 0 00-1.414 1.414L8.586 10 7.293 8.707a1 1 0 000 1.414L9.586 10 8.293 11.293a1 1 0 001.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414 0l2-2z" clipRule="evenodd"/></svg>
-              Error al enviar. Inténtalo de nuevo o escríbeme directamente.
+          </div>
+        ) : (
+          <form className="cs-form" onSubmit={handleSubmit} noValidate={false}>
+            <div className="cs-form-heading">
+              <div>
+                <span className="cs-form-kicker">Cuéntame un poco</span>
+                <h3>¿En qué te puedo ayudar?</h3>
+              </div>
+              <span className="cs-form-required-note">* Campos obligatorios</span>
             </div>
-          )}
 
-          <TeslaInput
-            label="Nombre"
-            placeholder="Tu nombre"
-            value={formState.name}
-            onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-            required
-            disabled={isSubmitting}
-          />
-          <TeslaInput
-            label="Email"
-            type="email"
-            placeholder="tu@email.com"
-            value={formState.email}
-            onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-            required
-            disabled={isSubmitting}
-          />
-          <TeslaInput
-            label="Asunto"
-            placeholder="Asunto del mensaje"
-            value={formState.subject}
-            onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
-            required
-            disabled={isSubmitting}
-          />
-          <TeslaTextarea
-            label="Mensaje"
-            placeholder="Cuéntame sobre tu proyecto..."
-            rows={8}
-            value={formState.message}
-            onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-            required
-            disabled={isSubmitting}
-            className="min-h-[180px]"
-          />
-          <TeslaButton
-            type="submit"
-            variant="primary"
-            fullWidth
-            loading={isSubmitting}
-            rightIcon={!isSubmitting ? <Send className="h-4 w-4" /> : undefined}
-            className="pt-2"
-          >
-            {isSubmitting ? "Enviando..." : "Enviar Mensaje"}
-          </TeslaButton>
-        </form>
+            <div className="cs-form-grid">
+              <div className="cs-form-field">
+                <label htmlFor="contact-name">
+                  Nombre completo <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  minLength={2}
+                  maxLength={120}
+                  placeholder="Tu nombre"
+                  required
+                  disabled={isSubmitting}
+                  value={formState.name}
+                  onChange={set("name")}
+                />
+              </div>
+
+              <div className="cs-form-field">
+                <label htmlFor="contact-email">
+                  Correo electrónico <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  placeholder="nombre@empresa.com"
+                  required
+                  disabled={isSubmitting}
+                  value={formState.email}
+                  onChange={set("email")}
+                />
+              </div>
+
+              <div className="cs-form-field">
+                <label htmlFor="contact-company">Empresa</label>
+                <input
+                  id="contact-company"
+                  name="company"
+                  type="text"
+                  autoComplete="organization"
+                  maxLength={160}
+                  placeholder="Empresa u organización"
+                  disabled={isSubmitting}
+                  value={formState.company}
+                  onChange={set("company")}
+                />
+              </div>
+
+              <div className="cs-form-field">
+                <label htmlFor="contact-phone">
+                  Teléfono <span className="cs-optional">Opcional</span>
+                </label>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={40}
+                  placeholder="+57 300 000 0000"
+                  disabled={isSubmitting}
+                  value={formState.phone}
+                  onChange={set("phone")}
+                />
+              </div>
+
+              <div className="cs-form-field cs-form-field-wide">
+                <label htmlFor="contact-service">
+                  ¿En qué te puedo ayudar? <span aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="contact-service"
+                  name="service"
+                  required
+                  disabled={isSubmitting}
+                  value={formState.service}
+                  onChange={set("service")}
+                >
+                  <option value="" disabled>
+                    Selecciona una opción
+                  </option>
+                  {serviceOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="cs-form-field cs-form-field-wide">
+                <label htmlFor="contact-message">
+                  Cuéntanos sobre tu proyecto <span aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  minLength={10}
+                  maxLength={3000}
+                  rows={4}
+                  placeholder="¿Qué proceso, producto o sistema te gustaría mejorar o construir?"
+                  required
+                  disabled={isSubmitting}
+                  value={formState.message}
+                  onChange={set("message")}
+                />
+              </div>
+            </div>
+
+            <div className="cs-form-bottom">
+              <div className="cs-form-consent">
+                <input id="contact-privacy-consent" name="privacyConsent" type="checkbox" required disabled={isSubmitting} />
+                <label htmlFor="contact-privacy-consent">
+                  Autorizo el tratamiento de mis datos para recibir respuesta a esta solicitud. <span aria-hidden="true">*</span>
+                </label>
+              </div>
+              <div className="cs-form-submit-wrap">
+                <button className="cs-form-submit" type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? "Enviando..." : "Enviar solicitud"}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="cs-form-honeypot" aria-hidden="true">
+              <label htmlFor="contact-website">No llenar este campo</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formState.website}
+                onChange={set("website")}
+              />
+            </div>
+            <p className="cs-form-feedback" role="alert" aria-live="polite">
+              {status === "error" ? feedback : ""}
+            </p>
+          </form>
+        )}
+
+        <div className="cs-form-footnote">
+          <span>
+            <ShieldCheck size={14} aria-hidden="true" /> Sin compromiso.
+          </span>
+          <span>Te responderé lo antes posible</span>
+        </div>
       </div>
     </TeslaSection>
   )

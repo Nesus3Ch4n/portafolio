@@ -479,3 +479,247 @@
     display: none;
   }
 }
+
+/* ========================================
+   CordiaSolve contact form (adapted)
+   Estructura y métricas idénticas al original;
+   colores con tokens semánticos (light/dark)
+   ======================================== */
+
+.cs-form {
+  margin-top: 8px;
+  padding: 26px 28px 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  border-radius: 0;
+}
+.cs-form-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.cs-form-kicker {
+  color: var(--color-muted-foreground);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.cs-form-heading h3 {
+  margin: 7px 0 0;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  color: var(--color-foreground);
+}
+.cs-form-required-note {
+  color: var(--color-muted-foreground);
+  font-size: 9px;
+  white-space: nowrap;
+}
+.cs-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 18px;
+}
+.cs-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.cs-form-field-wide {
+  grid-column: 1 / -1;
+}
+.cs-form-field label {
+  color: var(--color-foreground);
+  font-size: 10px;
+  font-weight: 600;
+}
+.cs-form-field label > span:not(.cs-optional) {
+  color: var(--color-primary);
+}
+.cs-optional {
+  color: var(--color-muted-foreground);
+  font-size: 9px;
+  font-weight: 400;
+  margin-left: 5px;
+}
+.cs-form-field input,
+.cs-form-field select,
+.cs-form-field textarea {
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid var(--color-input);
+  border-radius: 2px;
+  padding: 11px 12px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 11px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cs-form-field textarea {
+  resize: vertical;
+  min-height: 103px;
+  line-height: 1.6;
+}
+.cs-form-field input::placeholder,
+.cs-form-field textarea::placeholder {
+  color: var(--color-muted-foreground);
+}
+.cs-form-field select:invalid {
+  color: var(--color-muted-foreground);
+}
+.cs-form-field input:focus,
+.cs-form-field select:focus,
+.cs-form-field textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-focus);
+}
+.cs-form-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 21px;
+}
+.cs-form-consent {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  max-width: 500px;
+}
+.cs-form-consent input {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+  accent-color: var(--color-primary);
+}
+.cs-form-consent label {
+  color: var(--color-muted-foreground);
+  font-size: 9px;
+  line-height: 1.65;
+}
+.cs-form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 44px;
+  min-width: 172px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: #171a20;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.cs-form-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #2b2f36;
+}
+.cs-form-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.dark .cs-form-submit {
+  background: var(--color-primary);
+  color: #fff;
+}
+.dark .cs-form-submit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+.cs-form-feedback {
+  min-height: 15px;
+  margin: 8px 0 0;
+  color: #b33535;
+  font-size: 10px;
+}
+.cs-form-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cs-form-success {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 24px;
+  border: 1px solid var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border-radius: 0;
+}
+.cs-form-success h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+.cs-form-success p {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.cs-form-footnote {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  color: var(--color-muted-foreground);
+  font-size: 10px;
+}
+.cs-form-footnote > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cs-form-footnote svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .cs-form {
+    padding: 20px 16px 14px;
+  }
+  .cs-form-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+  .cs-form-heading h3 {
+    font-size: 19px;
+  }
+  .cs-form-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .cs-form-field-wide {
+    grid-column: auto;
+  }
+  .cs-form-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .cs-form-submit {
+    width: 100%;
+  }
+}
