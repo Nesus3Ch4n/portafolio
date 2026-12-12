@@ -6,15 +6,15 @@ import { ArrowRight, Check, ExternalLink } from "lucide-react"
 const decisions = [
   {
     title: "Monolito modular en vez de microservicios",
-    body: "Un equipo de una persona no sostiene seis deploys. Torneos, rankings, partidos y atletas viven aislados por dominio en un solo FastAPI; si un dominio escala, se extrae. Costo aceptado: deploys acoplados. 13 migraciones Alembic con cero downtime.",
+    body: "Un equipo de una persona no sostiene seis deploys. Todo vive aislado por dominio en un solo backend; si un dominio escala, se extrae. 13 migraciones con cero downtime.",
   },
   {
-    title: "Multi-tenancy con RLS en vez de esquemas por torneo",
-    body: "Row Level Security cubre el 100% de las tablas multi-tenant sin operar una base por cliente. Costo aceptado: más disciplina — cada policy necesita su test.",
+    title: "Seguridad a nivel de fila en vez de bases por torneo",
+    body: "Sin operar una base por cliente y con aislamiento total entre torneos. Costo aceptado: más disciplina — cada regla necesita su test.",
   },
   {
-    title: "Rankings en vivo con SWR en vez de WebSockets",
-    body: "Con ~20 concurrentes, un socket con estado en free tier es overkill. Polling inteligente da p95 <200ms en endpoints. Costo aceptado: segundos de latencia en vez de realtime; si el modo espectador crece, se migra a sockets.",
+    title: "Rankings en vivo sin sockets",
+    body: "Con ~20 concurrentes, un servidor con estado es overkill. Actualización inteligente con p95 <200ms. Si el modo espectador crece, se migra a sockets.",
   },
 ]
 
@@ -24,7 +24,6 @@ const facts = [
   { label: "Uptime", value: "100% · 2 torneos" },
   { label: "Latencia p95", value: "<200ms" },
   { label: "Migraciones", value: "13 · 0 downtime" },
-  { label: "Stack", value: "FastAPI · Supabase · Next.js 14" },
 ]
 
 const metrics = ["2 torneos en producción", "20+ usuarios concurrentes", "0 caídas", "p95 <200ms"]
@@ -41,9 +40,8 @@ export function CasoDestacado() {
             De planillas manuales a torneos en vivo
           </h2>
           <p className="text-lg leading-relaxed text-muted-foreground max-w-3xl">
-            Organizar torneos de voleibol playa significaba fixtures armados a mano, resultados por
-            WhatsApp y cero visibilidad para el público. Cada fecha era fricción para
-            organizadores, atletas y espectadores.
+            Fixtures a mano, resultados por WhatsApp y cero visibilidad para el público.
+            Cada fecha era fricción para organizadores, atletas y espectadores.
           </p>
         </div>
 
@@ -54,11 +52,11 @@ export function CasoDestacado() {
                 SaaS freemium en producción
               </p>
               <h3 className="text-2xl sm:text-3xl font-medium tracking-tight leading-tight mb-4">
-                Fixtures automáticos, resultados en tiempo real y rankings vivos.
+                Fixtures automáticos y rankings en vivo.
               </h3>
               <p className="text-background/70 text-sm leading-relaxed mb-8 max-w-xl">
-                Proyecto personal con restricción real: free tier (Supabase + Vercel) y ~20
-                usuarios concurrentes por torneo. Cada decisión se tomó contra ese marco.
+                Proyecto personal con restricción real: plan gratuito y ~20 usuarios
+                concurrentes por torneo. Cada decisión se tomó contra ese marco.
               </p>
 
               <ul className="space-y-6">
@@ -86,7 +84,7 @@ export function CasoDestacado() {
 
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="https://barena-bat.vercel.app"
+                  href="https://barena-bar.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-primary text-white font-medium px-5 py-2.5 rounded text-sm transition-all duration-150 hover:brightness-110 min-h-[44px]"
@@ -123,8 +121,8 @@ export function CasoDestacado() {
                   Qué haría distinto
                 </p>
                 <p className="text-background/70 text-sm leading-relaxed">
-                  Fixtures en background jobs si un torneo pasa de 200 equipos, tests
-                  automatizados de RLS y Sentry desde el día uno, como en TuMismo.
+                  Jobs en segundo plano si un torneo pasa de 200 equipos y
+                  monitoreo desde el día uno.
                 </p>
               </div>
             </div>

@@ -75,7 +75,7 @@ const projects: Project[] = [
     description:
       "Proyecto personal (Sep 2026 - Actualidad): SaaS freemium con atletas, equipos, torneos, fixtures automáticos, resultados en tiempo real, estadísticas ATK/BLK/ACE, rankings y modo espectador. Backend modular por dominios con 13 migraciones Alembic y RLS en Supabase. **2 torneos producción (20+ usuarios concurrentes); 0 downtime; latencia <200ms p95; responsive móvil validado**.",
     technologies: ["Python", "FastAPI", "SQLAlchemy 2", "Alembic", "Pydantic v2", "JWT", "Supabase", "PostgreSQL", "Next.js 14", "React", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    demo: "https://barena-bat.vercel.app",
+    demo: "https://barena-bar.vercel.app",
     featured: true,
     metrics: ["2 torneos producción", "20+ usuarios concurrentes", "0 downtime", "RLS multi-tenant"],
     caseStudy: "#caso-destacado",
