@@ -2,9 +2,18 @@
 
 import { useRef, useState, useCallback, useEffect } from "react"
 import Link from "next/link"
-import { ExternalLink, Github, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react"
+import { ExternalLink, FolderKanban, Github, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
+import {
+  CordiaCard,
+  CordiaCardHeader,
+  CordiaCardKicker,
+  CordiaCardIcon,
+  CordiaCardTitle,
+  CordiaCardDescription,
+  CordiaCardFooter,
+} from "@/components/ui/cordia-card"
 import { cn } from "@/lib/utils"
 import { useHorizontalWheel } from "@/hooks/useHorizontalWheel"
 
@@ -110,8 +119,8 @@ const projects: Project[] = [
 function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="relative flex-shrink-0 w-[360px] sm:w-[400px] md:w-[440px] snap-center">
-      <div className="group bg-card border border-border rounded-[4px] p-6 h-full transition-all duration-300 hover:border-pale-silver hover:shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
-        <div className="flex items-start justify-between gap-3 mb-4">
+      <CordiaCard>
+        <CordiaCardHeader>
           <TeslaBadge variant="primary">Destacado</TeslaBadge>
           <div className="flex items-center gap-1.5 flex-shrink-0">
             {project.github && (
@@ -119,7 +128,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-[4px] hover:bg-muted"
+                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-none hover:bg-muted"
                 aria-label={`GitHub - ${project.title}`}
               >
                 <Github className="h-5 w-5" />
@@ -130,15 +139,18 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-[4px] hover:bg-muted"
+                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-none hover:bg-muted"
                 aria-label={`Demo - ${project.title}`}
               >
                 <ExternalLink className="h-5 w-5" />
               </Link>
             )}
           </div>
-        </div>
-        <h3 className="text-lg font-medium text-foreground mb-3 line-clamp-2 group-hover:text-primary transition-colors">{project.title}</h3>
+        </CordiaCardHeader>
+        <CordiaCardIcon>
+          <FolderKanban strokeWidth={1.5} />
+        </CordiaCardIcon>
+        <CordiaCardTitle className="mb-3 line-clamp-2">{project.title}</CordiaCardTitle>
         {project.metrics && project.metrics.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-3">
             {project.metrics.map((metric, i) => (
@@ -151,13 +163,15 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </div>
         )}
-        <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">{project.description}</p>
-        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
-          {project.technologies.map((tech) => (
-            <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
-          ))}
-        </div>
-      </div>
+        <CordiaCardDescription className="mb-4 line-clamp-3">{project.description}</CordiaCardDescription>
+        <CordiaCardFooter>
+          <div className="flex flex-wrap gap-1.5">
+            {project.technologies.map((tech) => (
+              <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
+            ))}
+          </div>
+        </CordiaCardFooter>
+      </CordiaCard>
     </div>
   )
 }
@@ -165,32 +179,38 @@ function ProjectCard({ project }: { project: Project }) {
 function OtherProjectCard({ project }: { project: Project }) {
   return (
     <div className="relative flex-shrink-0 w-[320px] sm:w-[360px] md:w-[380px] snap-center">
-      <div className="group bg-card border border-border rounded-[4px] p-5 h-full transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <div className="flex items-center justify-end gap-1.5 mb-3">
-          {project.github && (
-            <Link
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-[4px] hover:bg-muted"
-              aria-label={`GitHub - ${project.title}`}
-            >
-              <Github className="h-4 w-4" />
-            </Link>
-          )}
-          {project.demo && (
-            <Link
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-[4px] hover:bg-muted"
-              aria-label={`Demo - ${project.title}`}
-            >
-              <ExternalLink className="h-4 w-4" />
-            </Link>
-          )}
-        </div>
-        <h3 className="text-base font-medium text-foreground mb-2 line-clamp-1 group-hover:text-primary transition-colors">{project.title}</h3>
+      <CordiaCard>
+        <CordiaCardHeader>
+          <CordiaCardKicker>Proyecto</CordiaCardKicker>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            {project.github && (
+              <Link
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-none hover:bg-muted"
+                aria-label={`GitHub - ${project.title}`}
+              >
+                <Github className="h-4 w-4" />
+              </Link>
+            )}
+            {project.demo && (
+              <Link
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-none hover:bg-muted"
+                aria-label={`Demo - ${project.title}`}
+              >
+                <ExternalLink className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
+        </CordiaCardHeader>
+        <CordiaCardIcon>
+          <FolderKanban strokeWidth={1.5} />
+        </CordiaCardIcon>
+        <CordiaCardTitle className="mb-2 line-clamp-1 !text-base">{project.title}</CordiaCardTitle>
         {project.metrics && project.metrics.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-2">
             {project.metrics.map((metric, i) => (
@@ -203,13 +223,15 @@ function OtherProjectCard({ project }: { project: Project }) {
             ))}
           </div>
         )}
-        <p className="text-muted-foreground text-sm leading-relaxed mb-3 line-clamp-2">{project.description}</p>
-        <div className="flex flex-wrap gap-1 mt-auto">
-          {project.technologies.map((tech) => (
-            <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
-          ))}
-        </div>
-      </div>
+        <CordiaCardDescription className="mb-3 line-clamp-2">{project.description}</CordiaCardDescription>
+        <CordiaCardFooter>
+          <div className="flex flex-wrap gap-1">
+            {project.technologies.map((tech) => (
+              <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
+            ))}
+          </div>
+        </CordiaCardFooter>
+      </CordiaCard>
     </div>
   )
 }

@@ -1,7 +1,15 @@
 import Link from "next/link"
-import { Calendar, Clock, ArrowRight } from "lucide-react"
+import { ArrowRight, Calendar, Clock, Newspaper } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
+import {
+  CordiaCard,
+  CordiaCardHeader,
+  CordiaCardIcon,
+  CordiaCardTitle,
+  CordiaCardDescription,
+  CordiaCardFooter,
+} from "@/components/ui/cordia-card"
 
 const blogPosts = [
   {
@@ -25,11 +33,8 @@ export function Blog() {
     >
       <div className="grid md:grid-cols-2 gap-6">
         {blogPosts.map((post) => (
-          <div
-            key={post.slug}
-            className="bg-card border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
-          >
-            <div className="flex items-center justify-between mb-4">
+          <CordiaCard key={post.slug}>
+            <CordiaCardHeader>
               <TeslaBadge variant="primary">{post.category}</TeslaBadge>
               <div className="flex items-center gap-4 text-muted-foreground text-xs">
                 <span className="flex items-center gap-1">
@@ -41,21 +46,26 @@ export function Blog() {
                   {post.readTime}
                 </span>
               </div>
-            </div>
-            <h3 className="text-lg font-medium text-foreground mb-3">
+            </CordiaCardHeader>
+            <CordiaCardIcon>
+              <Newspaper strokeWidth={1.5} />
+            </CordiaCardIcon>
+            <CordiaCardTitle className="mb-3">
               <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
                 {post.title}
               </Link>
-            </h3>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">{post.excerpt}</p>
-            <Link
-              href={`/blog/${post.slug}`}
-              className="inline-flex items-center text-primary text-sm font-medium hover:underline underline-offset-4"
-            >
-              Leer mas
-              <ArrowRight className="ml-1 h-4 w-4" />
-            </Link>
-          </div>
+            </CordiaCardTitle>
+            <CordiaCardDescription className="mb-4">{post.excerpt}</CordiaCardDescription>
+            <CordiaCardFooter>
+              <Link
+                href={`/blog/${post.slug}`}
+                className="inline-flex items-center text-primary text-sm font-medium hover:underline underline-offset-4"
+              >
+                Leer mas
+                <ArrowRight className="ml-1 h-4 w-4" />
+              </Link>
+            </CordiaCardFooter>
+          </CordiaCard>
         ))}
       </div>
 

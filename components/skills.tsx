@@ -1,5 +1,6 @@
 import {
   Code2,
+  Check,
   Database,
   Cloud,
   Server,
@@ -7,6 +8,12 @@ import {
   Cpu
 } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
+import {
+  CordiaCard,
+  CordiaCardIcon,
+  CordiaCardTitle,
+  CordiaCardFooter,
+} from "@/components/ui/cordia-card"
 
 const skillCategories = [
   {
@@ -53,24 +60,22 @@ export function Skills() {
     >
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {skillCategories.map((category) => (
-          <div
-            key={category.title}
-            className="bg-card border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-muted rounded-[4px]">
-                <category.icon className="h-5 w-5 text-foreground" />
-              </div>
-              <h3 className="font-medium text-foreground text-sm">{category.title}</h3>
-            </div>
-            <ul className="space-y-2">
-              {category.skills.map((skill) => (
-                <li key={skill} className="text-sm text-muted-foreground">
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <CordiaCard key={category.title}>
+            <CordiaCardIcon className="mb-5">
+              <category.icon strokeWidth={1.5} />
+            </CordiaCardIcon>
+            <CordiaCardTitle className="mb-4 !text-base">{category.title}</CordiaCardTitle>
+            <CordiaCardFooter>
+              <ul className="space-y-2">
+                {category.skills.map((skill) => (
+                  <li key={skill} className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Check size={13} strokeWidth={2} className="text-primary flex-shrink-0" aria-hidden="true" />
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </CordiaCardFooter>
+          </CordiaCard>
         ))}
       </div>
     </TeslaSection>

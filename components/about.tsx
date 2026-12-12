@@ -1,9 +1,18 @@
 "use client"
 
 import { useRef, useState, useCallback, useEffect } from "react"
-import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react"
+import { Briefcase, Check, ChevronLeft, ChevronRight } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
+import {
+  CordiaCard,
+  CordiaCardHeader,
+  CordiaCardKicker,
+  CordiaCardIcon,
+  CordiaCardTitle,
+  CordiaCardDescription,
+  CordiaCardFooter,
+} from "@/components/ui/cordia-card"
 import { cn } from "@/lib/utils"
 import { useHorizontalWheel } from "@/hooks/useHorizontalWheel"
 
@@ -93,39 +102,39 @@ const experience = [
 function ExperienceCard({ job, index }: { job: typeof experience[0]; index: number }) {
   return (
     <div className="relative flex-shrink-0 w-[380px] sm:w-[420px] snap-center">
-      <div className="group bg-card border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <div className="p-5">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="p-2 bg-muted rounded-[4px] flex-shrink-0">
-              <Briefcase className="h-5 w-5 text-foreground" />
-            </div>
-            <div className="text-xs font-mono text-muted-foreground bg-muted px-2.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
-              {job.period}
-            </div>
+      <CordiaCard>
+        <CordiaCardHeader>
+          <span className="text-xs font-mono text-muted-foreground bg-muted px-2.5 py-0.5 rounded-full whitespace-nowrap">
+            {job.period}
+          </span>
+          <CordiaCardIcon>
+            <Briefcase strokeWidth={1.5} />
+          </CordiaCardIcon>
+        </CordiaCardHeader>
+        <CordiaCardTitle className="mb-1 line-clamp-2">{job.title}</CordiaCardTitle>
+        <p className="text-primary text-sm font-medium mb-3">{job.company}</p>
+        <CordiaCardDescription className="mb-4">{job.description}</CordiaCardDescription>
+        {job.achievements && job.achievements.length > 0 && (
+          <div className="mb-4">
+            <CordiaCardKicker className="mb-2">Logros clave</CordiaCardKicker>
+            <ul className="space-y-2">
+              {job.achievements.map((achievement, idx) => (
+                <li key={idx} className="flex gap-2 text-xs text-muted-foreground leading-relaxed">
+                  <Check size={13} strokeWidth={2} className="text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground font-medium">$1</strong>') }} />
+                </li>
+              ))}
+            </ul>
           </div>
-          <h3 className="text-base font-medium text-foreground mb-1 line-clamp-2">{job.title}</h3>
-          <p className="text-primary text-sm font-medium mb-3">{job.company}</p>
-          <p className="text-muted-foreground leading-relaxed mb-4 text-sm">{job.description}</p>
-          {job.achievements && job.achievements.length > 0 && (
-            <div className="mb-4 border-t border-border pt-4">
-              <p className="text-xs font-medium text-foreground mb-2 uppercase tracking-wider">Logros clave</p>
-              <ul className="space-y-2">
-                {job.achievements.map((achievement, idx) => (
-                  <li key={idx} className="flex gap-2 text-xs text-muted-foreground leading-relaxed">
-                    <span className="text-primary flex-shrink-0 mt-0.5">•</span>
-                    <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>') }} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
+        )}
+        <CordiaCardFooter>
+          <div className="flex flex-wrap gap-1.5">
             {job.technologies.map((tech) => (
               <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
             ))}
           </div>
-        </div>
-      </div>
+        </CordiaCardFooter>
+      </CordiaCard>
     </div>
   )
 }

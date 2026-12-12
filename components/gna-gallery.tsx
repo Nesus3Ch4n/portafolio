@@ -30,7 +30,7 @@ interface GalleryCardProps {
 function GalleryCard({ src, alt, index }: GalleryCardProps) {
   return (
     <div className="relative flex-shrink-0 w-[420px] sm:w-[480px] md:w-[540px] snap-center">
-      <div className="group relative aspect-[16/10] overflow-hidden rounded-[4px] bg-muted border border-border transition-all duration-300 hover:border-pale-silver hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+      <div className="group relative aspect-[16/10] overflow-hidden rounded-none bg-muted border border-border transition-colors duration-200 hover:border-pale-silver">
         <Image
           src={src}
           alt={alt}
@@ -42,7 +42,7 @@ function GalleryCard({ src, alt, index }: GalleryCardProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         <div className="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-          <p className="text-white text-sm font-medium bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-[4px] inline-block">
+          <p className="text-white text-sm font-medium bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-none inline-block">
             {alt}
           </p>
         </div>

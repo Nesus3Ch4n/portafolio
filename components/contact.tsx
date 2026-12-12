@@ -41,7 +41,7 @@ export function Contact() {
       description="Estoy disponible para proyectos freelance, colaboraciones o simplemente para conversar sobre tecnologia. Completa el formulario y te responderé lo antes posible."
     >
       <div className="max-w-xl mx-auto w-full">
-        <form onSubmit={handleSubmit} className="space-y-5 bg-card border border-border rounded-[4px] p-6 sm:p-8">
+        <form onSubmit={handleSubmit} className="space-y-5 bg-card border border-border rounded-none p-6 sm:p-8">
           {submitStatus === "success" && (
             <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-[4px] text-green-800 text-sm flex items-center gap-2">
               <svg className="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>

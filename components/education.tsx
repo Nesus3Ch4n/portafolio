@@ -4,6 +4,14 @@ import { useRef, useState, useCallback, useEffect } from "react"
 import { GraduationCap, Award, Calendar, ChevronLeft, ChevronRight, X } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
+import {
+  CordiaCard,
+  CordiaCardHeader,
+  CordiaCardIcon,
+  CordiaCardTitle,
+  CordiaCardDescription,
+  CordiaCardFooter,
+} from "@/components/ui/cordia-card"
 import { cn } from "@/lib/utils"
 import { useHorizontalWheel } from "@/hooks/useHorizontalWheel"
 
@@ -76,26 +84,30 @@ function EducationCard({ edu, index }: { edu: typeof education[0]; index: number
 
   return (
     <div className="relative flex-shrink-0 w-[340px] sm:w-[380px] snap-center">
-      <div className="group bg-card border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <div className="p-4">
-          <div className="flex items-center gap-2 text-muted-foreground text-xs mb-2">
+      <CordiaCard>
+        <CordiaCardHeader>
+          <span className="flex items-center gap-2 text-muted-foreground text-xs">
             <Calendar className="h-3.5 w-3.5" />
             <span className="font-mono text-[11px]">{edu.period}</span>
-          </div>
-          <h4 className="text-sm font-medium text-foreground mb-1 line-clamp-1">{edu.degree}</h4>
-          <p className="text-primary text-xs font-medium mb-2 line-clamp-1">{edu.institution}</p>
-          <p className="text-muted-foreground text-xs leading-relaxed mb-3 min-h-[2.5rem]">{displayText}</p>
-          {isLong && (
-            <button
-              onClick={() => setExpanded(!expanded)}
-              className="text-primary text-xs font-medium hover:underline flex items-center gap-1"
-              aria-expanded={expanded}
-            >
-              {expanded ? "Ver menos" : "Ver más"}
-            </button>
-          )}
-        </div>
-      </div>
+          </span>
+          <CordiaCardIcon>
+            <GraduationCap strokeWidth={1.5} />
+          </CordiaCardIcon>
+        </CordiaCardHeader>
+        <CordiaCardTitle className="mb-1 line-clamp-1 !text-base">{edu.degree}</CordiaCardTitle>
+        <p className="text-primary text-xs font-medium mb-2 line-clamp-1">{edu.institution}</p>
+        <CordiaCardDescription className="mb-3 min-h-[2.5rem] !text-xs">{displayText}</CordiaCardDescription>
+        {isLong && (
+          <button
+            type="button"
+            onClick={() => setExpanded(!expanded)}
+            className="text-primary text-xs font-medium hover:underline flex items-center gap-1"
+            aria-expanded={expanded}
+          >
+            {expanded ? "Ver menos" : "Ver más"}
+          </button>
+        )}
+      </CordiaCard>
     </div>
   )
 }
@@ -103,16 +115,19 @@ function EducationCard({ edu, index }: { edu: typeof education[0]; index: number
 function CertificationCard({ cert }: { cert: typeof certifications[0] }) {
   return (
     <div className="relative flex-shrink-0 w-[300px] sm:w-[340px] snap-center">
-      <div className="group bg-card border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <div className="p-4">
-          <div className="flex items-start justify-between gap-2 mb-2">
-            <TeslaBadge size="sm">{cert.year}</TeslaBadge>
-          </div>
-          <h4 className="font-medium text-foreground text-sm mb-1">{cert.name}</h4>
-          <p className="text-muted-foreground text-xs mb-2">{cert.issuer}</p>
+      <CordiaCard>
+        <CordiaCardHeader>
+          <TeslaBadge size="sm">{cert.year}</TeslaBadge>
+          <CordiaCardIcon>
+            <Award strokeWidth={1.5} />
+          </CordiaCardIcon>
+        </CordiaCardHeader>
+        <CordiaCardTitle className="mb-1 !text-sm">{cert.name}</CordiaCardTitle>
+        <CordiaCardDescription className="mb-2 !text-xs">{cert.issuer}</CordiaCardDescription>
+        <CordiaCardFooter>
           <p className="text-[11px] text-primary font-medium">{cert.type}</p>
-        </div>
-      </div>
+        </CordiaCardFooter>
+      </CordiaCard>
     </div>
   )
 }
