@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useCallback } from "react"
+import { useRef, useState, useCallback, useEffect } from "react"
 import { GraduationCap, Award, Calendar, ChevronLeft, ChevronRight, X } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
@@ -171,6 +171,13 @@ function CarouselSection<T>({
     }
   }
 
+  // Init + resize: calcula overflow real al montar
+  useEffect(() => {
+    updateScroll()
+    window.addEventListener("resize", updateScroll)
+    return () => window.removeEventListener("resize", updateScroll)
+  }, [updateScroll])
+
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
@@ -208,6 +215,7 @@ function CarouselSection<T>({
 
         {/* Nav left */}
         <button
+          type="button"
           onClick={() => scroll('left')}
           disabled={!scrollState.canLeft}
           className={cn(
@@ -224,6 +232,7 @@ function CarouselSection<T>({
 
         {/* Nav right */}
         <button
+          type="button"
           onClick={() => scroll('right')}
           disabled={!scrollState.canRight}
           className={cn(
@@ -242,8 +251,9 @@ function CarouselSection<T>({
         <div className="flex justify-center gap-1.5 mt-4">
           {items.map((_, i) => (
             <button
+              type="button"
               key={i}
-              onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
+              onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })}
               className={cn(
                 "w-2 h-2 rounded-full transition-all duration-200",
                 Math.abs(scrollState.left - (i * (cardWidth + gap))) < (cardWidth / 2 + gap) ? "bg-primary w-6" : "bg-border hover:bg-pale-silver"

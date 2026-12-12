@@ -27,11 +27,11 @@ export function Footer() {
       <div className="mx-auto max-w-[1200px] px-6 py-12 lg:px-8">
         <div className="flex flex-col items-center gap-8">
           <div className="flex flex-col items-center gap-4 text-center">
-            <Link href="#inicio" className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-[4px] bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-medium text-sm">JC</span>
+            <Link href="#inicio" className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-[6px] bg-primary flex items-center justify-center shadow-[0_2px_8px_rgba(62,106,225,0.35)]">
+                <span className="text-primary-foreground font-bold text-base tracking-tight">JC</span>
               </div>
-              <span className="text-foreground font-medium text-sm">Jesus Cordoba</span>
+              <span className="text-foreground font-semibold text-base">Jesus Cordoba</span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
               En cada software desarrollado reside una galaxia de historias; permite que la fuerza me guíe para ser parte de la tuya.

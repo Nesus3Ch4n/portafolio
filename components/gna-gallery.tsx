@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useCallback } from "react"
+import { useRef, useState, useCallback, useEffect } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import { TeslaSection } from "@/components/ui/tesla-section"
@@ -54,20 +54,28 @@ function GalleryCard({ src, alt, index }: GalleryCardProps) {
 export function GnaGallery() {
   const scrollRef = useRef<HTMLDivElement>(null)
   useHorizontalWheel(scrollRef)
-  const [scrollPos, setScrollPos] = useState(0)
-  const [maxScroll, setMaxScroll] = useState(0)
+  const [scrollState, setScrollState] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
 
   const updateScrollState = useCallback(() => {
     if (scrollRef.current) {
-      setScrollPos(scrollRef.current.scrollLeft)
-      setMaxScroll(scrollRef.current.scrollWidth - scrollRef.current.clientWidth)
+      const left = scrollRef.current.scrollLeft
+      const max = scrollRef.current.scrollWidth - scrollRef.current.clientWidth
+      setScrollState({ left, max, canLeft: left > 10, canRight: left < max - 10 })
     }
   }, [])
+
+  // Init + resize: calcula overflow real al montar
+  useEffect(() => {
+    updateScrollState()
+    window.addEventListener("resize", updateScrollState)
+    return () => window.removeEventListener("resize", updateScrollState)
+  }, [updateScrollState])
 
   const scrollLeft = () => {
     if (scrollRef.current) {
       const cardWidth = 500 + 16 // card + gap
       scrollRef.current.scrollBy({ left: -cardWidth, behavior: "smooth" })
+      setTimeout(updateScrollState, 350)
     }
   }
 
@@ -75,11 +83,11 @@ export function GnaGallery() {
     if (scrollRef.current) {
       const cardWidth = 500 + 16
       scrollRef.current.scrollBy({ left: cardWidth, behavior: "smooth" })
+      setTimeout(updateScrollState, 350)
     }
   }
 
-  const canScrollLeft = scrollPos > 10
-  const canScrollRight = scrollPos < maxScroll - 10
+  const { left: scrollPos, max: maxScroll, canLeft: canScrollLeft, canRight: canScrollRight } = scrollState
 
   return (
     <TeslaSection
@@ -124,14 +132,15 @@ export function GnaGallery() {
 
             {/* Nav button left */}
             <button
+              type="button"
               onClick={scrollLeft}
               disabled={!canScrollLeft}
               className={cn(
                 "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
                 "p-2 bg-card/95 backdrop-blur-sm border border-border rounded-full shadow-md",
                 "text-muted-foreground hover:text-foreground transition-all duration-200",
-                canScrollLeft ? "opacity-100 pointer-events-auto" : "opacity-50 pointer-events-none",
-                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] hover:bg-card hover:-translate-x-4 hover:scale-105"
+                canScrollLeft ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
+                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] hover:bg-card hover:scale-105"
               )}
               aria-label="Imagen anterior"
             >
@@ -140,14 +149,15 @@ export function GnaGallery() {
 
             {/* Nav button right */}
             <button
+              type="button"
               onClick={scrollRight}
               disabled={!canScrollRight}
               className={cn(
                 "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
                 "p-2 bg-card/95 backdrop-blur-sm border border-border rounded-full shadow-md",
                 "text-muted-foreground hover:text-foreground transition-all duration-200",
-                canScrollRight ? "opacity-100 pointer-events-auto" : "opacity-50 pointer-events-none",
-                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] hover:bg-card hover:translate-x-4 hover:scale-105"
+                canScrollRight ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
+                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] hover:bg-card hover:scale-105"
               )}
               aria-label="Siguiente imagen"
             >
@@ -158,8 +168,9 @@ export function GnaGallery() {
             <div className="flex justify-center gap-1.5 mt-4">
               {gnaImages.map((_, i) => (
                 <button
+                  type="button"
                   key={i}
-                  onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
+                  onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })}
                   className={cn(
                     "w-2 h-2 rounded-full transition-all duration-200",
                     Math.abs(scrollPos - (i * 516)) < 260 ? "bg-primary w-6" : "bg-border hover:bg-pale-silver"

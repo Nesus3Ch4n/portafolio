@@ -65,11 +65,11 @@ export function TeslaHeader() {
     >
       <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 lg:px-8">
         <div className="flex lg:flex-1">
-          <Link href="#inicio" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-[4px] bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-medium text-sm">JC</span>
+          <Link href="#inicio" className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-[6px] bg-primary flex items-center justify-center shadow-[0_2px_8px_rgba(62,106,225,0.35)]">
+              <span className="text-primary-foreground font-bold text-base tracking-tight">JC</span>
             </div>
-            <span className="text-foreground font-medium text-sm hidden sm:block">
+            <span className="text-foreground font-semibold text-base hidden sm:block">
               Jesus Cordoba
             </span>
           </Link>
@@ -103,8 +103,9 @@ export function TeslaHeader() {
           })}
         </div>
 
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-4">
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-6">
           <DarkModeToggle />
+          <div className="w-px h-6 bg-border" aria-hidden="true" />
           <Link href="#contacto" className="tesla-btn-primary !min-h-[40px]">
             Contactar
           </Link>
@@ -131,6 +132,7 @@ export function TeslaHeader() {
               )
             })}
             <div className="flex items-center justify-between py-2 border-t border-border">
+              <span className="text-sm text-muted-foreground">Tema</span>
               <DarkModeToggle />
             </div>
             <Link

@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useCallback } from "react"
+import { useRef, useState, useCallback, useEffect } from "react"
 import Link from "next/link"
 import { ExternalLink, Github, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
@@ -243,6 +243,19 @@ export function Projects() {
     }
   }
 
+  // Init + resize: calcula overflow real al montar
+  useEffect(() => {
+    updateScroll(featuredRef, setFeaturedScroll)
+    updateScroll(otherRef, setOtherScroll)
+    const onResize = () => {
+      updateScroll(featuredRef, setFeaturedScroll)
+      updateScroll(otherRef, setOtherScroll)
+    }
+    window.addEventListener("resize", onResize)
+    return () => window.removeEventListener("resize", onResize)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   return (
     <TeslaSection
       id="proyectos"
@@ -284,6 +297,7 @@ export function Projects() {
 
           {/* Nav left */}
           <button
+            type="button"
             onClick={() => scroll(featuredRef, 'left', setFeaturedScroll)}
             disabled={!featuredScroll.canLeft}
             className={cn(
@@ -300,6 +314,7 @@ export function Projects() {
 
           {/* Nav right */}
           <button
+            type="button"
             onClick={() => scroll(featuredRef, 'right', setFeaturedScroll)}
             disabled={!featuredScroll.canRight}
             className={cn(
@@ -318,8 +333,9 @@ export function Projects() {
           <div className="flex justify-center gap-1.5 mt-4">
             {featuredProjects.map((_, i) => (
               <button
+                type="button"
                 key={i}
-                onClick={() => featuredRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
+                onClick={() => featuredRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })}
                 className={cn(
                   "w-2 h-2 rounded-full transition-all duration-200",
                   Math.abs(featuredScroll.left - (i * 432)) < 220 ? "bg-primary w-6" : "bg-border hover:bg-pale-silver"
@@ -364,6 +380,7 @@ export function Projects() {
             />
 
             <button
+              type="button"
               onClick={() => scroll(otherRef, 'left', setOtherScroll)}
               disabled={!otherScroll.canLeft}
               className={cn(
@@ -379,6 +396,7 @@ export function Projects() {
             </button>
 
             <button
+              type="button"
               onClick={() => scroll(otherRef, 'right', setOtherScroll)}
               disabled={!otherScroll.canRight}
               className={cn(
@@ -396,8 +414,9 @@ export function Projects() {
             <div className="flex justify-center gap-1.5 mt-4">
               {otherProjects.map((_, i) => (
                 <button
+                  type="button"
                   key={i}
-                  onClick={() => otherRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
+                  onClick={() => otherRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })}
                   className={cn(
                     "w-1.5 h-1.5 rounded-full transition-all duration-200",
                     Math.abs(otherScroll.left - (i * 380)) < 200 ? "bg-primary w-5" : "bg-border hover:bg-pale-silver"

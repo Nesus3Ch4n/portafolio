@@ -83,11 +83,12 @@ export function Contact() {
           <TeslaTextarea
             label="Mensaje"
             placeholder="Cuéntame sobre tu proyecto..."
-            rows={6}
+            rows={8}
             value={formState.message}
             onChange={(e) => setFormState({ ...formState, message: e.target.value })}
             required
             disabled={isSubmitting}
+            className="min-h-[180px]"
           />
           <TeslaButton
             type="submit"

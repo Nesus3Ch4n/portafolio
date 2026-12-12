@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useCallback } from "react"
+import { useRef, useState, useCallback, useEffect } from "react"
 import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
@@ -144,6 +144,13 @@ export function About() {
     }
   }, [])
 
+  // Init + resize: calcula overflow real al montar
+  useEffect(() => {
+    updateScroll()
+    window.addEventListener("resize", updateScroll)
+    return () => window.removeEventListener("resize", updateScroll)
+  }, [updateScroll])
+
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
       const cardWidth = 440 + 16 // card + gap
@@ -191,6 +198,7 @@ export function About() {
 
         {/* Nav button left */}
         <button
+          type="button"
           onClick={() => scroll('left')}
           disabled={!scrollState.canLeft}
           className={cn(
@@ -207,6 +215,7 @@ export function About() {
 
         {/* Nav button right */}
         <button
+          type="button"
           onClick={() => scroll('right')}
           disabled={!scrollState.canRight}
           className={cn(
@@ -225,11 +234,12 @@ export function About() {
         <div className="flex justify-center gap-1.5 mt-6">
           {experience.map((_, i) => (
             <button
+              type="button"
               key={i}
-              onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
+              onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })}
               className={cn(
                 "w-2 h-2 rounded-full transition-all duration-200",
-                Math.abs(scrollState.left - (i * 456)) < 230 ? "bg-primary w-6" : "bg-cloud-gray hover:bg-pale-silver"
+                Math.abs(scrollState.left - (i * 456)) < 230 ? "bg-primary w-6" : "bg-border hover:bg-pale-silver"
               )}
               aria-label={`Ver experiencia ${i + 1}`}
             />
