@@ -31,7 +31,7 @@
   --color-pale-silver: #D0D1D2;
   --color-frosted-glass: rgba(255, 255, 255, 0.75);
 
-  /* Semantic aliases - Light */
+  /* Semantic - Light */
   --color-background: #FFFFFF;
   --color-foreground: #171A20;
   --color-card: #FFFFFF;
@@ -50,7 +50,6 @@
   --color-destructive: #ef4444;
   --color-destructive-foreground: #FFFFFF;
 
-  /* Layout tokens */
   --tesla-nav-bg: rgba(255, 255, 255, 0.8);
   --tesla-card-bg: #FFFFFF;
   --tesla-card-border: #EEEEEE;
@@ -73,7 +72,6 @@
   --color-pale-silver: #393C41;
   --color-frosted-glass: rgba(23, 26, 32, 0.85);
 
-  /* Semantic aliases - Dark */
   --color-background: #0A0A0A;
   --color-foreground: #F4F4F4;
   --color-card: #171A20;
@@ -98,44 +96,24 @@
 }
 
 /* ========================================
-   TAILWIND THEME - References CSS variables
+   TAILWIND THEME - Solo tokens estáticos
    ======================================== */
 
 @theme {
-  /* Colors - Reference runtime CSS variables */
-  --color-primary: var(--color-primary);
-  --color-primary-hover: var(--color-primary-hover);
-  --color-primary-foreground: var(--color-primary-foreground);
-  --color-primary-focus: var(--color-primary-focus);
+  /* Colores base de marca (estáticos) */
+  --color-primary: #3E6AE1;
+  --color-primary-hover: #2d56c4;
+  --color-primary-foreground: #FFFFFF;
 
-  --color-pure-white: var(--color-pure-white);
-  --color-light-ash: var(--color-light-ash);
-  --color-carbon-dark: var(--color-carbon-dark);
-  --color-graphite: var(--color-graphite);
-  --color-pewter: var(--color-pewter);
-  --color-silver-fog: var(--color-silver-fog);
-  --color-cloud-gray: var(--color-cloud-gray);
-  --color-pale-silver: var(--color-pale-silver);
-  --color-frosted-glass: var(--color-frosted-glass);
-
-  /* Semantic aliases */
-  --color-background: var(--color-background);
-  --color-foreground: var(--color-foreground);
-  --color-card: var(--color-card);
-  --color-card-foreground: var(--color-card-foreground);
-  --color-popover: var(--color-popover);
-  --color-popover-foreground: var(--color-popover-foreground);
-  --color-secondary: var(--color-secondary);
-  --color-secondary-foreground: var(--color-secondary-foreground);
-  --color-muted: var(--color-muted);
-  --color-muted-foreground: var(--color-muted-foreground);
-  --color-accent: var(--color-accent);
-  --color-accent-foreground: var(--color-accent-foreground);
-  --color-border: var(--color-border);
-  --color-input: var(--color-input);
-  --color-ring: var(--color-ring);
-  --color-destructive: var(--color-destructive);
-  --color-destructive-foreground: var(--color-destructive-foreground);
+  --color-pure-white: #FFFFFF;
+  --color-light-ash: #F4F4F4;
+  --color-carbon-dark: #171A20;
+  --color-graphite: #393C41;
+  --color-pewter: #5C5E62;
+  --color-silver-fog: #8E8E8E;
+  --color-cloud-gray: #EEEEEE;
+  --color-pale-silver: #D0D1D2;
+  --color-frosted-glass: rgba(255, 255, 255, 0.75);
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -167,7 +145,7 @@
   --spacing-64: 64px;
   --spacing-96: 96px;
 
-  /* Radius - Tesla minimal */
+  /* Radius */
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 8px;
@@ -181,12 +159,13 @@
 }
 
 /* ========================================
-   BASE STYLES
+   BASE - Usar variables CSS directamente
    ======================================== */
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--color-border);
+    outline-color: var(--color-ring);
   }
 
   html {
@@ -196,7 +175,11 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
@@ -227,54 +210,148 @@
 }
 
 /* ========================================
-   UTILITIES - Reference CSS variables
+   UTILITIES - Sin @apply para custom utils
    ======================================== */
 
 @layer utilities {
+  /* ===== Botones ===== */
   .tesla-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-medium px-5 py-2.5 rounded-[4px] transition-all duration-150 hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    padding: 0.625rem 1.25rem;
+    border-radius: 4px;
+    transition: all 150ms;
+    opacity: 1;
+    cursor: pointer;
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
     min-height: 44px;
     font-size: 0.875rem;
   }
+  .tesla-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .tesla-btn-primary:hover:not(:disabled) {
+    box-shadow: 0 4px 12px rgba(62, 106, 225, 0.3);
+    background-color: var(--color-primary-hover);
+  }
+
   .tesla-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 bg-transparent px-5 py-2.5 rounded-[4px] border border-border transition-all duration-150 hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    padding: 0.625rem 1.25rem;
+    border-radius: 4px;
+    transition: all 150ms;
+    opacity: 1;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
     min-height: 44px;
     font-size: 0.875rem;
-    color: var(--color-foreground);
   }
+  .tesla-btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .tesla-btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-muted);
+    border-color: var(--color-pale-silver);
+  }
+
   .tesla-btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 bg-transparent px-4 py-2 rounded-[4px] transition-all duration-150 hover:bg-muted;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 150ms;
+    background-color: transparent;
+    color: var(--color-foreground);
     min-height: 40px;
     font-size: 0.875rem;
-    color: var(--color-foreground);
   }
+  .tesla-btn-ghost:hover {
+    background-color: var(--color-muted);
+  }
+
+  /* ===== Inputs ===== */
   .tesla-input {
-    @apply w-full bg-background border border-input rounded-[4px] px-4 py-2.5 transition-all duration-150 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary disabled:opacity-50;
+    width: 100%;
+    padding: 0.625rem 1rem;
+    transition: all 150ms;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-input);
+    border-radius: 4px;
     min-height: 44px;
     font-size: 0.875rem;
-    color: var(--color-foreground);
   }
+  .tesla-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .tesla-input::placeholder {
+    color: var(--color-muted-foreground);
+  }
+  .tesla-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-focus);
+  }
+
   .tesla-textarea {
     min-height: 120px;
     resize: vertical;
-    color: var(--color-foreground);
   }
+
+  /* ===== Badges ===== */
   .tesla-badge {
-    @apply inline-flex items-center gap-1.5 bg-transparent border border-border rounded-full px-3 py-1 transition-all duration-150 hover:bg-muted;
-    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    transition: all 150ms;
+    background-color: transparent;
     color: var(--color-muted-foreground);
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+  }
+  .tesla-badge:hover {
+    background-color: var(--color-muted);
+    border-color: var(--color-pale-silver);
   }
   .tesla-badge-primary {
-    background-color: rgba(62,106,225,0.1);
+    background-color: rgba(62, 106, 225, 0.1);
     color: var(--color-primary);
-    border-color: rgba(62,106,225,0.2);
+    border-color: rgba(62, 106, 225, 0.2);
   }
+
+  /* ===== Nav ===== */
   .tesla-nav {
-    @apply fixed top-0 left-0 right-0 z-50 border-b border-border transition-all duration-200;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--color-border);
+    transition: all 200ms;
     background-color: var(--tesla-nav-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
+
+  /* ===== Tipografía ===== */
   .tesla-display-xl {
     font-size: 4.5rem;
     line-height: 1.1;
@@ -309,11 +386,24 @@
     color: var(--color-foreground);
   }
   .tesla-divider {
-    @apply w-full h-px border-none;
+    width: 100%;
+    height: 1px;
+    border: none;
     background-color: var(--color-border);
   }
 
-  /* Scroll Reveal Animations */
+  /* ===== Cards ===== */
+  .tesla-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+  .tesla-card-hover:hover {
+    border-color: var(--color-pale-silver);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  /* ===== Animaciones ===== */
   @keyframes tesla-reveal {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: none; }
@@ -330,7 +420,6 @@
     opacity: 0;
     animation: tesla-reveal-fade 0.5s ease-out forwards;
   }
-  /* Stagger delays */
   .tesla-stagger-1 { animation-delay: 0ms; }
   .tesla-stagger-2 { animation-delay: 80ms; }
   .tesla-stagger-3 { animation-delay: 160ms; }
@@ -338,7 +427,7 @@
   .tesla-stagger-5 { animation-delay: 320ms; }
   .tesla-stagger-6 { animation-delay: 400ms; }
 
-  /* Custom Cursor - desktop only */
+  /* ===== Cursor personalizado ===== */
   @media (pointer: fine) {
     body {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' stroke='%233E6AE1' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"), auto;
@@ -351,7 +440,7 @@
     }
   }
 
-  /* Reduced motion */
+  /* ===== Reduced motion ===== */
   @media (prefers-reduced-motion: reduce) {
     .tesla-reveal, .tesla-reveal-fade {
       animation: none;
@@ -360,7 +449,7 @@
     * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 
-  /* Scrollbar hide utility */
+  /* ===== Scrollbar hide ===== */
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
