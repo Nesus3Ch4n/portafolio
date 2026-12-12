@@ -45,7 +45,7 @@ export function CasoDestacado() {
           </p>
         </div>
 
-        <div className="bg-foreground text-background rounded-none p-6 sm:p-10 lg:p-12">
+        <div className="bg-card text-card-foreground border border-border rounded-none p-6 sm:p-10 lg:p-12">
           <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-10 lg:gap-14">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-primary mb-3">
@@ -54,7 +54,7 @@ export function CasoDestacado() {
               <h3 className="text-2xl sm:text-3xl font-medium tracking-tight leading-tight mb-4">
                 Fixtures automáticos y rankings en vivo.
               </h3>
-              <p className="text-background/70 text-sm leading-relaxed mb-8 max-w-xl">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-xl">
                 Proyecto personal con restricción real: plan gratuito y ~20 usuarios
                 concurrentes por torneo. Cada decisión se tomó contra ese marco.
               </p>
@@ -65,7 +65,7 @@ export function CasoDestacado() {
                     <Check size={16} strokeWidth={2} className="text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                       <p className="font-medium text-[15px] mb-1">{decision.title}</p>
-                      <p className="text-background/70 text-sm leading-relaxed">{decision.body}</p>
+                      <p className="text-muted-foreground text-sm leading-relaxed">{decision.body}</p>
                     </div>
                   </li>
                 ))}
@@ -94,7 +94,7 @@ export function CasoDestacado() {
                 </Link>
                 <Link
                   href="#contacto"
-                  className="inline-flex items-center justify-center gap-2 font-medium px-5 py-2.5 rounded text-sm border border-background/25 transition-all duration-150 hover:bg-background/10 min-h-[44px]"
+                  className="inline-flex items-center justify-center gap-2 font-medium px-5 py-2.5 rounded text-sm border border-border transition-all duration-150 hover:bg-muted min-h-[44px]"
                 >
                   Cuéntame tu reto
                   <ArrowRight className="h-4 w-4" />
@@ -102,25 +102,25 @@ export function CasoDestacado() {
               </div>
             </div>
 
-            <div className="lg:border-l lg:border-background/15 lg:pl-10">
-              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-background/60 mb-4">
+            <div className="lg:border-l lg:border-border lg:pl-10">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground mb-4">
                 Ficha técnica
               </p>
-              <dl className="divide-y divide-background/10">
+              <dl className="divide-y divide-border">
                 {facts.map((fact) => (
                   <div key={fact.label} className="py-3 first:pt-0 last:pb-0">
-                    <dt className="text-[11px] uppercase tracking-[0.08em] text-background/60 mb-1">
+                    <dt className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground mb-1">
                       {fact.label}
                     </dt>
                     <dd className="font-medium text-[15px]">{fact.value}</dd>
                   </div>
                 ))}
               </dl>
-              <div className="mt-8 pt-6 border-t border-background/15">
-                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-background/60 mb-2">
+              <div className="mt-8 pt-6 border-t border-border">
+                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground mb-2">
                   Qué haría distinto
                 </p>
-                <p className="text-background/70 text-sm leading-relaxed">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   Jobs en segundo plano si un torneo pasa de 200 equipos y
                   monitoreo desde el día uno.
                 </p>
