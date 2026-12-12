@@ -48,10 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
-      <body
-        className="font-sans antialiased bg-background text-foreground"
-        style={{ backgroundColor: '#FFFFFF', color: '#171A20' }}
-      >
+      <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <MouseProvider>
             {children}
