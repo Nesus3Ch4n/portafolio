@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { GraduationCap, Award, Calendar, ChevronDown, X } from "lucide-react"
+import { useRef, useState, useCallback } from "react"
+import { GraduationCap, Award, Calendar, ChevronLeft, ChevronRight, X } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
 import { cn } from "@/lib/utils"
@@ -74,29 +74,26 @@ function EducationCard({ edu, index }: { edu: typeof education[0]; index: number
   const displayText = expanded || !isLong ? edu.description : edu.description.slice(0, MAX_DESC_LENGTH) + "..."
 
   return (
-    <div className="bg-pure-white border border-border rounded-[4px] transition-all duration-200 hover:border-pale-silver">
-      <div className="p-4">
-        <div className="flex items-center gap-2 text-pewter text-xs mb-2">
-          <Calendar className="h-3.5 w-3.5" />
-          <span className="font-mono text-[11px]">{edu.period}</span>
+    <div className="relative flex-shrink-0 w-[340px] sm:w-[380px] snap-center">
+      <div className="group bg-pure-white border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <div className="p-4">
+          <div className="flex items-center gap-2 text-pewter text-xs mb-2">
+            <Calendar className="h-3.5 w-3.5" />
+            <span className="font-mono text-[11px]">{edu.period}</span>
+          </div>
+          <h4 className="text-sm font-medium text-carbon-dark mb-1 line-clamp-1">{edu.degree}</h4>
+          <p className="text-primary text-xs font-medium mb-2 line-clamp-1">{edu.institution}</p>
+          <p className="text-pewter text-xs leading-relaxed mb-3 min-h-[2.5rem]">{displayText}</p>
+          {isLong && (
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="text-primary text-xs font-medium hover:underline flex items-center gap-1"
+              aria-expanded={expanded}
+            >
+              {expanded ? "Ver menos" : "Ver más"}
+            </button>
+          )}
         </div>
-        <h4 className="text-sm font-medium text-carbon-dark mb-1 line-clamp-1">{edu.degree}</h4>
-        <p className="text-primary text-xs font-medium mb-2 line-clamp-1">{edu.institution}</p>
-        <p className="text-pewter text-xs leading-relaxed mb-3 min-h-[2.5rem]">{displayText}</p>
-        {isLong && (
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="text-primary text-xs font-medium hover:underline flex items-center gap-1"
-            aria-expanded={expanded}
-            aria-controls={`edu-desc-${index}`}
-          >
-            {expanded ? (
-              <>Ver menos <ChevronDown className="h-3 w-3 rotate-180" /></>
-            ) : (
-              <>Ver más <ChevronDown className="h-3 w-3" /></>
-            )}
-          </button>
-        )}
       </div>
     </div>
   )
@@ -104,13 +101,17 @@ function EducationCard({ edu, index }: { edu: typeof education[0]; index: number
 
 function CertificationCard({ cert }: { cert: typeof certifications[0] }) {
   return (
-    <div className="bg-pure-white border border-border rounded-[4px] p-4 transition-all duration-200 hover:border-pale-silver">
-      <div className="flex items-start justify-between gap-2 mb-2">
-        <TeslaBadge size="sm">{cert.year}</TeslaBadge>
+    <div className="relative flex-shrink-0 w-[300px] sm:w-[340px] snap-center">
+      <div className="group bg-pure-white border border-border rounded-[4px] transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <div className="p-4">
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <TeslaBadge size="sm">{cert.year}</TeslaBadge>
+          </div>
+          <h4 className="font-medium text-carbon-dark text-sm mb-1">{cert.name}</h4>
+          <p className="text-pewter text-xs mb-2">{cert.issuer}</p>
+          <p className="text-[11px] text-primary font-medium">{cert.type}</p>
+        </div>
       </div>
-      <h4 className="font-medium text-carbon-dark text-sm mb-1">{cert.name}</h4>
-      <p className="text-pewter text-xs mb-2">{cert.issuer}</p>
-      <p className="text-[11px] text-primary font-medium">{cert.type}</p>
     </div>
   )
 }
@@ -135,6 +136,131 @@ function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose:
   )
 }
 
+function CarouselSection<T>({
+  title,
+  icon,
+  items,
+  renderCard,
+  cardWidth = 380,
+  gap = 16
+}: {
+  title: string
+  icon: React.ReactNode
+  items: T[]
+  renderCard: (item: T, index: number) => React.ReactElement
+  cardWidth?: number
+  gap?: number
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [scrollState, setScrollState] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
+
+  const updateScroll = useCallback(() => {
+    if (scrollRef.current) {
+      const left = scrollRef.current.scrollLeft
+      const max = scrollRef.current.scrollWidth - scrollRef.current.clientWidth
+      setScrollState({ left, max, canLeft: left > 10, canRight: left < max - 10 })
+    }
+  }, [])
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: direction === 'left' ? -(cardWidth + gap) : cardWidth + gap, behavior: "smooth" })
+      setTimeout(updateScroll, 300)
+    }
+  }
+
+  return (
+    <div>
+      <div className="flex items-center gap-3 mb-6">
+        <div className="p-2 bg-pure-white border border-border rounded-[4px]">
+          {icon}
+        </div>
+        <h3 className="text-lg font-medium text-carbon-dark">{title}</h3>
+      </div>
+      <div className="relative">
+        <div
+          ref={scrollRef}
+          className="flex gap-4 pb-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+          onScroll={updateScroll}
+          onWheel={(e) => {
+            if (e.deltaY !== 0) {
+              e.currentTarget.scrollLeft += e.deltaY
+              e.preventDefault()
+            }
+          }}
+        >
+          {items.map((item, index) => renderCard(item, index))}
+        </div>
+
+        {/* Gradient fade left */}
+        <div
+          className={cn(
+            "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+            scrollState.canLeft ? "opacity-100" : "opacity-0"
+          )}
+          style={{ background: "linear-gradient(90deg, var(--color-light-ash), transparent)" }}
+        />
+
+        {/* Gradient fade right */}
+        <div
+          className={cn(
+            "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+            scrollState.canRight ? "opacity-100" : "opacity-0"
+          )}
+          style={{ background: "linear-gradient(270deg, var(--color-light-ash), transparent)" }}
+        />
+
+        {/* Nav left */}
+        <button
+          onClick={() => scroll('left')}
+          disabled={!scrollState.canLeft}
+          className={cn(
+            "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
+            "p-2 bg-light-ash/90 backdrop-blur-sm border border-border rounded-full",
+            "text-pewter hover:text-carbon-dark transition-all duration-200",
+            "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
+            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-pure-white"
+          )}
+          aria-label={`${title} anterior`}
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+
+        {/* Nav right */}
+        <button
+          onClick={() => scroll('right')}
+          disabled={!scrollState.canRight}
+          className={cn(
+            "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
+            "p-2 bg-light-ash/90 backdrop-blur-sm border border-border rounded-full",
+            "text-pewter hover:text-carbon-dark transition-all duration-200",
+            "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
+            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-pure-white"
+          )}
+          aria-label={`Siguiente ${title.toLowerCase()}`}
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        {/* Dots */}
+        <div className="flex justify-center gap-1.5 mt-4">
+          {items.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
+              className={cn(
+                "w-2 h-2 rounded-full transition-all duration-200",
+                Math.abs(scrollState.left - (i * (cardWidth + gap))) < (cardWidth / 2 + gap) ? "bg-primary w-6" : "bg-cloud-gray hover:bg-pale-silver"
+              )}
+              aria-label={`Ver ${title.toLowerCase()} ${i + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Education() {
   const [modalContent, setModalContent] = useState<{ title: string; content: string } | null>(null)
 
@@ -149,36 +275,24 @@ export function Education() {
       centered
       label="Formacion"
       title="Educacion y Certificaciones"
-      description="Formacion academica continua y certificaciones profesionales que respaldan mi expertise tecnico."
+      description="Formacion academica continua y certificaciones profesionales que respaldan mi expertise tecnico. Desliza para ver más."
     >
       <div className="grid lg:grid-cols-2 gap-12">
-        <div>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 bg-pure-white border border-border rounded-[4px]">
-              <GraduationCap className="h-5 w-5 text-carbon-dark" />
-            </div>
-            <h3 className="text-lg font-medium text-carbon-dark">Educacion</h3>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {education.map((edu, index) => (
-              <EducationCard key={index} edu={edu} index={index} />
-            ))}
-          </div>
-        </div>
+        <CarouselSection
+          title="Educacion"
+          icon={<GraduationCap className="h-5 w-5 text-carbon-dark" />}
+          items={education}
+          renderCard={(edu, index) => <EducationCard key={index} edu={edu} index={index} />}
+          cardWidth={360}
+        />
 
-        <div>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 bg-pure-white border border-border rounded-[4px]">
-              <Award className="h-5 w-5 text-carbon-dark" />
-            </div>
-            <h3 className="text-lg font-medium text-carbon-dark">Certificaciones</h3>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {certifications.map((cert) => (
-              <CertificationCard key={cert.name} cert={cert} />
-            ))}
-          </div>
-        </div>
+        <CarouselSection
+          title="Certificaciones"
+          icon={<Award className="h-5 w-5 text-carbon-dark" />}
+          items={certifications}
+          renderCard={(cert) => <CertificationCard key={cert.name} cert={cert} />}
+          cardWidth={320}
+        />
       </div>
 
       <Modal
