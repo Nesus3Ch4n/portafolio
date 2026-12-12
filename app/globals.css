@@ -8,9 +8,14 @@
 
 @import 'tw-animate-css';
 
-/* Tesla Design System - Light Only */
-@theme {
-  /* Colors - Tesla Tokens */
+/* ========================================
+   CSS VARIABLES - Runtime (Light/Dark)
+   ======================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Light mode (default) */
   --color-primary: #3E6AE1;
   --color-primary-hover: #2d56c4;
   --color-primary-foreground: #FFFFFF;
@@ -26,24 +31,111 @@
   --color-pale-silver: #D0D1D2;
   --color-frosted-glass: rgba(255, 255, 255, 0.75);
 
-  /* Semantic aliases for easy migration */
-  --color-background: var(--color-pure-white);
-  --color-foreground: var(--color-carbon-dark);
-  --color-card: var(--color-pure-white);
-  --color-card-foreground: var(--color-carbon-dark);
-  --color-popover: var(--color-pure-white);
-  --color-popover-foreground: var(--color-carbon-dark);
-  --color-secondary: var(--color-light-ash);
-  --color-secondary-foreground: var(--color-carbon-dark);
-  --color-muted: var(--color-light-ash);
-  --color-muted-foreground: var(--color-pewter);
-  --color-accent: var(--color-light-ash);
-  --color-accent-foreground: var(--color-carbon-dark);
-  --color-border: var(--color-cloud-gray);
-  --color-input: var(--color-pale-silver);
-  --color-ring: var(--color-primary);
+  /* Semantic aliases - Light */
+  --color-background: #FFFFFF;
+  --color-foreground: #171A20;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #171A20;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #171A20;
+  --color-secondary: #F4F4F4;
+  --color-secondary-foreground: #171A20;
+  --color-muted: #F4F4F4;
+  --color-muted-foreground: #5C5E62;
+  --color-accent: #F4F4F4;
+  --color-accent-foreground: #171A20;
+  --color-border: #EEEEEE;
+  --color-input: #D0D1D2;
+  --color-ring: #3E6AE1;
   --color-destructive: #ef4444;
   --color-destructive-foreground: #FFFFFF;
+
+  /* Layout tokens */
+  --tesla-nav-bg: rgba(255, 255, 255, 0.8);
+  --tesla-card-bg: #FFFFFF;
+  --tesla-card-border: #EEEEEE;
+}
+
+.dark {
+  /* Dark mode tokens */
+  --color-primary: #3E6AE1;
+  --color-primary-hover: #5a82e8;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-focus: rgba(62, 106, 225, 0.35);
+
+  --color-pure-white: #FFFFFF;
+  --color-light-ash: #1A1D23;
+  --color-carbon-dark: #F4F4F4;
+  --color-graphite: #D0D1D2;
+  --color-pewter: #A0A3A8;
+  --color-silver-fog: #8E8E8E;
+  --color-cloud-gray: #2A2D33;
+  --color-pale-silver: #393C41;
+  --color-frosted-glass: rgba(23, 26, 32, 0.85);
+
+  /* Semantic aliases - Dark */
+  --color-background: #0A0A0A;
+  --color-foreground: #F4F4F4;
+  --color-card: #171A20;
+  --color-card-foreground: #F4F4F4;
+  --color-popover: #171A20;
+  --color-popover-foreground: #F4F4F4;
+  --color-secondary: #171A20;
+  --color-secondary-foreground: #F4F4F4;
+  --color-muted: #171A20;
+  --color-muted-foreground: #8E8E8E;
+  --color-accent: #171A20;
+  --color-accent-foreground: #F4F4F4;
+  --color-border: #2A2D33;
+  --color-input: #2A2D33;
+  --color-ring: #3E6AE1;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #F4F4F4;
+
+  --tesla-nav-bg: rgba(10, 10, 10, 0.85);
+  --tesla-card-bg: #171A20;
+  --tesla-card-border: #2A2D33;
+}
+
+/* ========================================
+   TAILWIND THEME - References CSS variables
+   ======================================== */
+
+@theme {
+  /* Colors - Reference runtime CSS variables */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-focus: var(--color-primary-focus);
+
+  --color-pure-white: var(--color-pure-white);
+  --color-light-ash: var(--color-light-ash);
+  --color-carbon-dark: var(--color-carbon-dark);
+  --color-graphite: var(--color-graphite);
+  --color-pewter: var(--color-pewter);
+  --color-silver-fog: var(--color-silver-fog);
+  --color-cloud-gray: var(--color-cloud-gray);
+  --color-pale-silver: var(--color-pale-silver);
+  --color-frosted-glass: var(--color-frosted-glass);
+
+  /* Semantic aliases */
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-popover: var(--color-popover);
+  --color-popover-foreground: var(--color-popover-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-border: var(--color-border);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+  --color-destructive: var(--color-destructive);
+  --color-destructive-foreground: var(--color-destructive-foreground);
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -88,59 +180,9 @@
   --element-gap: 1rem;
 }
 
-:root {
-  color-scheme: light dark;
-}
-
-/* Dark mode tokens */
-.dark {
-  --color-background: #0A0A0A;
-  --color-foreground: #F4F4F4;
-  --color-card: #171A20;
-  --color-card-foreground: #F4F4F4;
-  --color-popover: #171A20;
-  --color-popover-foreground: #F4F4F4;
-  --color-secondary: #171A20;
-  --color-secondary-foreground: #F4F4F4;
-  --color-muted: #171A20;
-  --color-muted-foreground: #8E8E8E;
-  --color-accent: #171A20;
-  --color-accent-foreground: #F4F4F4;
-  --color-border: #2A2D33;
-  --color-input: #2A2D33;
-  --color-ring: #3E6AE1;
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #F4F4F4;
-
-  --color-primary: #3E6AE1;
-  --color-primary-hover: #5a82e8;
-  --color-primary-foreground: #FFFFFF;
-  --color-primary-focus: rgba(62, 106, 225, 0.35);
-
-  --color-pure-white: #FFFFFF;
-  --color-light-ash: #1A1D23;
-  --color-carbon-dark: #F4F4F4;
-  --color-graphite: #D0D1D2;
-  --color-pewter: #A0A3A8;
-  --color-silver-fog: #8E8E8E;
-  --color-cloud-gray: #2A2D33;
-  --color-pale-silver: #393C41;
-  --color-frosted-glass: rgba(23, 26, 32, 0.85);
-
-  --color-pure-white: #FFFFFF;
-  --color-light-ash: #1A1D23;
-  --color-carbon-dark: #F4F4F4;
-  --color-graphite: #D0D1D2;
-  --color-pewter: #A0A3A8;
-  --color-silver-fog: #8E8E8E;
-  --color-cloud-gray: #2A2D33;
-  --color-pale-silver: #393C41;
-  --color-frosted-glass: rgba(23, 26, 32, 0.85);
-
-  --tesla-nav-bg: rgba(10, 10, 10, 0.85);
-  --tesla-card-bg: #171A20;
-  --tesla-card-border: #2A2D33;
-}
+/* ========================================
+   BASE STYLES
+   ======================================== */
 
 @layer base {
   * {
@@ -184,9 +226,13 @@
   }
 }
 
+/* ========================================
+   UTILITIES - Reference CSS variables
+   ======================================== */
+
 @layer utilities {
   .tesla-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-primary text-white font-medium px-5 py-2.5 rounded-[4px] transition-all duration-150 hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-medium px-5 py-2.5 rounded-[4px] transition-all duration-150 hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed;
     min-height: 44px;
     font-size: 0.875rem;
   }
@@ -300,7 +346,6 @@
     a, button, [role="button"], input, textarea, select, .tesla-btn-primary, .tesla-btn-secondary, .tesla-btn-ghost, .tesla-badge, .tesla-input, .tesla-textarea {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' stroke='%233E6AE1' stroke-width='2' fill='%233E6AE1'/%3E%3C/svg%3E"), pointer;
     }
-    /* Reset for text inputs */
     input[type="text"], input[type="email"], textarea {
       cursor: text;
     }
