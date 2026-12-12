@@ -9,3 +9,7 @@ node_modules/
 .env*.local
 .DS_Store
 tsconfig.tsbuildinfo
+
+# OpenCode skills (local clones)
+.opencode/skill/impeccable/
+.opencode/skill/taste-skill/
