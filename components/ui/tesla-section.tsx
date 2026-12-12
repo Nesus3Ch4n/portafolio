@@ -66,9 +66,19 @@ const TeslaSection = forwardRef<HTMLElement, TeslaSectionProps>(
         })
       : children
 
+    // Handle both ref object and callback ref from forwardRef
+    const setRef = (el: HTMLElement | null) => {
+      sectionRef.current = el
+      if (typeof ref === "function") {
+        ref(el)
+      } else if (ref && typeof ref === "object") {
+        ref.current = el
+      }
+    }
+
     return (
       <section
-        ref={(el) => { ref.current = el; sectionRef.current = el; }}
+        ref={setRef}
         id={id}
         className={cn(
           "w-full py-16 lg:py-24 px-6 lg:px-8",
