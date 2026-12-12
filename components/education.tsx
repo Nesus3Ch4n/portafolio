@@ -1,6 +1,10 @@
-import { GraduationCap, Award, Calendar } from "lucide-react"
+"use client"
+
+import { useState } from "react"
+import { GraduationCap, Award, Calendar, ChevronDown, X } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
+import { cn } from "@/lib/utils"
 
 const education = [
   {
@@ -13,19 +17,19 @@ const education = [
     degree: "Ingeniería en Sistemas",
     institution: "Universidad Santiago de Cali",
     period: "Feb 2020 - Abr 2026",
-    description: "Formación integral en ingeniería de software con énfasis en arquitectura de sistemas empresariales y desarrollo full stack. Durante la carrera, implementé proyectos académicos aplicando principios SOLID, MVC y POO, destacando en la optimización de procesos administrativos mediante soluciones tecnológicas escalables. Desarrollé habilidades en análisis de sistemas, modelado de datos y gestión de proyectos de software.",
+    description: "Formación integral en ingeniería de software con énfasis en arquitectura de sistemas empresariales y desarrollo full stack. Durante la carrera, implementé proyectos académicos aplicando principios SOLID, MVC y POO, destacando en la optimización de procesos administrativos mediante soluciones tecnológicas escalables. Desarrollé habilidades en análisis de sistemas, modelado de datos y gestión de proyectos de software."
   },
   {
     degree: "Desarrollador Web Full Stack Avanzado",
     institution: "Talento Tech",
     period: "Nov 2024 - Ene 2025",
-    description: "Programación intensiva enfocada en el desarrollo de aplicaciones web completas con arquitecturas modernas. Aprendí a diseñar e implementar sistemas escalables utilizando Node.js, Express y bases de datos relacionales, aplicando principios de diseño de APIs RESTful y buenas prácticas de desarrollo backend.",
+    description: "Programación intensiva enfocada en el desarrollo de aplicaciones web completas con arquitecturas modernas. Aprendí a diseñar e implementar sistemas escalables utilizando Node.js, Express y bases de datos relacionales, aplicando principios de diseño de APIs RESTful y buenas prácticas de desarrollo backend."
   },
   {
     degree: "Técnico Desarrollador de Software",
     institution: "Servicio Nacional de Aprendizaje (SENA)",
     period: "Feb 2017 - Dic 2019",
-    description: "Formación técnica enfocada en fundamentos de desarrollo de software, bases de datos relacionales y programación web. Adquirí los cimientos para comprender la arquitectura de sistemas, el modelado de datos y el ciclo de vida del desarrollo de software.",
+    description: "Formación técnica enfocada en fundamentos de desarrollo de software, bases de datos relacionales y programación web. Adquirí los cimientos para comprender la arquitectura de sistemas, el modelado de datos y el ciclo de vida del desarrollo de software."
   }
 ]
 
@@ -62,7 +66,82 @@ const certifications = [
   }
 ]
 
+const MAX_DESC_LENGTH = 120
+
+function EducationCard({ edu, index }: { edu: typeof education[0]; index: number }) {
+  const [expanded, setExpanded] = useState(false)
+  const isLong = edu.description.length > MAX_DESC_LENGTH
+  const displayText = expanded || !isLong ? edu.description : edu.description.slice(0, MAX_DESC_LENGTH) + "..."
+
+  return (
+    <div className="bg-pure-white border border-border rounded-[4px] transition-all duration-200 hover:border-pale-silver">
+      <div className="p-4">
+        <div className="flex items-center gap-2 text-pewter text-xs mb-2">
+          <Calendar className="h-3.5 w-3.5" />
+          <span className="font-mono text-[11px]">{edu.period}</span>
+        </div>
+        <h4 className="text-sm font-medium text-carbon-dark mb-1 line-clamp-1">{edu.degree}</h4>
+        <p className="text-primary text-xs font-medium mb-2 line-clamp-1">{edu.institution}</p>
+        <p className="text-pewter text-xs leading-relaxed mb-3 min-h-[2.5rem]">{displayText}</p>
+        {isLong && (
+          <button
+            onClick={() => setExpanded(!expanded)}
+            className="text-primary text-xs font-medium hover:underline flex items-center gap-1"
+            aria-expanded={expanded}
+            aria-controls={`edu-desc-${index}`}
+          >
+            {expanded ? (
+              <>Ver menos <ChevronDown className="h-3 w-3 rotate-180" /></>
+            ) : (
+              <>Ver más <ChevronDown className="h-3 w-3" /></>
+            )}
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function CertificationCard({ cert }: { cert: typeof certifications[0] }) {
+  return (
+    <div className="bg-pure-white border border-border rounded-[4px] p-4 transition-all duration-200 hover:border-pale-silver">
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <TeslaBadge size="sm">{cert.year}</TeslaBadge>
+      </div>
+      <h4 className="font-medium text-carbon-dark text-sm mb-1">{cert.name}</h4>
+      <p className="text-pewter text-xs mb-2">{cert.issuer}</p>
+      <p className="text-[11px] text-primary font-medium">{cert.type}</p>
+    </div>
+  )
+}
+
+function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
+  if (!isOpen) return null
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm" onClick={onClose}>
+      <div className="bg-pure-white border border-border rounded-[4px] max-w-md w-full max-h-[80vh] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)]" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between p-4 border-b border-border">
+          <h3 className="text-lg font-medium text-carbon-dark">{title}</h3>
+          <button onClick={onClose} className="p-1 text-pewter hover:text-carbon-dark transition-colors rounded-[4px] hover:bg-light-ash" aria-label="Cerrar">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="p-4 overflow-y-auto max-h-[60vh]">
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Education() {
+  const [modalContent, setModalContent] = useState<{ title: string; content: string } | null>(null)
+
+  const openModal = (title: string, content: string) => {
+    setModalContent({ title, content })
+  }
+
   return (
     <TeslaSection
       id="educacion"
@@ -74,54 +153,41 @@ export function Education() {
     >
       <div className="grid lg:grid-cols-2 gap-12">
         <div>
-          <div className="flex items-center gap-3 mb-8">
+          <div className="flex items-center gap-3 mb-6">
             <div className="p-2 bg-pure-white border border-border rounded-[4px]">
-              <GraduationCap className="h-6 w-6 text-carbon-dark" />
+              <GraduationCap className="h-5 w-5 text-carbon-dark" />
             </div>
-            <h3 className="text-xl font-medium text-carbon-dark">Educacion</h3>
+            <h3 className="text-lg font-medium text-carbon-dark">Educacion</h3>
           </div>
-          <div className="space-y-4">
-            {education.map((edu) => (
-              <div
-                key={edu.degree}
-                className="bg-pure-white border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver"
-              >
-                <div className="flex items-center gap-2 text-pewter text-sm mb-2">
-                  <Calendar className="h-4 w-4" />
-                  <span className="font-mono text-xs">{edu.period}</span>
-                </div>
-                <h4 className="text-base font-medium text-carbon-dark mb-1">{edu.degree}</h4>
-                <p className="text-primary text-sm font-medium mb-3">{edu.institution}</p>
-                <p className="text-pewter text-sm leading-relaxed">{edu.description}</p>
-              </div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {education.map((edu, index) => (
+              <EducationCard key={index} edu={edu} index={index} />
             ))}
           </div>
         </div>
 
         <div>
-          <div className="flex items-center gap-3 mb-8">
+          <div className="flex items-center gap-3 mb-6">
             <div className="p-2 bg-pure-white border border-border rounded-[4px]">
-              <Award className="h-6 w-6 text-carbon-dark" />
+              <Award className="h-5 w-5 text-carbon-dark" />
             </div>
-            <h3 className="text-xl font-medium text-carbon-dark">Certificaciones</h3>
+            <h3 className="text-lg font-medium text-carbon-dark">Certificaciones</h3>
           </div>
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 gap-3">
             {certifications.map((cert) => (
-              <div
-                key={cert.name}
-                className="bg-pure-white border border-border rounded-[4px] p-4 transition-all duration-200 hover:border-pale-silver"
-              >
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <TeslaBadge size="sm">{cert.year}</TeslaBadge>
-                </div>
-                <h4 className="font-medium text-carbon-dark text-sm mb-1">{cert.name}</h4>
-                <p className="text-pewter text-xs mb-2">{cert.issuer}</p>
-                <p className="text-[11px] text-primary font-medium">{cert.type}</p>
-              </div>
+              <CertificationCard key={cert.name} cert={cert} />
             ))}
           </div>
         </div>
       </div>
+
+      <Modal
+        isOpen={!!modalContent}
+        onClose={() => setModalContent(null)}
+        title={modalContent?.title || ""}
+      >
+        <p className="text-pewter text-sm leading-relaxed whitespace-pre-wrap">{modalContent?.content || ""}</p>
+      </Modal>
     </TeslaSection>
   )
 }

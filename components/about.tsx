@@ -1,10 +1,6 @@
-"use client"
-
-import { useRef, useState, useCallback } from "react"
-import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react"
+import { Briefcase } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
-import { cn } from "@/lib/utils"
 
 const experience = [
   {
@@ -89,73 +85,7 @@ const experience = [
   }
 ]
 
-function ExperienceCard({ job, index }: { job: typeof experience[0]; index: number }) {
-  return (
-    <div className="relative flex-shrink-0 w-[340px] sm:w-[380px] md:w-[420px]">
-      <div className="bg-pure-white border border-border rounded-[4px] p-6 h-full transition-all duration-200 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <div className="flex items-center gap-2 mb-3">
-          <div className="p-2 bg-light-ash rounded-[4px] flex-shrink-0">
-            <Briefcase className="h-5 w-5 text-carbon-dark" />
-          </div>
-          <div className="text-xs font-mono text-pewter bg-light-ash px-2.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
-            {job.period}
-          </div>
-        </div>
-        <h3 className="text-base font-medium text-carbon-dark mb-1 line-clamp-2">{job.title}</h3>
-        <p className="text-primary text-sm font-medium mb-3">{job.company}</p>
-        <p className="text-pewter leading-relaxed mb-4 text-sm">{job.description}</p>
-        {job.achievements && job.achievements.length > 0 && (
-          <div className="mb-4 border-t border-border pt-4">
-            <p className="text-xs font-medium text-carbon-dark mb-2 uppercase tracking-wider">Logros clave</p>
-            <ul className="space-y-2">
-              {job.achievements.map((achievement, idx) => (
-                <li key={idx} className="flex gap-2 text-xs text-pewter leading-relaxed">
-                  <span className="text-primary flex-shrink-0 mt-0.5">•</span>
-                  <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-graphite">$1</strong>') }} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
-          {job.technologies.map((tech) => (
-            <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export function About() {
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const [scrollPos, setScrollPos] = useState(0)
-  const [maxScroll, setMaxScroll] = useState(0)
-
-  const updateScrollState = useCallback(() => {
-    if (scrollRef.current) {
-      setScrollPos(scrollRef.current.scrollLeft)
-      setMaxScroll(scrollRef.current.scrollWidth - scrollRef.current.clientWidth)
-    }
-  }, [])
-
-  const scrollLeft = () => {
-    if (scrollRef.current) {
-      const cardWidth = 380 + 16 // card + gap
-      scrollRef.current.scrollBy({ left: -cardWidth * 2, behavior: "smooth" })
-    }
-  }
-
-  const scrollRight = () => {
-    if (scrollRef.current) {
-      const cardWidth = 380 + 16
-      scrollRef.current.scrollBy({ left: cardWidth * 2, behavior: "smooth" })
-    }
-  }
-
-  const canScrollLeft = scrollPos > 10
-  const canScrollRight = scrollPos < maxScroll - 10
-
   return (
     <TeslaSection
       id="sobre-mi"
@@ -164,88 +94,45 @@ export function About() {
       title="Experiencia Profesional"
       description="Soy un ingeniero en sistemas apasionado por crear soluciones tecnologicas que impactan positivamente en las organizaciones. Con experiencia en desarrollo full stack y automatización de procesos, he trabajado en proyectos que optimizan tiempos y recursos de manera significativa."
     >
-      <div className="relative">
-        {/* Scroll container */}
-        <div
-          ref={scrollRef}
-          className="flex gap-4 pb-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
-          onScroll={updateScrollState}
-          onWheel={(e) => {
-            if (e.deltaY !== 0) {
-              e.currentTarget.scrollLeft += e.deltaY
-              e.preventDefault()
-            }
-          }}
-        >
-          {experience.map((job, index) => (
-            <ExperienceCard key={index} job={job} index={index} />
-          ))}
-        </div>
-
-        {/* Gradient fade left */}
-        <div
-          className={cn(
-            "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10",
-            canScrollLeft ? "opacity-100" : "opacity-0"
-          )}
-          style={{ background: "linear-gradient(90deg, var(--color-pure-white), transparent)" }}
-        />
-
-        {/* Gradient fade right */}
-        <div
-          className={cn(
-            "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10",
-            canScrollRight ? "opacity-100" : "opacity-0"
-          )}
-          style={{ background: "linear-gradient(270deg, var(--color-pure-white), transparent)" }}
-        />
-
-        {/* Nav button left */}
-        <button
-          onClick={scrollLeft}
-          disabled={!canScrollLeft}
-          className={cn(
-            "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
-            "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
-            "text-pewter hover:text-carbon-dark transition-all duration-200",
-            "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
-            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
-          )}
-          aria-label="Experiencia anterior"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-
-        {/* Nav button right */}
-        <button
-          onClick={scrollRight}
-          disabled={!canScrollRight}
-          className={cn(
-            "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
-            "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
-            "text-pewter hover:text-carbon-dark transition-all duration-200",
-            "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
-            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
-          )}
-          aria-label="Siguiente experiencia"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-
-        {/* Scroll indicator dots */}
-        <div className="flex justify-center gap-1.5 mt-6">
-          {experience.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => scrollRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
-              className={cn(
-                "w-2 h-2 rounded-full transition-all duration-200",
-                Math.abs(scrollPos - (i * 396)) < 200 ? "bg-primary w-6" : "bg-cloud-gray hover:bg-pale-silver"
+      <div className="relative space-y-6">
+        <div className="absolute left-5 top-0 bottom-0 w-px bg-cloud-gray hidden md:block" />
+        {experience.map((job, index) => (
+          <div key={index} className="relative flex items-start gap-6 group">
+            <div className="relative hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-pure-white border-2 border-cloud-gray text-pewter flex-shrink-0 z-10">
+              <Briefcase className="h-5 w-5" />
+            </div>
+            <div className="flex-1 bg-pure-white border border-border rounded-[4px] p-6 transition-all duration-200 hover:border-pale-silver">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-3">
+                <div>
+                  <h3 className="text-lg font-medium text-carbon-dark">{job.title}</h3>
+                  <p className="text-primary text-sm font-medium mt-1">{job.company}</p>
+                </div>
+                <div className="text-xs font-mono text-pewter bg-light-ash px-3 py-1 rounded-full whitespace-nowrap">
+                  {job.period}
+                </div>
+              </div>
+              <p className="text-pewter leading-relaxed mb-4 text-[15px]">{job.description}</p>
+              {job.achievements && job.achievements.length > 0 && (
+                <div className="mb-4">
+                  <p className="text-sm font-medium text-carbon-dark mb-2">Logros clave:</p>
+                  <ul className="space-y-2">
+                    {job.achievements.map((achievement, idx) => (
+                      <li key={idx} className="flex gap-2 text-sm text-pewter">
+                        <span className="text-primary">•</span>
+                        <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-graphite">$1</strong>') }} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
-              aria-label={`Ir a experiencia ${i + 1}`}
-            />
-          ))}
-        </div>
+              <div className="flex flex-wrap gap-2">
+                {job.technologies.map((tech) => (
+                  <TeslaBadge key={tech}>{tech}</TeslaBadge>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </TeslaSection>
   )
