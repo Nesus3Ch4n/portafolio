@@ -26,6 +26,7 @@ interface Project {
   demo?: string | null
   featured: boolean
   metrics?: string[]
+  caseStudy?: string
 }
 
 const projects: Project[] = [
@@ -77,6 +78,7 @@ const projects: Project[] = [
     demo: "https://barena-bat.vercel.app",
     featured: true,
     metrics: ["2 torneos producción", "20+ usuarios concurrentes", "0 downtime", "RLS multi-tenant"],
+    caseStudy: "#caso-destacado",
   },
   {
     id: 9,
@@ -164,6 +166,15 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
         <CordiaCardDescription className="mb-4 line-clamp-3">{project.description}</CordiaCardDescription>
+        {project.caseStudy && (
+          <Link
+            href={project.caseStudy}
+            className="inline-flex items-center gap-1.5 text-primary text-sm font-medium hover:underline underline-offset-4 mb-4"
+          >
+            Leer caso de estudio
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        )}
         <CordiaCardFooter>
           <div className="flex flex-wrap gap-1.5">
             {project.technologies.map((tech) => (

@@ -1,5 +1,6 @@
 import { TeslaHeader } from "@/components/tesla-header"
 import { TeslaHero } from "@/components/tesla-hero"
+import { CasoDestacado } from "@/components/case-study"
 import { GnaGallery } from "@/components/gna-gallery"
 import { About } from "@/components/about"
 import { Skills } from "@/components/skills"
@@ -14,6 +15,7 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <TeslaHeader />
       <TeslaHero />
+      <CasoDestacado />
       <About />
       <Skills />
       <GnaGallery />

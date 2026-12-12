@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Github, Linkedin, ArrowDown } from "lucide-react"
+import { ArrowDown, Check, Github, Linkedin } from "lucide-react"
 import { MouseGlowHero } from "@/components/ui/MouseGlow"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
 
@@ -28,15 +28,29 @@ export function TeslaHero() {
           <div className="space-y-8">
             <div className="space-y-4">
               <p className="tesla-caption !text-primary">
-                Ingeniero en Sistemas
+                Ingeniería en Sistemas · SaaS & Automatización
               </p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground leading-[1.1] tracking-tight text-balance">
                 Jesus Felipe Cordoba Echandia
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-                Construyendo sistemas escalables que transforman datos complejos en decisiones claras.
+                Convierto procesos manuales en software que escala: SaaS en producción,
+                automatizaciones que ahorran horas y sistemas que aguantan eventos en vivo.
               </p>
             </div>
+
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 pt-1" aria-label="Prueba destacada">
+              {[
+                "2 torneos SaaS en producción",
+                "45 min → 5 min en TV en vivo",
+                "0 downtime",
+              ].map((proof) => (
+                <li key={proof} className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check size={14} strokeWidth={2.5} className="text-primary flex-shrink-0" aria-hidden="true" />
+                  {proof}
+                </li>
+              ))}
+            </ul>
 
             <div className="flex flex-wrap gap-2 pt-2">
               {palabras.map((palabra, index) => (
