@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Github, Linkedin, ArrowDown } from "lucide-react"
 import { MouseGlowHero } from "@/components/ui/MouseGlow"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
@@ -87,10 +88,17 @@ export function TeslaHero() {
 
           <div className="hidden lg:flex justify-center items-center">
             <div className="relative cursor-crosshair">
-              <div className="w-72 h-72 rounded-full bg-light-ash flex items-center justify-center">
-                <div className="w-64 h-64 rounded-full bg-cloud-gray flex items-center justify-center">
-                  <div className="w-56 h-56 rounded-full bg-pure-white border border-border flex items-center justify-center">
-                    <span className="text-6xl font-normal text-carbon-dark">JC</span>
+              <div className="w-72 h-72 rounded-full bg-light-ash flex items-center justify-center relative">
+                <div className="w-64 h-64 rounded-full bg-cloud-gray flex items-center justify-center relative">
+                  <div className="w-56 h-56 rounded-full bg-pure-white border border-border flex items-center justify-center overflow-hidden relative">
+                    <Image
+                      src="/hero-photo.png"
+                      alt="Jesus Felipe Cordoba Echandia"
+                      fill
+                      className="object-cover object-center transition-transform duration-500"
+                      priority
+                      sizes="224px"
+                    />
                   </div>
                 </div>
               </div>
