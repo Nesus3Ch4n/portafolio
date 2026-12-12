@@ -87,15 +87,15 @@ export function TeslaHero() {
           </div>
 
           <div className="hidden lg:flex justify-center items-center">
-            <div className="relative cursor-crosshair w-72 h-72">
-              <div className="absolute inset-0 rounded-full overflow-hidden border-2 border-border/30 bg-light-ash">
+            <div className="relative cursor-crosshair w-72 h-auto min-h-[288px]">
+              <div className="rounded-[4px] overflow-visible border border-border/30 bg-light-ash p-1">
                 <Image
                   src="/hero-photo.png"
                   alt="Jesus Felipe Cordoba Echandia"
-                  fill
-                  className="object-cover object-center transition-transform duration-500"
+                  width={288}
+                  height={288}
+                  className="object-contain transition-transform duration-500"
                   priority
-                  sizes="288px"
                 />
               </div>
               <MouseGlowHero />
