@@ -90,7 +90,7 @@ export function TeslaHero() {
             <div className="relative cursor-crosshair">
               <div className="w-72 h-72 rounded-full bg-light-ash flex items-center justify-center relative">
                 <div className="w-64 h-64 rounded-full bg-cloud-gray flex items-center justify-center relative">
-                  <div className="w-56 h-56 rounded-full bg-pure-white border border-border flex items-center justify-center overflow-hidden relative">
+                  <div className="w-56 h-56 rounded-full overflow-hidden relative border border-border/50">
                     <Image
                       src="/hero-photo.png"
                       alt="Jesus Felipe Cordoba Echandia"
