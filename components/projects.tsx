@@ -1,7 +1,11 @@
+"use client"
+
+import { useRef, useState, useCallback } from "react"
 import Link from "next/link"
-import { ExternalLink, Github, ArrowRight } from "lucide-react"
+import { ExternalLink, Github, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
+import { cn } from "@/lib/utils"
 
 interface Project {
   id: number
@@ -102,9 +106,138 @@ const projects: Project[] = [
   }
 ]
 
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <div className="relative flex-shrink-0 w-[360px] sm:w-[400px] md:w-[440px] snap-center">
+      <div className="group bg-pure-white border border-border rounded-[4px] p-6 h-full transition-all duration-300 hover:border-pale-silver hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <TeslaBadge variant="primary">Destacado</TeslaBadge>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            {project.github && (
+              <Link
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pewter hover:text-carbon-dark transition-colors p-1.5 rounded-[4px] hover:bg-light-ash"
+                aria-label={`GitHub - ${project.title}`}
+              >
+                <Github className="h-5 w-5" />
+              </Link>
+            )}
+            {project.demo && (
+              <Link
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pewter hover:text-carbon-dark transition-colors p-1.5 rounded-[4px] hover:bg-light-ash"
+                aria-label={`Demo - ${project.title}`}
+              >
+                <ExternalLink className="h-5 w-5" />
+              </Link>
+            )}
+          </div>
+        </div>
+        <h3 className="text-lg font-medium text-carbon-dark mb-3 line-clamp-2 group-hover:text-primary transition-colors">{project.title}</h3>
+        {project.metrics && project.metrics.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mb-3">
+            {project.metrics.map((metric, i) => (
+              <span
+                key={i}
+                className="px-2 py-0.5 bg-primary/10 text-primary text-[11px] font-medium border border-primary/20 rounded-full"
+              >
+                {metric}
+              </span>
+            ))}
+          </div>
+        )}
+        <p className="text-pewter text-sm leading-relaxed mb-4 line-clamp-3">{project.description}</p>
+        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
+          {project.technologies.map((tech) => (
+            <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function OtherProjectCard({ project }: { project: Project }) {
+  return (
+    <div className="relative flex-shrink-0 w-[320px] sm:w-[360px] md:w-[380px] snap-center">
+      <div className="group bg-pure-white border border-border rounded-[4px] p-5 h-full transition-all duration-300 hover:border-pale-silver hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <div className="flex items-center justify-end gap-1.5 mb-3">
+          {project.github && (
+            <Link
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pewter hover:text-carbon-dark transition-colors p-1 rounded-[4px] hover:bg-light-ash"
+              aria-label={`GitHub - ${project.title}`}
+            >
+              <Github className="h-4 w-4" />
+            </Link>
+          )}
+          {project.demo && (
+            <Link
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pewter hover:text-carbon-dark transition-colors p-1 rounded-[4px] hover:bg-light-ash"
+              aria-label={`Demo - ${project.title}`}
+            >
+              <ExternalLink className="h-4 w-4" />
+            </Link>
+          )}
+        </div>
+        <h3 className="text-base font-medium text-carbon-dark mb-2 line-clamp-1 group-hover:text-primary transition-colors">{project.title}</h3>
+        {project.metrics && project.metrics.length > 0 && (
+          <div className="flex flex-wrap gap-1 mb-2">
+            {project.metrics.map((metric, i) => (
+              <span
+                key={i}
+                className="px-1.5 py-0.5 bg-primary/10 text-primary text-[10px] font-medium border border-primary/20 rounded-full"
+              >
+                {metric}
+              </span>
+            ))}
+          </div>
+        )}
+        <p className="text-pewter text-sm leading-relaxed mb-3 line-clamp-2">{project.description}</p>
+        <div className="flex flex-wrap gap-1 mt-auto">
+          {project.technologies.map((tech) => (
+            <TeslaBadge key={tech} size="sm" variant="default">{tech}</TeslaBadge>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Projects() {
   const featuredProjects = projects.filter((p) => p.featured)
   const otherProjects = projects.filter((p) => !p.featured)
+
+  const [featuredScroll, setFeaturedScroll] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
+  const [otherScroll, setOtherScroll] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
+  const featuredRef = useRef<HTMLDivElement>(null)
+  const otherRef = useRef<HTMLDivElement>(null)
+
+  const updateScroll = useCallback((ref: React.RefObject<HTMLDivElement>, setter: React.Dispatch<React.SetStateAction<{ left: number; max: number; canLeft: boolean; canRight: boolean }>>) => {
+    if (ref.current) {
+      const left = ref.current.scrollLeft
+      const max = ref.current.scrollWidth - ref.current.clientWidth
+      setter({ left, max, canLeft: left > 10, canRight: left < max - 10 })
+    }
+  }, [])
+
+  const scroll = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right', setter: React.Dispatch<React.SetStateAction<{ left: number; max: number; canLeft: boolean; canRight: boolean }>>) => {
+    if (ref.current) {
+      const cardWidth = 416 + 16 // approx card + gap
+      ref.current.scrollBy({ left: direction === 'left' ? -cardWidth : cardWidth, behavior: "smooth" })
+      // Update after scroll animation
+      setTimeout(() => updateScroll(ref, setter), 300)
+    }
+  }
 
   return (
     <TeslaSection
@@ -112,118 +245,178 @@ export function Projects() {
       variant="white"
       label="Proyectos"
       title="Trabajo Destacado"
-      description="Una seleccion de proyectos que demuestran mi experiencia en desarrollo de software y resolucion de problemas complejos."
+      description="Una selección de proyectos que demuestran mi experiencia en desarrollo de software y resolución de problemas complejos. Desliza para ver más."
     >
-      <div className="grid lg:grid-cols-3 gap-6 mb-12">
-        {featuredProjects.map((project) => (
+      {/* Featured Projects Carousel */}
+      <div className="mb-12">
+        <div className="relative">
           <div
-            key={project.title}
-            className="bg-pure-white border border-border rounded-[4px] p-6 flex flex-col h-full transition-all duration-200 hover:border-pale-silver"
+            ref={featuredRef}
+            className="flex gap-4 pb-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+            onScroll={() => updateScroll(featuredRef, setFeaturedScroll)}
+            onWheel={(e) => {
+              if (e.deltaY !== 0) {
+                e.currentTarget.scrollLeft += e.deltaY
+                e.preventDefault()
+              }
+            }}
           >
-            <div className="flex-1">
-              <div className="flex items-center justify-between mb-4">
-                <TeslaBadge variant="primary">Destacado</TeslaBadge>
-                <div className="flex items-center gap-2">
-                  {project.github && (
-                    <Link
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-pewter hover:text-carbon-dark transition-colors"
-                      aria-label={`GitHub - ${project.title}`}
-                    >
-                      <Github className="h-5 w-5" />
-                    </Link>
-                  )}
-                  {project.demo && (
-                    <Link
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-pewter hover:text-carbon-dark transition-colors"
-                      aria-label={`Demo - ${project.title}`}
-                    >
-                      <ExternalLink className="h-5 w-5" />
-                    </Link>
-                  )}
-                </div>
-              </div>
-              <h3 className="text-lg font-medium text-carbon-dark mb-3">{project.title}</h3>
-              {project.metrics && project.metrics.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {project.metrics.map((metric, i) => (
-                    <span
-                      key={i}
-                      className="px-2 py-0.5 bg-primary/10 text-primary text-[11px] font-medium border border-primary/20 rounded-full"
-                    >
-                      {metric}
-                    </span>
-                  ))}
-                </div>
-              )}
-              <p className="text-pewter text-sm leading-relaxed mb-4">{project.description}</p>
-            </div>
-            <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-border">
-              {project.technologies.map((tech) => (
-                <TeslaBadge key={tech} size="sm">{tech}</TeslaBadge>
-              ))}
-            </div>
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
           </div>
-        ))}
+
+          {/* Gradient fade left */}
+          <div
+            className={cn(
+              "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+              featuredScroll.canLeft ? "opacity-100" : "opacity-0"
+            )}
+            style={{ background: "linear-gradient(90deg, var(--color-pure-white), transparent)" }}
+          />
+
+          {/* Gradient fade right */}
+          <div
+            className={cn(
+              "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+              featuredScroll.canRight ? "opacity-100" : "opacity-0"
+            )}
+            style={{ background: "linear-gradient(270deg, var(--color-pure-white), transparent)" }}
+          />
+
+          {/* Nav left */}
+          <button
+            onClick={() => scroll(featuredRef, 'left', setFeaturedScroll)}
+            disabled={!featuredScroll.canLeft}
+            className={cn(
+              "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
+              "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
+              "text-pewter hover:text-carbon-dark transition-all duration-200",
+              "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
+              "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
+            )}
+            aria-label="Proyecto anterior"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+
+          {/* Nav right */}
+          <button
+            onClick={() => scroll(featuredRef, 'right', setFeaturedScroll)}
+            disabled={!featuredScroll.canRight}
+            className={cn(
+              "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
+              "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
+              "text-pewter hover:text-carbon-dark transition-all duration-200",
+              "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
+              "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
+            )}
+            aria-label="Siguiente proyecto"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+
+          {/* Dots */}
+          <div className="flex justify-center gap-1.5 mt-4">
+            {featuredProjects.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => featuredRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
+                className={cn(
+                  "w-2 h-2 rounded-full transition-all duration-200",
+                  Math.abs(featuredScroll.left - (i * 432)) < 220 ? "bg-primary w-6" : "bg-cloud-gray hover:bg-pale-silver"
+                )}
+                aria-label={`Ver proyecto destacado ${i + 1}`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {otherProjects.map((project) => (
-          <div
-            key={project.title}
-            className="bg-pure-white border border-border rounded-[4px] p-6 flex flex-col h-full transition-all duration-200 hover:border-pale-silver"
-          >
-            <div className="flex-1">
-              <div className="flex items-center justify-end gap-2 mb-4">
-                {project.github && (
-                  <Link
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-pewter hover:text-carbon-dark transition-colors"
-                  >
-                    <Github className="h-4 w-4" />
-                  </Link>
-                )}
-                {project.demo && (
-                  <Link
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-pewter hover:text-carbon-dark transition-colors"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
-              <h3 className="text-base font-medium text-carbon-dark mb-2">{project.title}</h3>
-              {project.metrics && project.metrics.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {project.metrics.map((metric, i) => (
-                    <span
-                      key={i}
-                      className="px-2 py-0.5 bg-primary/10 text-primary text-[11px] font-medium border border-primary/20 rounded-full"
-                    >
-                      {metric}
-                    </span>
-                  ))}
-                </div>
-              )}
-              <p className="text-pewter text-sm leading-relaxed mb-4">{project.description}</p>
+      {/* Other Projects Carousel */}
+      {otherProjects.length > 0 && (
+        <>
+          <div className="mb-6 flex items-center justify-between">
+            <h3 className="text-lg font-medium text-carbon-dark">Otros Proyectos</h3>
+          </div>
+          <div className="relative">
+            <div
+              ref={otherRef}
+              className="flex gap-4 pb-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory"
+              onScroll={() => updateScroll(otherRef, setOtherScroll)}
+              onWheel={(e) => {
+                if (e.deltaY !== 0) {
+                  e.currentTarget.scrollLeft += e.deltaY
+                  e.preventDefault()
+                }
+              }}
+            >
+              {otherProjects.map((project) => (
+                <OtherProjectCard key={project.id} project={project} />
+              ))}
             </div>
-            <div className="flex flex-wrap gap-2 mt-auto">
-              {project.technologies.map((tech) => (
-                <TeslaBadge key={tech} size="sm">{tech}</TeslaBadge>
+
+            <div
+              className={cn(
+                "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+                otherScroll.canLeft ? "opacity-100" : "opacity-0"
+              )}
+              style={{ background: "linear-gradient(90deg, var(--color-pure-white), transparent)" }}
+            />
+            <div
+              className={cn(
+                "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+                otherScroll.canRight ? "opacity-100" : "opacity-0"
+              )}
+              style={{ background: "linear-gradient(270deg, var(--color-pure-white), transparent)" }}
+            />
+
+            <button
+              onClick={() => scroll(otherRef, 'left', setOtherScroll)}
+              disabled={!otherScroll.canLeft}
+              className={cn(
+                "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
+                "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
+                "text-pewter hover:text-carbon-dark transition-all duration-200",
+                "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
+                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
+              )}
+              aria-label="Proyecto anterior"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            <button
+              onClick={() => scroll(otherRef, 'right', setOtherScroll)}
+              disabled={!otherScroll.canRight}
+              className={cn(
+                "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
+                "p-2 bg-pure-white/90 backdrop-blur-sm border border-border rounded-full",
+                "text-pewter hover:text-carbon-dark transition-all duration-200",
+                "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
+                "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
+              )}
+              aria-label="Siguiente proyecto"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+
+            <div className="flex justify-center gap-1.5 mt-4">
+              {otherProjects.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => otherRef.current?.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center" })}
+                  className={cn(
+                    "w-1.5 h-1.5 rounded-full transition-all duration-200",
+                    Math.abs(otherScroll.left - (i * 380)) < 200 ? "bg-primary w-5" : "bg-cloud-gray hover:bg-pale-silver"
+                  )}
+                  aria-label={`Ver proyecto ${i + 1}`}
+                />
               ))}
             </div>
           </div>
-        ))}
-      </div>
+        </>
+      )}
 
       <div className="mt-12 text-center">
         <Link
