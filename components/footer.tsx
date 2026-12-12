@@ -60,16 +60,7 @@ export function Footer() {
 
         <div className="mt-8 pt-8 border-t border-border">
           <p className="text-center text-sm text-muted-foreground">
-            {currentYear}{" "}
-            <Link
-              href="https://cordiasolve.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground font-semibold hover:text-primary transition-colors"
-            >
-              CORDIASOLVE
-            </Link>{" "}
-            | CEO JESUS FELIPE CORDOBA ECHANDIA. TODOS LOS DERECHOS RESERVADOS.
+            {currentYear} CORDIASOLVE | CEO JESUS FELIPE CORDOBA ECHANDIA. TODOS LOS DERECHOS RESERVADOS.
           </p>
         </div>
       </div>
