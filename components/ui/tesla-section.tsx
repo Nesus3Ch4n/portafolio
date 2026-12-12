@@ -1,6 +1,6 @@
 "use client"
 
-import React, { HTMLAttributes, forwardRef, useEffect, useRef, useState } from "react"
+import React, { HTMLAttributes, forwardRef, useEffect, useRef, useState, isValidElement } from "react"
 import { cn } from "@/lib/utils"
 
 interface TeslaSectionProps extends HTMLAttributes<HTMLElement> {
@@ -54,9 +54,14 @@ const TeslaSection = forwardRef<HTMLElement, TeslaSectionProps>(
     // Add stagger classes to direct children if enabled
     const childrenWithStagger = staggerChildren && isVisible
       ? React.Children.map(children, (child, index) => {
-          if (!React.isValidElement(child)) return child
+          if (!isValidElement(child)) return child
+          // Only add className if the child accepts it (has props.className or is a DOM element)
+          const childProps = child.props as Record<string, unknown>
+          const hasClassName = 'className' in childProps || 'class' in childProps
+          if (!hasClassName) return child
+          
           return React.cloneElement(child, {
-            className: cn(child.props.className, `tesla-stagger-${Math.min(index + 1, 6)}`),
+            className: cn(childProps.className, `tesla-stagger-${Math.min(index + 1, 6)}`),
           })
         })
       : children
