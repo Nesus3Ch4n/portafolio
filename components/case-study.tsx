@@ -26,7 +26,7 @@ const facts = [
   { label: "Migraciones", value: "13 · 0 downtime" },
 ]
 
-const metrics = ["2 torneos en producción", "20+ usuarios concurrentes", "0 caídas", "p95 <200ms"]
+const metrics = ["torneos en producción", "20+ usuarios concurrentes", "0 caídas", "p95 <200ms"]
 
 export function CasoDestacado() {
   return (
@@ -54,7 +54,7 @@ export function CasoDestacado() {
               <h3 className="text-2xl sm:text-3xl font-medium tracking-tight leading-tight mb-4">
                 Fixtures automáticos y rankings en vivo.
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-xl">
+              <p className="hidden sm:block text-muted-foreground text-sm leading-relaxed mb-8 max-w-xl">
                 Proyecto personal con restricción real: plan gratuito y ~20 usuarios
                 concurrentes por torneo. Cada decisión se tomó contra ese marco.
               </p>
@@ -64,8 +64,8 @@ export function CasoDestacado() {
                   <li key={decision.title} className="flex gap-3">
                     <Check size={16} strokeWidth={2} className="text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-[15px] mb-1">{decision.title}</p>
-                      <p className="text-muted-foreground text-sm leading-relaxed">{decision.body}</p>
+                      <p className="font-medium text-[15px] mb-1 sm:mb-0">{decision.title}</p>
+                      <p className="hidden sm:block text-muted-foreground text-sm leading-relaxed">{decision.body}</p>
                     </div>
                   </li>
                 ))}
@@ -102,7 +102,7 @@ export function CasoDestacado() {
               </div>
             </div>
 
-            <div className="lg:border-l lg:border-border lg:pl-10">
+            <div className="hidden lg:block lg:border-l lg:border-border lg:pl-10">
               <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground mb-4">
                 Ficha técnica
               </p>

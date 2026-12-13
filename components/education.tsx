@@ -137,10 +137,10 @@ function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose:
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-card border border-border rounded-[4px] max-w-md w-full max-h-[80vh] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)]" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-card border border-border rounded-none max-w-md w-full max-h-[80vh] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between p-4 border-b border-border">
           <h3 className="text-lg font-medium text-foreground">{title}</h3>
-          <button onClick={onClose} className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-[4px] hover:bg-muted" aria-label="Cerrar">
+          <button type="button" onClick={onClose} className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-none hover:bg-muted" aria-label="Cerrar">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -152,7 +152,8 @@ function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose:
   )
 }
 
-function useEduCarousel(itemCount: number, step: number) {
+// ---------- Carrusel de Educación (independiente) ----------
+function EducationCarousel() {
   const scrollRef = useRef<HTMLDivElement>(null)
   useHorizontalWheel(scrollRef)
   const [scrollState, setScrollState] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
@@ -164,7 +165,6 @@ function useEduCarousel(itemCount: number, step: number) {
     setScrollState({ left, max, canLeft: left > 10, canRight: left < max - 10 })
   }, [])
 
-  // Init + resize: calcula overflow real al montar
   useEffect(() => {
     updateScroll()
     const t = setTimeout(updateScroll, 300)
@@ -176,10 +176,9 @@ function useEduCarousel(itemCount: number, step: number) {
   }, [updateScroll])
 
   const scroll = (direction: 'left' | 'right') => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: direction === 'left' ? -step : step, behavior: "smooth" })
-      setTimeout(updateScroll, 350)
-    }
+    if (!scrollRef.current) return
+    scrollRef.current.scrollBy({ left: direction === 'left' ? -356 : 356, behavior: "smooth" })
+    setTimeout(updateScroll, 350)
   }
 
   const goTo = (i: number) => {
@@ -187,111 +186,6 @@ function useEduCarousel(itemCount: number, step: number) {
     child?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
     setTimeout(updateScroll, 350)
   }
-
-  return { scrollRef, scrollState, scroll, goTo, updateScroll }
-}
-
-function CarouselShell({
-  title,
-  icon,
-  children,
-  dots,
-}: {
-  title: string
-  icon: React.ReactNode
-  children: React.ReactNode
-  dots: React.ReactNode
-}) {
-  return (
-    <div>
-      <div className="flex items-center gap-3 mb-6">
-        <div className="p-2 bg-card border border-border rounded-none">
-          {icon}
-        </div>
-        <h3 className="text-lg font-medium text-foreground">{title}</h3>
-      </div>
-      <div className="relative">
-        {children}
-        {dots}
-      </div>
-    </div>
-  )
-}
-
-function CarouselNav({
-  onPrev,
-  onNext,
-  canPrev,
-  canNext,
-  prevLabel,
-  nextLabel,
-}: {
-  onPrev: () => void
-  onNext: () => void
-  canPrev: boolean
-  canNext: boolean
-  prevLabel: string
-  nextLabel: string
-}) {
-  return (
-    <>
-      <button
-        type="button"
-        onClick={onPrev}
-        disabled={!canPrev}
-        className={cn(
-          "absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-4 z-20",
-          "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
-          "text-muted-foreground hover:text-foreground transition-all duration-200",
-          "disabled:opacity-0 disabled:pointer-events-none",
-          "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-card"
-        )}
-        aria-label={prevLabel}
-      >
-        <ChevronLeft className="h-5 w-5" />
-      </button>
-      <button
-        type="button"
-        onClick={onNext}
-        disabled={!canNext}
-        className={cn(
-          "absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-4 z-20",
-          "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
-          "text-muted-foreground hover:text-foreground transition-all duration-200",
-          "disabled:opacity-0 disabled:pointer-events-none",
-          "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-card"
-        )}
-        aria-label={nextLabel}
-      >
-        <ChevronRight className="h-5 w-5" />
-      </button>
-    </>
-  )
-}
-
-function CarouselFades({ canLeft, canRight }: { canLeft: boolean; canRight: boolean }) {
-  return (
-    <>
-      <div
-        className={cn(
-          "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
-          canLeft ? "opacity-100" : "opacity-0"
-        )}
-        style={{ background: "linear-gradient(90deg, var(--color-background), transparent)" }}
-      />
-      <div
-        className={cn(
-          "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
-          canRight ? "opacity-100" : "opacity-0"
-        )}
-        style={{ background: "linear-gradient(270deg, var(--color-background), transparent)" }}
-      />
-    </>
-  )
-}
-
-function EducationCarousel() {
-  const { scrollRef, scrollState, scroll, goTo, updateScroll } = useEduCarousel(education.length, 356)
 
   return (
     <div>
@@ -311,15 +205,50 @@ function EducationCarousel() {
             <EducationCard key={index} edu={edu} index={index} />
           ))}
         </div>
-        <CarouselFades canLeft={scrollState.canLeft} canRight={scrollState.canRight} />
-        <CarouselNav
-          onPrev={() => scroll('left')}
-          onNext={() => scroll('right')}
-          canPrev={scrollState.canLeft}
-          canNext={scrollState.canRight}
-          prevLabel="Educación anterior"
-          nextLabel="Siguiente educación"
+        <div
+          className={cn(
+            "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+            scrollState.canLeft ? "opacity-100" : "opacity-0"
+          )}
+          style={{ background: "linear-gradient(90deg, var(--color-background), transparent)" }}
         />
+        <div
+          className={cn(
+            "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+            scrollState.canRight ? "opacity-100" : "opacity-0"
+          )}
+          style={{ background: "linear-gradient(270deg, var(--color-background), transparent)" }}
+        />
+        <button
+          type="button"
+          onClick={() => scroll('left')}
+          disabled={!scrollState.canLeft}
+          className={cn(
+            "absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-4 z-20",
+            "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+            "text-muted-foreground hover:text-foreground transition-all duration-200",
+            "disabled:opacity-0 disabled:pointer-events-none",
+            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-card"
+          )}
+          aria-label="Educación anterior"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => scroll('right')}
+          disabled={!scrollState.canRight}
+          className={cn(
+            "absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-4 z-20",
+            "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+            "text-muted-foreground hover:text-foreground transition-all duration-200",
+            "disabled:opacity-0 disabled:pointer-events-none",
+            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-card"
+          )}
+          aria-label="Siguiente educación"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
         <div className="flex justify-center gap-1.5 mt-4">
           {education.map((_, i) => (
             <button
@@ -339,8 +268,40 @@ function EducationCarousel() {
   )
 }
 
+// ---------- Carrusel de Certificaciones (independiente) ----------
 function CertificationsCarousel() {
-  const { scrollRef, scrollState, scroll, goTo, updateScroll } = useEduCarousel(certifications.length, 316)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  useHorizontalWheel(scrollRef)
+  const [scrollState, setScrollState] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
+
+  const updateScroll = useCallback(() => {
+    if (!scrollRef.current) return
+    const left = scrollRef.current.scrollLeft
+    const max = scrollRef.current.scrollWidth - scrollRef.current.clientWidth
+    setScrollState({ left, max, canLeft: left > 10, canRight: left < max - 10 })
+  }, [])
+
+  useEffect(() => {
+    updateScroll()
+    const t = setTimeout(updateScroll, 300)
+    window.addEventListener("resize", updateScroll)
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener("resize", updateScroll)
+    }
+  }, [updateScroll])
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (!scrollRef.current) return
+    scrollRef.current.scrollBy({ left: direction === 'left' ? -316 : 316, behavior: "smooth" })
+    setTimeout(updateScroll, 350)
+  }
+
+  const goTo = (i: number) => {
+    const child = scrollRef.current?.children[i] as HTMLElement | undefined
+    child?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
+    setTimeout(updateScroll, 350)
+  }
 
   return (
     <div>
@@ -360,15 +321,50 @@ function CertificationsCarousel() {
             <CertificationCard key={cert.name} cert={cert} />
           ))}
         </div>
-        <CarouselFades canLeft={scrollState.canLeft} canRight={scrollState.canRight} />
-        <CarouselNav
-          onPrev={() => scroll('left')}
-          onNext={() => scroll('right')}
-          canPrev={scrollState.canLeft}
-          canNext={scrollState.canRight}
-          prevLabel="Certificación anterior"
-          nextLabel="Siguiente certificación"
+        <div
+          className={cn(
+            "absolute left-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+            scrollState.canLeft ? "opacity-100" : "opacity-0"
+          )}
+          style={{ background: "linear-gradient(90deg, var(--color-background), transparent)" }}
         />
+        <div
+          className={cn(
+            "absolute right-0 top-0 bottom-0 w-24 pointer-events-none z-10 transition-opacity",
+            scrollState.canRight ? "opacity-100" : "opacity-0"
+          )}
+          style={{ background: "linear-gradient(270deg, var(--color-background), transparent)" }}
+        />
+        <button
+          type="button"
+          onClick={() => scroll('left')}
+          disabled={!scrollState.canLeft}
+          className={cn(
+            "absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-4 z-20",
+            "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+            "text-muted-foreground hover:text-foreground transition-all duration-200",
+            "disabled:opacity-0 disabled:pointer-events-none",
+            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-card"
+          )}
+          aria-label="Certificación anterior"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => scroll('right')}
+          disabled={!scrollState.canRight}
+          className={cn(
+            "absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-4 z-20",
+            "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
+            "text-muted-foreground hover:text-foreground transition-all duration-200",
+            "disabled:opacity-0 disabled:pointer-events-none",
+            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:bg-card"
+          )}
+          aria-label="Siguiente certificación"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
         <div className="flex justify-center gap-1.5 mt-4">
           {certifications.map((_, i) => (
             <button

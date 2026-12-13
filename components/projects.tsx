@@ -77,7 +77,7 @@ const projects: Project[] = [
     technologies: ["Python", "FastAPI", "SQLAlchemy 2", "Alembic", "Pydantic v2", "JWT", "Supabase", "PostgreSQL", "Next.js 14", "React", "TypeScript", "Tailwind CSS", "shadcn/ui"],
     demo: "https://barena-bar.vercel.app",
     featured: true,
-    metrics: ["2 torneos producción", "20+ usuarios concurrentes", "0 downtime", "RLS multi-tenant"],
+    metrics: ["torneos en producción", "20+ usuarios concurrentes", "0 downtime", "RLS multi-tenant"],
     caseStudy: "#caso-destacado",
   },
   {
