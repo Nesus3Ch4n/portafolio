@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { DarkModeToggle } from "@/components/dark-mode-toggle"
 
@@ -17,7 +16,6 @@ const navigation = [
 ]
 
 export function TeslaHeader() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("inicio")
   const [scrolled, setScrolled] = useState(false)
 
@@ -75,14 +73,8 @@ export function TeslaHeader() {
           </Link>
         </div>
 
-        <div className="flex lg:hidden">
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="tesla-btn-ghost !px-2"
-            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+        <div className="flex items-center lg:hidden">
+          <DarkModeToggle />
         </div>
 
         <div className="hidden lg:flex lg:gap-x-8">
@@ -111,40 +103,6 @@ export function TeslaHeader() {
           </Link>
         </div>
       </nav>
-
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-border bg-background shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
-          <div className="space-y-1 px-6 py-4 max-h-[calc(100dvh-72px)] overflow-y-auto">
-            {navigation.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "")
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(
-                    "block py-2 text-sm font-medium transition-colors",
-                    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {item.name}
-                </Link>
-              )
-            })}
-            <div className="flex items-center justify-between py-2 border-t border-border">
-              <span className="text-sm text-muted-foreground">Tema</span>
-              <DarkModeToggle />
-            </div>
-            <Link
-              href="#contacto"
-              onClick={() => setMobileMenuOpen(false)}
-              className="tesla-btn-primary w-full mt-4"
-            >
-              Contactar
-            </Link>
-          </div>
-        </div>
-      )}
     </header>
   )
 }

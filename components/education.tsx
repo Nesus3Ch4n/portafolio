@@ -170,20 +170,29 @@ function CarouselSection<T>({
   const scrollRef = useRef<HTMLDivElement>(null)
   useHorizontalWheel(scrollRef)
   const [scrollState, setScrollState] = useState({ left: 0, max: 0, canLeft: false, canRight: true })
+  const [index, setIndex] = useState(0)
 
   const updateScroll = useCallback(() => {
-    if (scrollRef.current) {
-      const left = scrollRef.current.scrollLeft
-      const max = scrollRef.current.scrollWidth - scrollRef.current.clientWidth
-      setScrollState({ left, max, canLeft: left > 10, canRight: left < max - 10 })
-    }
-  }, [])
+    if (!scrollRef.current) return
+    const el = scrollRef.current
+    const left = el.scrollLeft
+    const max = el.scrollWidth - el.clientWidth
+    const step = cardWidth + gap
+    const nearest = Math.round(left / step)
+    setIndex(Math.max(0, Math.min(items.length - 1, nearest)))
+    setScrollState({ left, max, canLeft: left > 10, canRight: left < max - 10 })
+  }, [cardWidth, gap, items.length])
+
+  const goTo = useCallback((i: number) => {
+    const clamped = Math.max(0, Math.min(items.length - 1, i))
+    setIndex(clamped)
+    const child = scrollRef.current?.children[clamped] as HTMLElement | undefined
+    child?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
+    setTimeout(updateScroll, 350)
+  }, [items.length, updateScroll])
 
   const scroll = (direction: 'left' | 'right') => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: direction === 'left' ? -(cardWidth + gap) : cardWidth + gap, behavior: "smooth" })
-      setTimeout(updateScroll, 300)
-    }
+    goTo(index + (direction === 'left' ? -1 : 1))
   }
 
   // Init + resize: calcula overflow real al montar
