@@ -28,6 +28,17 @@ function clientIp(req: NextRequest): string {
   );
 }
 
+function stripMarkdown(t: string): string {
+  return t
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^\s*[-*]\s+/gm, "• ")
+    .trim();
+}
+
 async function askNemotron(message: string): Promise<string> {
   const res = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
     method: "POST",
@@ -42,14 +53,14 @@ async function askNemotron(message: string): Promise<string> {
         { role: "user", content: message },
       ],
       temperature: 0.3,
-      max_tokens: 220,
+      max_tokens: 350,
     }),
   });
   if (!res.ok) throw new Error(`nemotron ${res.status}`);
   const data = await res.json();
   const reply: unknown = data?.choices?.[0]?.message?.content;
   if (typeof reply !== "string" || !reply.trim()) throw new Error("empty");
-  return reply.trim().slice(0, 900);
+  return stripMarkdown(reply).slice(0, 900);
 }
 
 async function askGemini(message: string): Promise<string> {
@@ -62,7 +73,7 @@ async function askGemini(message: string): Promise<string> {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: buildSystemPrompt() }] },
         contents: [{ parts: [{ text: message }] }],
-        generationConfig: { temperature: 0.3, maxOutputTokens: 220 },
+        generationConfig: { temperature: 0.3, maxOutputTokens: 350 },
       }),
     }
   );
@@ -73,7 +84,7 @@ async function askGemini(message: string): Promise<string> {
     ? parts.map((p) => (typeof p?.text === "string" ? p.text : "")).join("")
     : "";
   if (!text.trim()) throw new Error("empty");
-  return text.trim().slice(0, 900);
+  return stripMarkdown(text).slice(0, 900);
 }
 
 export async function POST(req: NextRequest) {

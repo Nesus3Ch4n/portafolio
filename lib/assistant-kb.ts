@@ -27,6 +27,7 @@ export interface Passage {
   text: string
   tags: string[]
   link?: { label: string; href: string; external?: boolean }
+  restricted?: boolean
 }
 
 // ---------- Intenciones curadas (respuestas directas) ----------
@@ -178,6 +179,7 @@ export const assistantPassages: Passage[] = [
   {
     id: "barena-decisiones",
     title: "Barena · decisiones",
+    restricted: true,
     text: "Backend modular por dominios en un solo servicio (no microservicios para un equipo de una persona). Seguridad a nivel de fila en base de datos en vez de una base por torneo. Rankings en vivo con actualización incremental (p95 <200ms) en vez de sockets, suficiente para ~20 concurrentes.",
     tags: ["arquitectura", "backend", "decision", "monolito", "microservicios", "rls", "seguridad", "tradeoff", "escalabilidad"],
   },
@@ -245,6 +247,34 @@ export const assistantFallback: AssistantAnswer = {
   reply:
     "Mmm, de eso no tengo el dato exacto. Puedo contarte de su experiencia, proyectos (Barena, TuMismo, taller, Gane), stack, formación o cómo contratarlo. ¿Te sirve alguno?",
   source: "Sugerencia",
+}
+
+const RESTRICTED_PATTERNS = [
+  "rls",
+  "row level",
+  "nivel de fila",
+  "microservicio",
+  "monolito",
+  "alembic",
+  "migracion",
+  "arquitectura",
+  "infraestructura",
+  "websocket",
+  "polling",
+  "indice compuesto",
+  "trigger sql",
+  "sharding",
+];
+
+export const restrictedDeflection: AssistantAnswer = {
+  reply:
+    "Esa parte de la arquitectura la conversamos mejor directamente: cuéntame qué quieres lograr en el formulario y Jesus te responde en persona. ¿Qué tipo de sistema tienes en mente?",
+  links: [{ label: "Ir al formulario", href: "#contacto" }],
+  source: "Contacto",
+};
+
+function isRestricted(cleanText: string): boolean {
+  return RESTRICTED_PATTERNS.some((p) => cleanText.includes(p));
 }
 
 export const assistantChips = [
@@ -339,6 +369,11 @@ export function findAnswer(input: string): FoundAnswer {
     return { answer: assistantFallback, via: "local" };
   }
 
+  // 0) Temas restringidos (detalles internos): derivar al formulario, sin ventilar nada.
+  if (isRestricted(clean)) {
+    return { answer: restrictedDeflection, via: "local" };
+  }
+
   let bestIntent: Intent | null = null;
   let bestIntentScore = 0;
   for (const intent of assistantIntents) {
@@ -365,6 +400,10 @@ export function findAnswer(input: string): FoundAnswer {
     }
   }
   if (bestPassage && bestPassageScore >= 3) {
+    // Pasaje restringido: no entregar su contenido, derivar al formulario.
+    if (bestPassage.restricted) {
+      return { answer: restrictedDeflection, via: "local" };
+    }
     return {
       answer: {
         reply: bestPassage.text,
@@ -383,10 +422,14 @@ export function buildSystemPrompt(): string {
   const lines = assistantIntents.map(
     (i) => `- [${i.source}] ${i.answer.reply}`
   );
-  const passages = assistantPassages.map((p) => `- [${p.title}] ${p.text}`);
+  const passages = assistantPassages
+    .filter((p) => !p.restricted)
+    .map((p) => `- [${p.title}] ${p.text}`);
   return [
     "Eres el asistente virtual del portafolio de Jesus Felipe Cordoba, ingeniero en sistemas.",
-    "Responde SIEMPRE en español, en máximo 80 palabras, solo con la información de contexto.",
+    "Responde SIEMPRE en español, en máximo 80 palabras, con una idea completa y cerrada: mejor una respuesta corta y terminada que una larga cortada.",
+    "PROHIBIDO usar formato Markdown: escribe texto plano, sin **negritas**, sin # títulos, sin listas con guiones y sin enlaces markdown.",
+    "Si preguntan por decisiones internas de arquitectura (RLS, migraciones, patrones internos, infraestructura, websockets, observabilidad, escalado): NO expliques detalles. Di amablemente que esos temas los conversa directamente y dirige al formulario de contacto.",
     "Si preguntan cómo contactarlo, dirige SIEMPRE al formulario de contacto (#contacto).",
     "NUNCA inventes correos, teléfonos, documentos ni direcciones: no existen en tu contexto.",
     "Si la pregunta sale del contexto, dilo y sugiere experiencia, proyectos, stack, formación o contacto.",

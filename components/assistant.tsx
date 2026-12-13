@@ -108,7 +108,7 @@ export function AssistantWidget() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Abrir asistente virtual"
-          className="fixed z-[60] right-4 bottom-24 lg:right-6 lg:bottom-6 flex items-center gap-2 bg-primary text-white font-medium text-sm pl-4 pr-5 py-3 rounded-full shadow-[0_8px_30px_rgba(62,106,225,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95"
+          className="fixed z-[60] right-4 bottom-28 lg:right-6 lg:bottom-8 flex items-center gap-2 bg-primary text-white font-medium text-sm pl-4 pr-5 py-3 rounded-full shadow-[0_8px_30px_rgba(62,106,225,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95"
         >
           <Bot className="h-5 w-5" aria-hidden="true" />
           <span className="hidden sm:inline">Pregúntale a mi clon</span>
@@ -121,7 +121,7 @@ export function AssistantWidget() {
         <div
           role="dialog"
           aria-label="Asistente virtual"
-          className="fixed z-[60] right-4 left-4 bottom-24 sm:left-auto sm:w-[380px] sm:right-6 lg:bottom-6 flex flex-col overflow-hidden bg-card border border-border rounded-none shadow-[0_20px_60px_rgba(0,0,0,0.25)] h-[520px] max-h-[70dvh]"
+          className="fixed z-[60] right-4 left-4 bottom-28 sm:left-auto sm:w-[380px] sm:right-6 lg:bottom-8 flex flex-col overflow-hidden bg-card border border-border rounded-none shadow-[0_20px_60px_rgba(0,0,0,0.25)] h-[520px] max-h-[70dvh]"
         >
           {/* Header */}
           <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-card">
