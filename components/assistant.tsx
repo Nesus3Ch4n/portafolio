@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import {
   assistantChips,
   findAnswer,
+  greeting,
   type AssistantAnswer,
 } from "@/lib/assistant-kb"
 
@@ -25,7 +26,9 @@ const nextId = () => ++messageId
 const GREETING: Message = {
   id: 0,
   from: "bot",
-  text: "¡Hola! Soy el asistente virtual de Jesus. Pregúntame por su experiencia, proyectos, stack o cómo contratarlo.",
+  text: greeting.text,
+  via: "local",
+  source: "Saludo",
 };
 
 export function AssistantWidget() {
@@ -120,7 +123,7 @@ export function AssistantWidget() {
       {open && (
         <div
           role="dialog"
-          aria-label="Asistente virtual"
+          aria-label="Cordy, asistente virtual"
           className="fixed z-[60] right-4 left-4 bottom-28 sm:left-auto sm:w-[380px] sm:right-6 lg:bottom-8 flex flex-col overflow-hidden bg-card border border-border rounded-none shadow-[0_20px_60px_rgba(0,0,0,0.25)] h-[520px] max-h-[70dvh]"
         >
           {/* Header */}
@@ -129,7 +132,7 @@ export function AssistantWidget() {
               <Bot className="h-5 w-5 text-white" aria-hidden="true" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-sm text-foreground leading-tight">Asistente de Jesus</p>
+              <p className="font-medium text-sm text-foreground leading-tight">Cordy · Asistente virtual</p>
               <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60" />
