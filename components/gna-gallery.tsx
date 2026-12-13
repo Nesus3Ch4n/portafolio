@@ -136,7 +136,7 @@ export function GnaGallery() {
               onClick={scrollLeft}
               disabled={!canScrollLeft}
               className={cn(
-                "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
+                "absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-4 z-20",
                 "p-2 bg-card/95 backdrop-blur-sm border border-border rounded-full shadow-md",
                 "text-muted-foreground hover:text-foreground transition-all duration-200",
                 canScrollLeft ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
@@ -153,7 +153,7 @@ export function GnaGallery() {
               onClick={scrollRight}
               disabled={!canScrollRight}
               className={cn(
-                "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
+                "absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-4 z-20",
                 "p-2 bg-card/95 backdrop-blur-sm border border-border rounded-full shadow-md",
                 "text-muted-foreground hover:text-foreground transition-all duration-200",
                 canScrollRight ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",

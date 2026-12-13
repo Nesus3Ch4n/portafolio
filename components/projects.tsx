@@ -334,10 +334,10 @@ export function Projects() {
             onClick={() => scroll(featuredRef, 'left', setFeaturedScroll)}
             disabled={!featuredScroll.canLeft}
             className={cn(
-              "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
+              "absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-4 z-20",
               "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
               "text-muted-foreground hover:text-foreground transition-all duration-200",
-              "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
+              "disabled:opacity-0 disabled:pointer-events-none",
               "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
             )}
             aria-label="Proyecto anterior"
@@ -351,10 +351,10 @@ export function Projects() {
             onClick={() => scroll(featuredRef, 'right', setFeaturedScroll)}
             disabled={!featuredScroll.canRight}
             className={cn(
-              "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
+              "absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-4 z-20",
               "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
               "text-muted-foreground hover:text-foreground transition-all duration-200",
-              "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
+              "disabled:opacity-0 disabled:pointer-events-none",
               "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
             )}
             aria-label="Siguiente proyecto"
@@ -417,10 +417,10 @@ export function Projects() {
               onClick={() => scroll(otherRef, 'left', setOtherScroll)}
               disabled={!otherScroll.canLeft}
               className={cn(
-                "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20",
+                "absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 sm:-translate-x-4 z-20",
                 "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
                 "text-muted-foreground hover:text-foreground transition-all duration-200",
-                "disabled:opacity-0 disabled:pointer-events-none disabled:-translate-x-2",
+                "disabled:opacity-0 disabled:pointer-events-none",
                 "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
               )}
               aria-label="Proyecto anterior"
@@ -433,10 +433,10 @@ export function Projects() {
               onClick={() => scroll(otherRef, 'right', setOtherScroll)}
               disabled={!otherScroll.canRight}
               className={cn(
-                "absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20",
+                "absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 sm:translate-x-4 z-20",
                 "p-2 bg-card/90 backdrop-blur-sm border border-border rounded-full",
                 "text-muted-foreground hover:text-foreground transition-all duration-200",
-                "disabled:opacity-0 disabled:pointer-events-none disabled:translate-x-2",
+                "disabled:opacity-0 disabled:pointer-events-none",
                 "hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
               )}
               aria-label="Siguiente proyecto"

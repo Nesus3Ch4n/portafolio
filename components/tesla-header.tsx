@@ -113,8 +113,8 @@ export function TeslaHeader() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-border bg-background">
-          <div className="space-y-1 px-6 py-4">
+        <div className="lg:hidden border-t border-border bg-background shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
+          <div className="space-y-1 px-6 py-4 max-h-[calc(100dvh-72px)] overflow-y-auto">
             {navigation.map((item) => {
               const isActive = activeSection === item.href.replace("#", "")
               return (
