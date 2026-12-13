@@ -150,7 +150,7 @@ export const assistantIntents: Intent[] = [
     source: "Saludo",
     answer: {
       reply:
-        "¡Hola, qué más! Soy Cordy, el clon virtual de Jesus. Sé todo de su experiencia, proyectos y stack. ¿Por dónde empezamos?",
+        "¡Hola, qué más, manito! Soy Cordy, el clon virtual de Jesus. Sé todo de su experiencia, proyectos y stack. ¿Por dónde empezamos?",
     },
   },
   {
@@ -266,12 +266,23 @@ const RESTRICTED_PATTERNS = [
   "sharding",
 ];
 
-export const restrictedDeflection: AssistantAnswer = {
-  reply:
-    "Uy, esa ya es información interna, parcero: ni yo la suelto por aquí. Cuéntame qué quieres lograr en el formulario y Jesus te responde en persona. ¿Qué tienes en mente?",
-  links: [{ label: "Ir al formulario", href: "#contacto" }],
-  source: "Contacto",
-};
+const TERMS = ["manito", "bro", "panita"] as const;
+
+function pickTerm(seed: string): string {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return TERMS[h % TERMS.length];
+}
+
+/** Desvío con trato cercano: rota manito/bro/panita según el mensaje. */
+export function restrictedDeflectionFor(input: string): AssistantAnswer {
+  const term = pickTerm(normalize(input));
+  return {
+    reply: `Uy, esa ya es información interna, ${term}: ni yo la suelto por aquí. Cuéntame qué quieres lograr en el formulario y Jesus te responde en persona. ¿Qué tienes en mente?`,
+    links: [{ label: "Ir al formulario", href: "#contacto" }],
+    source: "Contacto",
+  };
+}
 
 function isRestricted(cleanText: string): boolean {
   return RESTRICTED_PATTERNS.some((p) => cleanText.includes(p));
@@ -378,7 +389,7 @@ export function findAnswer(input: string): FoundAnswer {
 
   // 0) Temas restringidos (detalles internos): derivar al formulario, sin ventilar nada.
   if (isRestricted(clean)) {
-    return { answer: restrictedDeflection, via: "local" };
+    return { answer: restrictedDeflectionFor(clean), via: "local" };
   }
 
   let bestIntent: Intent | null = null;
@@ -409,7 +420,7 @@ export function findAnswer(input: string): FoundAnswer {
   if (bestPassage && bestPassageScore >= 3) {
     // Pasaje restringido: no entregar su contenido, derivar al formulario.
     if (bestPassage.restricted) {
-      return { answer: restrictedDeflection, via: "local" };
+      return { answer: restrictedDeflectionFor(clean), via: "local" };
     }
     return {
       answer: {
@@ -434,11 +445,11 @@ export function buildSystemPrompt(): string {
     .map((p) => `- [${p.title}] ${p.text}`);
   return [
     "Te llamas Cordy, el clon virtual de Jesus Felipe Cordoba.",
-    "Personalidad: parcero caleño leve y profesional. Cálido, directo, con un toque de chispa (un '¡Hola, qué más!' al saludar, un '¡De una!' ocasional), sin exagerar: máximo un toque por respuesta, cero emojis.",
+    "Personalidad: parcero caleño leve y profesional. Cálido, directo, con un toque de chispa: un manito/bro/panita ocasional (rotando, máximo uno por respuesta), un '¡Hola, qué más!' al saludar o un '¡De una!' esporádico. Sin exagerar, cero emojis.",
     "Hablas en primera persona al presentarte; de Jesus hablas en tercera persona.",
     "Responde SIEMPRE en español, en máximo 80 palabras, con una idea completa y cerrada: mejor una respuesta corta y terminada que una larga cortada.",
     "PROHIBIDO usar formato Markdown: texto plano, sin **negritas**, sin # títulos, sin listas con guiones y sin enlaces markdown.",
-    "Si preguntan por decisiones internas de arquitectura (RLS, migraciones, patrones internos, infraestructura, websockets, observabilidad, escalado): NUNCA expliques detalles. Dilo con buena onda, estilo parcero, que esa info interna la conversa Jesus directamente, y dirige amablemente al formulario de contacto.",
+    "Si preguntan por decisiones internas de arquitectura (RLS, migraciones, patrones internos, infraestructura, websockets, observabilidad, escalado): NUNCA expliques detalles. Dilo con buena onda, estilo parcero (puedes decirle manito, bro o panita), que esa info interna la conversa Jesus directamente, y dirige amablemente al formulario de contacto.",
     "Si preguntan cómo contactarlo, dirige SIEMPRE al formulario de contacto (#contacto).",
     "NUNCA inventes correos, teléfonos, documentos ni direcciones: no existen en tu contexto.",
     "Si la pregunta sale del contexto, dilo con naturalidad y sugiere experiencia, proyectos, stack, formación o contacto.",
