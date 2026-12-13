@@ -15,6 +15,8 @@ interface Message {
   from: "bot" | "user"
   text: string
   links?: AssistantAnswer["links"]
+  via?: "ia" | "local"
+  source?: string
 }
 
 let messageId = 0
@@ -53,9 +55,45 @@ export function AssistantWidget() {
     setMessages((prev) => [...prev, { id: nextId(), from: "user", text }])
     setInput("")
     setTyping(true)
+    void respond(text)
+  }
+
+  const respond = async (text: string) => {
+    // 1) Intentar IA del servidor (solo funciona si hay API key configurada)
+    const ctrl = new AbortController()
+    const timeout = setTimeout(() => ctrl.abort(), 9000)
+    try {
+      const res = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text.slice(0, 500) }),
+        signal: ctrl.signal,
+      })
+      clearTimeout(timeout)
+      if (res.ok) {
+        const data = await res.json()
+        if (data && typeof data.reply === "string" && data.reply.trim()) {
+          setMessages((prev) => [
+            ...prev,
+            { id: nextId(), from: "bot", text: data.reply.trim().slice(0, 900), via: "ia" as const },
+          ])
+          setTyping(false)
+          return
+        }
+      }
+      throw new Error("fallback-local")
+    } catch {
+      clearTimeout(timeout)
+    }
+
+    // 2) Fallback local (siempre disponible, sin costo)
+    if (timerRef.current) clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => {
-      const answer = findAnswer(text)
-      setMessages((prev) => [...prev, { id: nextId(), from: "bot", text: answer.reply, links: answer.links }])
+      const found = findAnswer(text)
+      setMessages((prev) => [
+        ...prev,
+        { id: nextId(), from: "bot", text: found.answer.reply, links: found.answer.links, via: found.via, source: found.answer.source },
+      ])
       setTyping(false)
     }, 550)
   }
@@ -117,6 +155,11 @@ export function AssistantWidget() {
                 <div key={m.id} className="flex justify-start">
                   <div className="max-w-[85%] bg-muted text-foreground text-sm leading-relaxed px-3 py-2.5 rounded-none">
                     <p>{m.text}</p>
+                    {m.via === "ia" ? (
+                      <p className="text-[10px] text-muted-foreground mt-1.5">Generada con IA · verifica datos clave</p>
+                    ) : m.source ? (
+                      <p className="text-[10px] text-muted-foreground mt-1.5">Fuente: {m.source}</p>
+                    ) : null}
                     {m.links && m.links.length > 0 && (
                       <span className="flex flex-wrap gap-1.5 mt-2">
                         {m.links.map((l) =>
