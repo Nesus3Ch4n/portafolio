@@ -188,7 +188,7 @@ function EducationCarousel() {
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <div className="flex items-center gap-3 mb-6">
         <div className="p-2 bg-card border border-border rounded-none">
           <GraduationCap className="h-5 w-5 text-foreground" />
@@ -304,7 +304,7 @@ function CertificationsCarousel() {
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <div className="flex items-center gap-3 mb-6">
         <div className="p-2 bg-card border border-border rounded-none">
           <Award className="h-5 w-5 text-foreground" />
