@@ -1,15 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { ArrowRight, Check, ShieldCheck } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
-
-const serviceOptions = [
-  "Proyecto freelance",
-  "Colaboración",
-  "Oferta laboral",
-  "Otro / aún no lo sé",
-]
+import { SERVICE_OPTIONS } from "@/lib/contact"
 
 export function Contact() {
   const [formState, setFormState] = useState({
@@ -24,6 +19,8 @@ export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
   const [feedback, setFeedback] = useState("")
+  const [agreed, setAgreed] = useState(false)
+  const [notConfigured, setNotConfigured] = useState(false)
 
   const set = (key: keyof typeof formState) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -33,18 +30,39 @@ export function Contact() {
     e.preventDefault()
     setIsSubmitting(true)
     setFeedback("")
+    setNotConfigured(false)
     try {
-      // Honeypot anti-spam: los bots lo llenan, los humanos no lo ven
-      if (formState.website) {
-        setStatus("success")
-        return
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formState, consent: agreed }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data?.ok !== true) {
+        if (res.status === 429) {
+          throw new Error("rate");
+        }
+        if (res.status === 501 || data?.error === "not_configured") {
+          setNotConfigured(true);
+          throw new Error("noconfig");
+        }
+        if (data?.message) throw new Error("validation:" + data.message);
+        throw new Error("send");
       }
-      await new Promise((resolve) => setTimeout(resolve, 1000))
       setStatus("success")
+      setAgreed(false)
       setFormState({ name: "", email: "", company: "", phone: "", service: "", message: "", website: "" })
-    } catch {
+    } catch (err) {
       setStatus("error")
-      setFeedback("No se pudo enviar el mensaje. Inténtalo de nuevo.")
+      if (err instanceof Error && err.message === "rate") {
+        setFeedback("Demasiados intentos. Espera unos minutos e inténtalo de nuevo.")
+      } else if (err instanceof Error && err.message === "noconfig") {
+        setFeedback("El formulario aún no está conectado. Mientras tanto, escríbeme por LinkedIn:")
+      } else if (err instanceof Error && err.message.startsWith("validation:")) {
+        setFeedback(err.message.replace("validation:", ""))
+      } else {
+        setFeedback("No se pudo enviar el mensaje. Inténtalo de nuevo.")
+      }
     } finally {
       setIsSubmitting(false)
     }
@@ -53,6 +71,8 @@ export function Contact() {
   const resetForm = () => {
     setStatus("idle")
     setFeedback("")
+    setAgreed(false)
+    setNotConfigured(false)
   }
 
   return (
@@ -174,7 +194,7 @@ export function Contact() {
                   <option value="" disabled>
                     Selecciona una opción
                   </option>
-                  {serviceOptions.map((option) => (
+                  {SERVICE_OPTIONS.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
@@ -203,7 +223,15 @@ export function Contact() {
 
             <div className="cs-form-bottom">
               <div className="cs-form-consent">
-                <input id="contact-privacy-consent" name="privacyConsent" type="checkbox" required disabled={isSubmitting} />
+                <input
+                  id="contact-privacy-consent"
+                  name="privacyConsent"
+                  type="checkbox"
+                  required
+                  disabled={isSubmitting}
+                  checked={agreed}
+                  onChange={(e) => setAgreed(e.target.checked)}
+                />
                 <label htmlFor="contact-privacy-consent">
                   Autorizo el tratamiento de mis datos para recibir respuesta a esta solicitud. <span aria-hidden="true">*</span>
                 </label>
@@ -230,6 +258,19 @@ export function Contact() {
             </div>
             <p className="cs-form-feedback" role="alert" aria-live="polite">
               {status === "error" ? feedback : ""}
+              {status === "error" && notConfigured && (
+                <>
+                  {" "}
+                  <a
+                    href="https://www.linkedin.com/in/jesus-felipe-cordoba-echandia-a5160723b/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2"
+                  >
+                    Abrir LinkedIn
+                  </a>
+                </>
+              )}
             </p>
           </form>
         )}
