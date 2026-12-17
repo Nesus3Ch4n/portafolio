@@ -8,7 +8,6 @@ import {
   Code2,
   FolderKanban,
   GraduationCap,
-  Newspaper,
   Mail,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -19,7 +18,6 @@ const navigation = [
   { name: "Skills", href: "#habilidades", icon: Code2 },
   { name: "Proyectos", href: "#proyectos", icon: FolderKanban },
   { name: "Estudios", href: "#educacion", icon: GraduationCap },
-  { name: "Blog", href: "#blog", icon: Newspaper },
   { name: "Contacto", href: "#contacto", icon: Mail },
 ]
 

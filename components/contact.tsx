@@ -2,9 +2,10 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ArrowRight, Check, ShieldCheck } from "lucide-react"
+import { ArrowRight, Check, Mail, ShieldCheck } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { SERVICE_OPTIONS } from "@/lib/contact"
+import { PROFILE } from "@/lib/profile"
 
 export function Contact() {
   const [formState, setFormState] = useState({
@@ -82,8 +83,18 @@ export function Contact() {
       centered
       label="Contacto"
       title="Trabajemos Juntos"
-      description="Estoy disponible para proyectos freelance, colaboraciones o simplemente para conversar sobre tecnología. Cuéntame qué tienes en mente."
+      description="Disponible para nuevas oportunidades laborales, proyectos freelance o colaboraciones. Cuéntame qué tienes en mente."
     >
+      <p className="text-center text-sm text-muted-foreground mb-8">
+        ¿Prefieres escribirme directo?{" "}
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="inline-flex items-center gap-1.5 text-primary font-medium hover:underline underline-offset-2 break-all"
+        >
+          <Mail className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+          {PROFILE.email}
+        </a>
+      </p>
       <div className="max-w-2xl mx-auto w-full text-left">
         {status === "success" ? (
           <div className="cs-form-success" role="status">

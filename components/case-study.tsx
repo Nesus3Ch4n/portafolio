@@ -1,7 +1,9 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
-import { ArrowRight, Check, ExternalLink } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, ExternalLink } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 const decisions = [
   {
@@ -29,17 +31,22 @@ const facts = [
 const metrics = ["torneos en producción", "20+ usuarios concurrentes", "0 caídas", "p95 <200ms"]
 
 export function CasoDestacado() {
+  const [expanded, setExpanded] = useState(false)
+
   return (
     <section id="caso-destacado" className="w-full py-16 lg:py-24 px-6 lg:px-8 bg-background">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 lg:mb-16">
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground mb-3">
-            Caso destacado · Barena ServeTrack
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-primary mb-3">
+            Proyecto personal · Barena (ServeTrack)
           </p>
-          <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-foreground mb-4 leading-[1.15]">
-            De planillas manuales a torneos en vivo
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground mb-3 leading-[1.05]">
+            Caso destacado
           </h2>
-          <p className="text-lg leading-relaxed text-muted-foreground max-w-3xl">
+          <p className="text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-3 leading-snug">
+            De planillas manuales a torneos en vivo
+          </p>
+          <p className="text-base sm:text-lg leading-relaxed text-muted-foreground max-w-3xl">
             Fixtures a mano, resultados por WhatsApp y cero visibilidad para el público.
             Cada fecha era fricción para organizadores, atletas y espectadores.
           </p>
@@ -54,22 +61,37 @@ export function CasoDestacado() {
               <h3 className="text-2xl sm:text-3xl font-medium tracking-tight leading-tight mb-4">
                 Fixtures automáticos y rankings en vivo.
               </h3>
-              <p className="hidden sm:block text-muted-foreground text-sm leading-relaxed mb-8 max-w-xl">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-xl">
                 Proyecto personal con restricción real: plan gratuito y ~20 usuarios
                 concurrentes por torneo. Cada decisión se tomó contra ese marco.
               </p>
 
-              <ul className="space-y-6">
+              <ul className="space-y-4">
                 {decisions.map((decision) => (
                   <li key={decision.title} className="flex gap-3">
                     <Check size={16} strokeWidth={2} className="text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-[15px] mb-1 sm:mb-0">{decision.title}</p>
-                      <p className="hidden sm:block text-muted-foreground text-sm leading-relaxed">{decision.body}</p>
+                      <p className="font-medium text-[15px]">{decision.title}</p>
+                      {expanded && (
+                        <p className="text-muted-foreground text-sm leading-relaxed mt-1">{decision.body}</p>
+                      )}
                     </div>
                   </li>
                 ))}
               </ul>
+
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                className="inline-flex items-center gap-1.5 text-primary text-sm font-medium hover:underline underline-offset-2 mt-5"
+                aria-expanded={expanded}
+              >
+                {expanded ? "Ver menos" : "Ver más detalles"}
+                <ChevronDown
+                  className={cn("h-4 w-4 transition-transform duration-200", expanded && "rotate-180")}
+                  aria-hidden="true"
+                />
+              </button>
 
               <div className="flex flex-wrap gap-1.5 mt-8 mb-8">
                 {metrics.map((metric) => (

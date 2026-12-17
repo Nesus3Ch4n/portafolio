@@ -11,7 +11,6 @@ const navigation = [
   { name: "Habilidades", href: "#habilidades" },
   { name: "Proyectos", href: "#proyectos" },
   { name: "Educación", href: "#educacion" },
-  { name: "Blog", href: "#blog" },
   { name: "Contacto", href: "#contacto" },
 ]
 

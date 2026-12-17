@@ -22,40 +22,103 @@ import {
 import { cn } from "@/lib/utils"
 import { useHorizontalWheel } from "@/hooks/useHorizontalWheel"
 
-const skillCategories = [
+interface Skill {
+  name: string
+  slug?: string
+}
+
+const skillCategories: { title: string; icon: typeof Code2; skills: Skill[] }[] = [
   {
-    title: "Lenguajes de Programacion",
+    title: "Lenguajes de Programación",
     icon: Code2,
-    skills: ["JavaScript", "TypeScript", "Python", "PHP", "Rust"],
+    skills: [
+      { name: "JavaScript", slug: "javascript" },
+      { name: "TypeScript", slug: "typescript" },
+      { name: "Python", slug: "python" },
+      { name: "PHP", slug: "php" },
+      { name: "Rust", slug: "rust" },
+    ],
   },
   {
     title: "Frontend",
     icon: Smartphone,
-    skills: ["Laravel", "Next.js", "Vue.js", "Angular", "Tailwind CSS"],
+    skills: [
+      { name: "Next.js", slug: "nextdotjs" },
+      { name: "Vue.js", slug: "vuedotjs" },
+      { name: "Angular", slug: "angular" },
+      { name: "Tailwind CSS", slug: "tailwindcss" },
+    ],
   },
   {
     title: "Backend",
     icon: Server,
-    skills: ["Node.js con Express", "Spring Boot", "FastAPI"],
+    skills: [
+      { name: "Node.js con Express", slug: "express" },
+      { name: "Spring Boot", slug: "springboot" },
+      { name: "FastAPI", slug: "fastapi" },
+      { name: "Laravel", slug: "laravel" },
+    ],
   },
   {
     title: "Bases de Datos",
     icon: Database,
-    skills: ["PostgreSQL", "MongoDB", "MySQL"],
+    skills: [
+      { name: "PostgreSQL", slug: "postgresql" },
+      { name: "MongoDB", slug: "mongodb" },
+      { name: "MySQL", slug: "mysql" },
+    ],
   },
   {
     title: "Cloud & DevOps",
     icon: Cloud,
-    skills: ["Oracle", "AWS", "Docker", "Kubernetes", "Terraform", "GitHub", "GitLab"],
+    skills: [
+      { name: "Oracle", slug: "oracle" },
+      { name: "AWS", slug: "amazonwebservices" },
+      { name: "Docker", slug: "docker" },
+      { name: "Kubernetes", slug: "kubernetes" },
+      { name: "Terraform", slug: "terraform" },
+      { name: "GitHub", slug: "github" },
+      { name: "GitLab", slug: "gitlab" },
+    ],
   },
   {
     title: "Arquitectura",
     icon: Cpu,
-    skills: ["Microservicios", "REST APIs", "GraphQL", "DDD", "Scream Architecture", "MVC"],
+    skills: [
+      { name: "Microservicios" },
+      { name: "REST APIs" },
+      { name: "GraphQL", slug: "graphql" },
+      { name: "DDD" },
+      { name: "SCREAM Architecture" },
+      { name: "MVC" },
+    ],
   },
 ]
 
-function SkillCard({ category }: { category: typeof skillCategories[0] }) {
+/* Icono de marca desde Simple Icons CDN en gris neutro (se ve igual en
+   claro y oscuro). Si el slug no existe o falla la red, cae al check. */
+function SkillIcon({ slug }: { slug?: string }) {
+  const [failed, setFailed] = useState(false)
+
+  if (!slug || failed) {
+    return <Check size={13} strokeWidth={2} className="text-primary flex-shrink-0" aria-hidden="true" />
+  }
+
+  return (
+    <img
+      src={`https://cdn.simpleicons.org/${slug}/7a7a7a`}
+      alt=""
+      width={14}
+      height={14}
+      loading="lazy"
+      className="h-3.5 w-3.5 flex-shrink-0"
+      onError={() => setFailed(true)}
+      aria-hidden="true"
+    />
+  )
+}
+
+function SkillCard({ category }: { category: (typeof skillCategories)[number] }) {
   return (
     <CordiaCard>
       <CordiaCardIcon className="mb-5">
@@ -65,9 +128,9 @@ function SkillCard({ category }: { category: typeof skillCategories[0] }) {
       <CordiaCardFooter>
         <ul className="space-y-2">
           {category.skills.map((skill) => (
-            <li key={skill} className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Check size={13} strokeWidth={2} className="text-primary flex-shrink-0" aria-hidden="true" />
-              {skill}
+            <li key={skill.name} className="flex items-center gap-2 text-sm text-muted-foreground">
+              <SkillIcon slug={skill.slug} />
+              {skill.name}
             </li>
           ))}
         </ul>
@@ -108,9 +171,9 @@ export function Skills() {
       id="habilidades"
       variant="alt"
       centered
-      label="Habilidades Tecnicas"
-      title="Stack Tecnologico"
-      description="Dominio de tecnologias modernas y herramientas que permiten crear soluciones robustas, escalables, seguras con autenticacion y mantenibles. Desliza para ver más."
+      label="Habilidades Técnicas"
+      title="Stack Tecnológico"
+      description="Tecnologías y herramientas que uso para construir soluciones robustas, seguras y mantenibles. Desliza para ver más."
     >
       {/* Desktop: grid */}
       <div className="hidden md:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

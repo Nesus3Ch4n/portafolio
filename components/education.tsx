@@ -1,7 +1,8 @@
 "use client"
 
 import { useRef, useState, useCallback, useEffect } from "react"
-import { GraduationCap, Award, Calendar, ChevronLeft, ChevronRight, X } from "lucide-react"
+import Link from "next/link"
+import { GraduationCap, Award, Calendar, ChevronLeft, ChevronRight } from "lucide-react"
 import { TeslaSection } from "@/components/ui/tesla-section"
 import { TeslaBadge } from "@/components/ui/tesla-badge"
 import {
@@ -15,12 +16,13 @@ import {
 import { cn } from "@/lib/utils"
 import { useHorizontalWheel } from "@/hooks/useHorizontalWheel"
 
+// Orden: de la formación más antigua a la más reciente (por fecha de inicio).
 const education = [
   {
-    degree: "Maestría en Gerencia de Proyectos",
-    institution: "Corporación Universitaria Iberoamericana",
-    period: "Ago 2026 - Presente",
-    description: "Programa de posgrado en curso orientado a la dirección estratégica de proyectos, abarcando metodologías de gestión, planificación de alcances, cronogramas, costos, riesgos y liderazgo de equipos multidisciplinarios, con aplicación directa al desarrollo de software y la transformación digital."
+    degree: "Técnico Desarrollador de Software",
+    institution: "Servicio Nacional de Aprendizaje (SENA)",
+    period: "Feb 2017 - Dic 2019",
+    description: "Formación técnica enfocada en fundamentos de desarrollo de software, bases de datos relacionales y programación web. Adquirí los cimientos para comprender la arquitectura de sistemas, el modelado de datos y el ciclo de vida del desarrollo de software."
   },
   {
     degree: "Ingeniería en Sistemas",
@@ -35,20 +37,15 @@ const education = [
     description: "Programación intensiva enfocada en el desarrollo de aplicaciones web completas con arquitecturas modernas. Aprendí a diseñar e implementar sistemas escalables utilizando Node.js, Express y bases de datos relacionales, aplicando principios de diseño de APIs RESTful y buenas prácticas de desarrollo backend."
   },
   {
-    degree: "Técnico Desarrollador de Software",
-    institution: "Servicio Nacional de Aprendizaje (SENA)",
-    period: "Feb 2017 - Dic 2019",
-    description: "Formación técnica enfocada en fundamentos de desarrollo de software, bases de datos relacionales y programación web. Adquirí los cimientos para comprender la arquitectura de sistemas, el modelado de datos y el ciclo de vida del desarrollo de software."
+    degree: "Maestría en Gerencia de Proyectos",
+    institution: "Corporación Universitaria Iberoamericana",
+    period: "Ago 2026 - Presente",
+    description: "Programa de posgrado en curso orientado a la dirección estratégica de proyectos, abarcando metodologías de gestión, planificación de alcances, cronogramas, costos, riesgos y liderazgo de equipos multidisciplinarios, con aplicación directa al desarrollo de software y la transformación digital."
   }
 ]
 
+// Orden: de la certificación más antigua a la más reciente.
 const certifications = [
-  {
-    name: "Diplomado en Derechos Humanos, Etnoeducacion y Catedra de estudios Afrocolombianos",
-    issuer: "Universidad de las Americas y el Caribe Internacional - REMAFRO",
-    year: "2026",
-    type: "Diplomado"
-  },
   {
     name: "Coach para docentes",
     issuer: "Organización Iberoamericana de Coaching",
@@ -72,6 +69,12 @@ const certifications = [
     issuer: "Grupo Interactivas",
     year: "2024",
     type: "Curso"
+  },
+  {
+    name: "Diplomado en Derechos Humanos, Etnoeducación y Cátedra de Estudios Afrocolombianos",
+    issuer: "Universidad de las Américas y el Caribe Internacional - REMAFRO",
+    year: "2026",
+    type: "Diplomado"
   }
 ]
 
@@ -132,26 +135,6 @@ function CertificationCard({ cert }: { cert: typeof certifications[0] }) {
   )
 }
 
-function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
-  if (!isOpen) return null
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-card border border-border rounded-none max-w-md w-full max-h-[80vh] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)]" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between p-4 border-b border-border">
-          <h3 className="text-lg font-medium text-foreground">{title}</h3>
-          <button type="button" onClick={onClose} className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-none hover:bg-muted" aria-label="Cerrar">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <div className="p-4 overflow-y-auto max-h-[60vh]">
-          {children}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // ---------- Carrusel de Educación (independiente) ----------
 function EducationCarousel() {
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -193,7 +176,7 @@ function EducationCarousel() {
         <div className="p-2 bg-card border border-border rounded-none">
           <GraduationCap className="h-5 w-5 text-foreground" />
         </div>
-        <h3 className="text-lg font-medium text-foreground">Educacion</h3>
+        <h3 className="text-lg font-medium text-foreground">Educación</h3>
       </div>
       <div className="relative">
         <div
@@ -385,33 +368,27 @@ function CertificationsCarousel() {
 }
 
 export function Education() {
-  const [modalContent, setModalContent] = useState<{ title: string; content: string } | null>(null)
-
-  const openModal = (title: string, content: string) => {
-    setModalContent({ title, content })
-  }
-
   return (
     <TeslaSection
       id="educacion"
       variant="alt"
       centered
-      label="Formacion"
-      title="Educacion y Certificaciones"
-      description="Formacion academica continua y certificaciones profesionales que respaldan mi expertise tecnico. Desliza para ver más."
+      label="Formación"
+      title="Educación y Certificaciones"
+      description="Formación académica continua y certificaciones profesionales que respaldan mi experiencia técnica. Desliza para ver más."
     >
       <div className="grid lg:grid-cols-2 gap-12">
         <EducationCarousel />
         <CertificationsCarousel />
       </div>
 
-      <Modal
-        isOpen={!!modalContent}
-        onClose={() => setModalContent(null)}
-        title={modalContent?.title || ""}
-      >
-        <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-wrap">{modalContent?.content || ""}</p>
-      </Modal>
+      <p className="text-center text-sm text-muted-foreground mt-10">
+        ¿Necesitas ver algún certificado o diploma?{" "}
+        <Link href="#contacto" className="text-primary font-medium hover:underline underline-offset-2">
+          Escríbeme
+        </Link>{" "}
+        y te lo comparto.
+      </p>
     </TeslaSection>
   )
 }

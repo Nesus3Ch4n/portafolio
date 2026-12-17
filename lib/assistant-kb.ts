@@ -120,7 +120,7 @@ export const assistantIntents: Intent[] = [
     source: "Contacto",
     answer: {
       reply:
-        "La forma más rápida es el formulario de aquí abajo — respondo en menos de 48 horas. También estoy en GitHub y LinkedIn.",
+        "Puedes escribirme por el formulario de aquí abajo o al correo directo que está en el inicio y en contacto — respondo en menos de 48 horas. También estoy en GitHub y LinkedIn.",
       links: [
         { label: "Ir al formulario", href: "#contacto" },
         { label: "GitHub", href: "https://github.com/Nesus3Ch4n", external: true },
@@ -142,7 +142,7 @@ export const assistantIntents: Intent[] = [
     source: "Presentación",
     answer: {
       reply:
-        "Soy Jesus Felipe Cordoba, ingeniero en sistemas de Cali. Convierto procesos manuales en software que escala: SaaS en producción, automatizaciones que ahorran horas y sistemas que aguantan eventos en vivo.",
+        "Soy Jesus Felipe Cordoba, ingeniero en sistemas de Cali. Tengo experiencia en desarrollo full stack, backend, bases de datos, cloud y automatización de procesos: convierto necesidades del negocio en software que escala.",
     },
   },
   {
@@ -231,13 +231,13 @@ export const assistantPassages: Passage[] = [
   {
     id: "bio",
     title: "Presentación",
-    text: "Jesus Felipe Cordoba Echandia, ingeniero en sistemas de Cali, Colombia. Especializado en SaaS, automatización de procesos y sistemas en producción. Actualmente cursa maestría en Gerencia de Proyectos.",
+    text: "Jesus Felipe Cordoba Echandia, ingeniero en sistemas de Cali, Colombia. Experiencia en desarrollo full stack, backend, bases de datos, cloud y automatización de procesos. Actualmente cursa maestría en Gerencia de Proyectos.",
     tags: ["quien", "nombre", "cali", "colombia", "perfil", "biografia"],
   },
   {
     id: "contacto-politica",
     title: "Cómo contactar",
-    text: "La única vía de contacto directo es el formulario de esta página (responde en menos de 48 horas). También tiene GitHub y LinkedIn públicos. No publica correo ni teléfono directos.",
+    text: "El correo directo y el formulario están visibles en el inicio y en la sección de contacto de esta página (responde en menos de 48 horas). También tiene GitHub y LinkedIn públicos. No comparte teléfono ni WhatsApp.",
     tags: ["contactar", "formulario", "email", "telefono", "whatsapp", "correo", "llamar"],
     link: { label: "Ir al formulario", href: "#contacto" },
   },

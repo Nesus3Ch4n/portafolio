@@ -8,7 +8,6 @@ import { About } from "@/components/about"
 import { Skills } from "@/components/skills"
 import { Projects } from "@/components/projects"
 import { Education } from "@/components/education"
-import { Blog } from "@/components/blog"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 
@@ -23,7 +22,6 @@ export default function Home() {
       <GnaGallery />
       <Projects />
       <Education />
-      <Blog />
       <Contact />
       <Footer />
       {/* Espaciador para la barra de navegación inferior móvil */}

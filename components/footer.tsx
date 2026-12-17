@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { Github, Linkedin } from "lucide-react"
+import { Github, Linkedin, Mail } from "lucide-react"
+import { PROFILE } from "@/lib/profile"
 
 const social = [
   {
@@ -33,9 +34,16 @@ export function Footer() {
               </div>
               <span className="text-foreground font-semibold text-base">Jesus Cordoba</span>
             </Link>
-            <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
-              Ayudo a empresas a automatizar procesos y escalar con tecnología. Escríbeme y lo hacemos realidad.
+            <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
+              Ingeniero en Sistemas · {PROFILE.location}. Disponible para trabajo presencial, híbrido o remoto.
             </p>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors break-all"
+            >
+              <Mail className="h-4 w-4 text-primary flex-shrink-0" aria-hidden="true" />
+              {PROFILE.email}
+            </a>
           </div>
 
           <div className="flex justify-center gap-4">
@@ -56,6 +64,10 @@ export function Footer() {
               </Link>
             ))}
           </div>
+
+          <Link href="#contacto" className="tesla-btn-primary">
+            Contactar
+          </Link>
         </div>
 
         <div className="mt-8 pt-8 border-t border-border">
