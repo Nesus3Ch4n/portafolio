@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "export": "next export",
-    "deploy": "npm run build && touch out/.nojekyll && gh-pages -d out -b gh-pages"
+    "deploy": "npm run build && touch out/.nojekyll && gh-pages -d out -b gh-pages",
+    "check:kb": "node scripts/check-kb-privacy.mjs",
+    "test:kb": "node --experimental-strip-types check-kb.mjs",
+    "test:contact": "node --experimental-strip-types check-contact.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
